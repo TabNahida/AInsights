@@ -1,6 +1,6 @@
 window.AINSIGHTS_MODELS_DATA = {
   "version": 2,
-  "generatedAt": "2026-11-30T09:22:28+00:00",
+  "generatedAt": "2026-11-30T13:28:05+00:00",
   "source": {
     "label": "Artificial Analysis Core + listed benchmark extensions",
     "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
@@ -7988,6 +7988,26 @@ window.AINSIGHTS_MODELS_DATA = {
         "Qwen4 Max",
         "Qwen4-Max",
         "qwen4-max"
+      ],
+      "modelKeys": []
+    },
+    {
+      "id": "official-glm-glm-5-4-page",
+      "label": "GLM 5.4 automatically discovered official release",
+      "icon": "G54",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "category": "Official release",
+      "coverage": "3 model references",
+      "focus": "Automatically discovered from a pinned first-party vendor index. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
+      "note": "Automatically discovered from a pinned first-party vendor index. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
+      "scoreStatus": "reference",
+      "defaultWeight": 0,
+      "relatedMetrics": [],
+      "benchmarkIds": [],
+      "modelAliases": [
+        "GLM 5.4",
+        "GLM-5.4",
+        "glm-5-4"
       ],
       "modelKeys": []
     },

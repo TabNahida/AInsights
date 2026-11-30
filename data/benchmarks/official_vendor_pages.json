@@ -405,6 +405,20 @@
       "title": "GLM-5.3"
     },
     {
+      "vendor": "glm",
+      "name": "GLM-5.4",
+      "displayName": "GLM 5.4",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "rawUrl": "https://docs.z.ai/guides/llm/glm-5.4.md",
+      "aliases": [
+        "GLM 5.4",
+        "GLM-5.4",
+        "glm-5-4"
+      ],
+      "sourceKey": "glm-docs-llms",
+      "title": "GLM-5.4"
+    },
+    {
       "vendor": "deepseek",
       "name": "DeepSeek-R1",
       "displayName": "DeepSeek R1",
