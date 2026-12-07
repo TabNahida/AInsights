@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T13:27:55+00:00",
+  "generatedAt": "2026-12-07T13:09:40+00:00",
   "sources": [
     {
       "id": "openai-gpt-5-5",
@@ -1347,7 +1347,7 @@
       "url": "https://x.ai/news/grok-4-7",
       "rawUrl": "https://x.ai/news/grok-4-7",
       "category": "Official model release",
-      "collectionStatus": "refreshed",
+      "collectionStatus": "stale-retained; refresh blocked: ValueError",
       "note": "Official September 21 release, checked September 23. Seven table observations plus the labelled GDPval chart; Terminal-Bench 4.0 now reads 37.6% in the live table. DeepSWE is high effort, other table rows xhigh. Safety percentages with different denominators and competitor scores are excluded. Public API supports low/medium/high/xhigh, with high default; default is not substituted for the published xhigh configuration.",
       "modelAliases": [
         "grok-4-7",
@@ -1980,6 +1980,7 @@
       "lastModified": "2026-11-27T12:01:17.000Z",
       "revision": "a4e75e0c97f418be3bca40d6371c3a09638c0b94",
       "tags": [
+        "eval-results",
         "license:mit"
       ],
       "autoDiscovered": true
@@ -2008,6 +2009,7 @@
       "lastModified": "2026-11-27T12:01:30.000Z",
       "revision": "e94b6b4e3b4fb80f7093c87a4c4e26b093dfc66a",
       "tags": [
+        "eval-results",
         "license:mit"
       ],
       "autoDiscovered": true
@@ -2095,6 +2097,36 @@
       "tags": [
         "eval-results",
         "license:mit"
+      ],
+      "autoDiscovered": true
+    },
+    {
+      "id": "hf-qwen-qwen4-35b-a3b-card",
+      "label": "Qwen4 35B-A3B official model card",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "rawUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/e45bb9529f2e6c3f4c2c91984926a3e1619f296d/README.md",
+      "category": "Official model card",
+      "collectionStatus": "reference-only; no parseable benchmark table found",
+      "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
+      "scoreStatus": "reference",
+      "modelAliases": [
+        "Qwen4 35B-A3B",
+        "Qwen4-35B-A3B",
+        "Qwen/Qwen4-35B-A3B",
+        "Qwen4 35B A3B",
+        "qwen4-35b-a3b"
+      ],
+      "variantScoped": true,
+      "exactBenchmarkLabelsOnly": true,
+      "configurationConfidence": "model-card-default",
+      "modelId": "Qwen/Qwen4-35B-A3B",
+      "organization": "Qwen",
+      "createdAt": "2026-12-03T02:45:46.000Z",
+      "lastModified": "2026-12-07T12:22:50.000Z",
+      "revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+      "tags": [
+        "eval-results",
+        "license:apache-2.0"
       ],
       "autoDiscovered": true
     },
@@ -2281,38 +2313,6 @@
       "lastModified": "2026-04-24T03:55:23.000Z",
       "revision": "dc4d348443bc740c68e2d77492492c11606384d5",
       "tags": [
-        "eval-results",
-        "license:apache-2.0"
-      ],
-      "autoDiscovered": true
-    },
-    {
-      "id": "hf-qwen-qwen3-5-35b-a3b-card",
-      "label": "Qwen3.5 35B-A3B official model card",
-      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "rawUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/README.md",
-      "category": "Official model card",
-      "collectionStatus": "refreshed",
-      "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
-      "scoreStatus": "reference",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "variantScoped": true,
-      "exactBenchmarkLabelsOnly": true,
-      "configurationConfidence": "model-card-default",
-      "modelId": "Qwen/Qwen3.5-35B-A3B",
-      "organization": "Qwen",
-      "createdAt": "2026-02-24T09:39:25.000Z",
-      "lastModified": "2026-11-20T06:46:32.000Z",
-      "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
-      "tags": [
-        "base_model:Qwen/Qwen3.5-35B-A3B-Base",
-        "base_model:finetune:Qwen/Qwen3.5-35B-A3B-Base",
         "eval-results",
         "license:apache-2.0"
       ],
@@ -30254,462 +30254,6 @@
       "sourceId": "hf-qwen-qwen3-5-122b-a10b-card",
       "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B",
       "sourceLabel": "Qwen3.5 122B-A10B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "mmlu-pro",
-      "benchmarkLabel": "MMLU-Pro",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 85.3,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "ifbench",
-      "benchmarkLabel": "IFBench",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 70.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "aa-lcr",
-      "benchmarkLabel": "AA-LCR",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 58.5,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "longbench-v2-1m",
-      "benchmarkLabel": "LongBench v2 ≤1M",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 59.0,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "gpqa-diamond",
-      "benchmarkLabel": "GPQA Diamond",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 84.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "swe-bench-verified",
-      "benchmarkLabel": "SWE-bench Verified",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 69.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "terminal-bench-2",
-      "benchmarkLabel": "Terminal-Bench 2.0",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 40.5,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "livecodebench",
-      "benchmarkLabel": "LiveCodeBench",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 74.6,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "codeforces-elo",
-      "benchmarkLabel": "Codeforces Elo",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 2028.0,
-      "unit": "Elo",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "bfcl-v4",
-      "benchmarkLabel": "BFCL v4",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 67.3,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "tau2-bench-weighted",
-      "benchmarkLabel": "τ²-Bench Weighted",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 81.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "browsecomp",
-      "benchmarkLabel": "BrowseComp",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 61.0,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "mmmlu",
-      "benchmarkLabel": "MMMLU",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 85.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "mmlu-prox",
-      "benchmarkLabel": "MMLU-ProX",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 81.0,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "wmt24-plusplus",
-      "benchmarkLabel": "WMT24++",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 76.3,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "mmmu-pro",
-      "benchmarkLabel": "MMMU-Pro",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 75.1,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "babyvision",
-      "benchmarkLabel": "BabyVision",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 38.4,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "babyvision-python",
-      "benchmarkLabel": "BabyVision w/ Python",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 29.6,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "realworldqa",
-      "benchmarkLabel": "RealWorldQA",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 84.1,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "erqa",
-      "benchmarkLabel": "ERQA",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 64.8,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "lvbench",
-      "benchmarkLabel": "LVBench",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 71.4,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "mmvu",
-      "benchmarkLabel": "MMVU",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 72.3,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "osworld-verified",
-      "benchmarkLabel": "OSWorld-Verified",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 54.5,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "androidworld",
-      "benchmarkLabel": "AndroidWorld",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 71.1,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
       "variantScoped": true,
       "configurationConfidence": "model-card-default"
     },

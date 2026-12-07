@@ -46,6 +46,7 @@
       "revision": "a4e75e0c97f418be3bca40d6371c3a09638c0b94",
       "pipelineTag": "text-generation",
       "tags": [
+        "eval-results",
         "license:mit"
       ],
       "aliases": [
@@ -68,6 +69,7 @@
       "revision": "e94b6b4e3b4fb80f7093c87a4c4e26b093dfc66a",
       "pipelineTag": "text-generation",
       "tags": [
+        "eval-results",
         "license:mit"
       ],
       "aliases": [
@@ -212,6 +214,30 @@
         "XiaomiMiMo/MiMo-V2-Flash",
         "MiMo V2 Flash",
         "mimo-v2-flash"
+      ]
+    },
+    {
+      "vendor": "qwen",
+      "organization": "Qwen",
+      "modelId": "Qwen/Qwen4-35B-A3B",
+      "name": "Qwen4-35B-A3B",
+      "displayName": "Qwen4 35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "rawUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/e45bb9529f2e6c3f4c2c91984926a3e1619f296d/README.md",
+      "createdAt": "2026-12-03T02:45:46.000Z",
+      "lastModified": "2026-12-07T12:22:50.000Z",
+      "revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+      "pipelineTag": "image-text-to-text",
+      "tags": [
+        "eval-results",
+        "license:apache-2.0"
+      ],
+      "aliases": [
+        "Qwen4 35B-A3B",
+        "Qwen4-35B-A3B",
+        "Qwen/Qwen4-35B-A3B",
+        "Qwen4 35B A3B",
+        "qwen4-35b-a3b"
       ]
     },
     {
@@ -487,32 +513,6 @@
       ]
     },
     {
-      "vendor": "qwen",
-      "organization": "Qwen",
-      "modelId": "Qwen/Qwen3.5-35B-A3B",
-      "name": "Qwen3.5-35B-A3B",
-      "displayName": "Qwen3.5 35B-A3B",
-      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "rawUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/2508b2437e382c605eb0fc52b83f5545960f6b4a/README.md",
-      "createdAt": "2026-02-24T09:39:25.000Z",
-      "lastModified": "2026-11-20T06:46:32.000Z",
-      "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
-      "pipelineTag": "image-text-to-text",
-      "tags": [
-        "base_model:Qwen/Qwen3.5-35B-A3B-Base",
-        "base_model:finetune:Qwen/Qwen3.5-35B-A3B-Base",
-        "eval-results",
-        "license:apache-2.0"
-      ],
-      "aliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ]
-    },
-    {
       "vendor": "kimi",
       "organization": "moonshotai",
       "modelId": "moonshotai/Kimi-K3.1-Pro",
@@ -543,10 +543,10 @@
       "name": "Kimi-K3",
       "displayName": "Kimi K3",
       "url": "https://huggingface.co/moonshotai/Kimi-K3",
-      "rawUrl": "https://huggingface.co/moonshotai/Kimi-K3/raw/c7945ea0e737dcaddd22c68ddb7639b1407c081c/README.md",
+      "rawUrl": "https://huggingface.co/moonshotai/Kimi-K3/raw/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/README.md",
       "createdAt": "2026-06-13T06:42:57.000Z",
-      "lastModified": "2026-11-24T08:03:25.000Z",
-      "revision": "c7945ea0e737dcaddd22c68ddb7639b1407c081c",
+      "lastModified": "2026-12-01T13:24:46.000Z",
+      "revision": "0352df43ab9ad7b90c37b473adbcdda2d4a7a66b",
       "pipelineTag": "image-text-to-text",
       "tags": [
         "eval-results",

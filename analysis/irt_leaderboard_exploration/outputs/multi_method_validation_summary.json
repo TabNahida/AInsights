@@ -838,9 +838,9 @@
       "passed": true,
       "core_eligibility": {
         "variant_group": {
-          "requested_count": 150,
+          "requested_count": 149,
           "eligible_count": 132,
-          "excluded_count": 18,
+          "excluded_count": 17,
           "excluded_models": [
             {
               "slug": "gpt-5-4",
@@ -986,17 +986,6 @@
               }
             },
             {
-              "slug": "qwen3-5-35b-a3b",
-              "missing_core": {
-                "coding": [
-                  "SciCode"
-                ],
-                "knowledge-science": [
-                  "SciCode"
-                ]
-              }
-            },
-            {
               "slug": "glm-4-6-reasoning",
               "missing_core": {
                 "coding": [
@@ -1083,7 +1072,7 @@
     "tie_break_policy": "stable row identifier for exact unrounded composite-score ties",
     "score_role": "legacy 0-100 composite retained only for eligibility, representative selection, and sensitivity audit; it does not enter the Scheme 18 score or ordering",
     "score_precision_policy": "rank by the unrounded 80/20 composite, then display score to four decimal places",
-    "ranked_variant_groups": 150,
+    "ranked_variant_groups": 149,
     "board_score_policy": "80% equal-board 2PL plus 20% sparse-item Rasch board scores",
     "evidence_coverage_policy": "for each board, 80/20 weighted mean of primary-pool and sparse-pool observed canonical-family shares; then equal mean across five boards"
   },
@@ -1131,15 +1120,15 @@
   },
   "exact_config_board_item_pool_sizes": {
     "rasch_equal_board": {
-      "coding": 5,
-      "agentic-tool-work": 8,
+      "coding": 4,
+      "agentic-tool-work": 7,
       "hard-reasoning": 4,
       "knowledge-science": 5,
       "instruction-context": 3
     },
     "twopl_equal_board": {
-      "coding": 5,
-      "agentic-tool-work": 8,
+      "coding": 4,
+      "agentic-tool-work": 7,
       "hard-reasoning": 4,
       "knowledge-science": 5,
       "instruction-context": 3
@@ -1164,22 +1153,22 @@
   "twopl_slope_ridge": 8.0,
   "source_model_rows": 715,
   "ranked_variant_groups_by_method": {
-    "rasch_equal_board": 150,
-    "twopl_equal_board": 150,
-    "percentile_mean_equal_board": 150,
-    "percentile_median_equal_board": 150,
-    "global_family_percentile": 150,
-    "rasch_sparse_item_sensitivity": 150,
-    "rasch_dense_item_sensitivity": 150
+    "rasch_equal_board": 149,
+    "twopl_equal_board": 149,
+    "percentile_mean_equal_board": 149,
+    "percentile_median_equal_board": 149,
+    "global_family_percentile": 149,
+    "rasch_sparse_item_sensitivity": 149,
+    "rasch_dense_item_sensitivity": 149
   },
-  "main_exact_config_rows": 5,
+  "main_exact_config_rows": 4,
   "eligible_exact_config_rows": 179,
-  "sparse_sensitivity_eligible_exact_config_rows": 183,
+  "sparse_sensitivity_eligible_exact_config_rows": 182,
   "dense_sensitivity_eligible_exact_config_rows": 176,
   "ranked_exact_config_rows": 176,
   "eligible_exact_configs_hidden_by_group_collapse": 43,
-  "deduped_configs_not_exact_config_eligible": 17,
-  "exact_config_population_net_change": 26,
+  "deduped_configs_not_exact_config_eligible": 16,
+  "exact_config_population_net_change": 27,
   "ranked_exact_config_variant_groups": 133,
   "variant_groups_with_multiple_eligible_exact_configs": 15,
   "global_family_observation_count_range": {
@@ -1190,64 +1179,64 @@
   "configuration_ineligible_score_cells_removed": 11,
   "derived_external_score_cells_removed": 0,
   "unscoped_external_score_cells_removed": 0,
-  "site_livecodebench_cells_excluded": 382,
-  "variant_scoped_direct_score_cells_retained": 1151,
+  "site_livecodebench_cells_excluded": 381,
+  "variant_scoped_direct_score_cells_retained": 1127,
   "exact_config_sanitation": {
     "shared_variant_score_cells_removed": 491,
     "configuration_ineligible_score_cells_removed": 11,
     "derived_external_score_cells_removed": 0,
     "unscoped_external_score_cells_removed": 757,
-    "site_livecodebench_cells_excluded": 382,
-    "variant_scoped_direct_score_cells_retained": 1151
+    "site_livecodebench_cells_excluded": 381,
+    "variant_scoped_direct_score_cells_retained": 1127
   },
   "target_models": {
     "rasch_equal_board": {
       "fable_5": {
         "rank": 1,
         "model": "Claude Fable 5.1 (max with fallback)",
-        "score": 94.366,
+        "score": 94.3559,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 19
       },
       "gpt_5_6_sol": {
         "rank": 7,
         "model": "GPT-5.6 Sol (max)",
-        "score": 91.5214,
+        "score": 91.5088,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_terra": {
         "rank": 13,
         "model": "GPT-5.6 Terra (max)",
-        "score": 89.5068,
+        "score": 89.4935,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_luna": {
         "rank": 18,
         "model": "GPT-5.6 Luna (max)",
-        "score": 88.1885,
+        "score": 88.1747,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 21
       },
       "claude_opus_5": {
         "rank": 2,
         "model": "Claude Opus 5 (max)",
-        "score": 93.6845,
+        "score": 93.6767,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 20
       },
       "deepseek_v4_flash_0731": {
         "rank": 36,
         "model": "DeepSeek V4 Flash 0731 (max)",
-        "score": 82.0413,
+        "score": 82.0332,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 22
       },
       "qwen3_8_max": {
         "rank": 11,
         "model": "Qwen3.8 Max (0902)",
-        "score": 89.9675,
+        "score": 89.9578,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 14
       }
@@ -1256,49 +1245,49 @@
       "fable_5": {
         "rank": 1,
         "model": "Claude Fable 5.1 (max with fallback)",
-        "score": 93.5602,
+        "score": 93.5475,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 19
       },
       "gpt_5_6_sol": {
         "rank": 5,
         "model": "GPT-5.6 Sol (max)",
-        "score": 91.8686,
+        "score": 91.8548,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_terra": {
         "rank": 10,
         "model": "GPT-5.6 Terra (max)",
-        "score": 90.0074,
+        "score": 89.9927,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_luna": {
         "rank": 18,
         "model": "GPT-5.6 Luna (max)",
-        "score": 87.5421,
+        "score": 87.5268,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 21
       },
       "claude_opus_5": {
         "rank": 2,
         "model": "Claude Opus 5 (max)",
-        "score": 92.7952,
+        "score": 92.7826,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 20
       },
       "deepseek_v4_flash_0731": {
         "rank": 37,
         "model": "DeepSeek V4 Flash 0731 (max)",
-        "score": 81.5901,
+        "score": 81.5854,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 22
       },
       "qwen3_8_max": {
         "rank": 12,
         "model": "Qwen3.8 Max (0902)",
-        "score": 89.5115,
+        "score": 89.4994,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 14
       }
@@ -1314,35 +1303,35 @@
       "gpt_5_6_sol": {
         "rank": 7,
         "model": "GPT-5.6 Sol (max)",
-        "score": 91.1434,
+        "score": 91.1391,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_terra": {
-        "rank": 14,
+        "rank": 15,
         "model": "GPT-5.6 Terra (max)",
-        "score": 85.0031,
+        "score": 84.9901,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_luna": {
         "rank": 26,
         "model": "GPT-5.6 Luna (max)",
-        "score": 79.4176,
+        "score": 79.3816,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 21
       },
       "claude_opus_5": {
         "rank": 2,
         "model": "Claude Opus 5 (max)",
-        "score": 93.7552,
+        "score": 93.754,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 20
       },
       "deepseek_v4_flash_0731": {
         "rank": 55,
         "model": "DeepSeek V4 Flash 0731 (max)",
-        "score": 65.3541,
+        "score": 65.3756,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 22
       },
@@ -1393,7 +1382,7 @@
       "deepseek_v4_flash_0731": {
         "rank": 52,
         "model": "DeepSeek V4 Flash 0731 (max)",
-        "score": 67.512,
+        "score": 67.3626,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 22
       },
@@ -1416,35 +1405,35 @@
       "gpt_5_6_sol": {
         "rank": 10,
         "model": "GPT-5.6 Sol (max)",
-        "score": 86.7479,
+        "score": 86.7378,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_terra": {
         "rank": 21,
         "model": "GPT-5.6 Terra (max)",
-        "score": 78.6336,
+        "score": 78.6033,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_luna": {
         "rank": 38,
         "model": "GPT-5.6 Luna (max)",
-        "score": 70.6155,
+        "score": 70.5255,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 21
       },
       "claude_opus_5": {
         "rank": 1,
         "model": "Claude Opus 5 (max)",
-        "score": 94.9103,
+        "score": 94.908,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 20
       },
       "deepseek_v4_flash_0731": {
         "rank": 90,
         "model": "DeepSeek V4 Flash 0731 (max)",
-        "score": 54.4048,
+        "score": 54.4294,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 22
       },
@@ -1460,49 +1449,49 @@
       "fable_5": {
         "rank": 1,
         "model": "Claude Fable 5.1 (max with fallback)",
-        "score": 94.3741,
+        "score": 94.3639,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 19
       },
       "gpt_5_6_sol": {
         "rank": 7,
         "model": "GPT-5.6 Sol (max)",
-        "score": 91.5251,
+        "score": 91.5124,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_terra": {
         "rank": 13,
         "model": "GPT-5.6 Terra (max)",
-        "score": 89.5112,
+        "score": 89.4977,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_luna": {
         "rank": 18,
         "model": "GPT-5.6 Luna (max)",
-        "score": 88.1939,
+        "score": 88.1799,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 21
       },
       "claude_opus_5": {
         "rank": 2,
         "model": "Claude Opus 5 (max)",
-        "score": 93.6938,
+        "score": 93.686,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 20
       },
       "deepseek_v4_flash_0731": {
         "rank": 36,
         "model": "DeepSeek V4 Flash 0731 (max)",
-        "score": 82.0543,
+        "score": 82.0462,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 22
       },
       "qwen3_8_max": {
         "rank": 11,
         "model": "Qwen3.8 Max (0902)",
-        "score": 89.979,
+        "score": 89.9693,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 14
       }
@@ -1511,49 +1500,49 @@
       "fable_5": {
         "rank": 1,
         "model": "Claude Fable 5.1 (max with fallback)",
-        "score": 94.659,
+        "score": 94.6505,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 17
       },
       "gpt_5_6_sol": {
         "rank": 9,
         "model": "GPT-5.6 Sol (max)",
-        "score": 91.0851,
+        "score": 91.0723,
         "evidence_tier": "Main",
         "board_test_slots_total": 19
       },
       "gpt_5_6_terra": {
         "rank": 13,
         "model": "GPT-5.6 Terra (max)",
-        "score": 89.4458,
+        "score": 89.4326,
         "evidence_tier": "Main",
         "board_test_slots_total": 19
       },
       "gpt_5_6_luna": {
         "rank": 19,
         "model": "GPT-5.6 Luna (max)",
-        "score": 88.0302,
+        "score": 88.0167,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 18
       },
       "claude_opus_5": {
         "rank": 2,
         "model": "Claude Opus 5 (max)",
-        "score": 93.7324,
+        "score": 93.7255,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 20
       },
       "deepseek_v4_flash_0731": {
         "rank": 37,
         "model": "DeepSeek V4 Flash 0731 (max)",
-        "score": 81.9198,
+        "score": 81.9131,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 21
       },
       "qwen3_8_max": {
         "rank": 11,
         "model": "Qwen3.8 Max (0902)",
-        "score": 89.9956,
+        "score": 89.9864,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 14
       }
@@ -1564,49 +1553,49 @@
       "fable_5": {
         "rank": 1,
         "model": "Claude Fable 5.1 (max with fallback)",
-        "score": 93.723,
+        "score": 93.7108,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 19
       },
       "gpt_5_6_sol": {
         "rank": 5,
         "model": "GPT-5.6 Sol (max)",
-        "score": 91.7999,
+        "score": 91.7863,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_terra": {
         "rank": 11,
         "model": "GPT-5.6 Terra (max)",
-        "score": 89.9082,
+        "score": 89.8937,
         "evidence_tier": "Main",
         "board_test_slots_total": 22
       },
       "gpt_5_6_luna": {
         "rank": 18,
         "model": "GPT-5.6 Luna (max)",
-        "score": 87.6725,
+        "score": 87.6574,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 21
       },
       "claude_opus_5": {
         "rank": 2,
         "model": "Claude Opus 5 (max)",
-        "score": 92.9749,
+        "score": 92.9633,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 20
       },
       "deepseek_v4_flash_0731": {
         "rank": 37,
         "model": "DeepSeek V4 Flash 0731 (max)",
-        "score": 81.6829,
+        "score": 81.6776,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 22
       },
       "qwen3_8_max": {
         "rank": 12,
         "model": "Qwen3.8 Max (0902)",
-        "score": 89.605,
+        "score": 89.5934,
         "evidence_tier": "Provisional",
         "board_test_slots_total": 14
       }
@@ -1619,7 +1608,7 @@
     "methods": {
       "twopl_sparse_80_20_score": {
         "passed": true,
-        "full_rows": 150,
+        "full_rows": 149,
         "top_rows": 50,
         "sequential_ranks": true,
         "scores_non_increasing": true,

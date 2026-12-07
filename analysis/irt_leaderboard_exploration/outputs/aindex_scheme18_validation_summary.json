@@ -26,9 +26,9 @@
   "passed": true,
   "core_eligibility": {
     "variant_group": {
-      "requested_count": 150,
+      "requested_count": 149,
       "eligible_count": 132,
-      "excluded_count": 18,
+      "excluded_count": 17,
       "excluded_models": [
         {
           "slug": "gpt-5-4",
@@ -164,17 +164,6 @@
         },
         {
           "slug": "minimax-m2-1",
-          "missing_core": {
-            "coding": [
-              "SciCode"
-            ],
-            "knowledge-science": [
-              "SciCode"
-            ]
-          }
-        },
-        {
-          "slug": "qwen3-5-35b-a3b",
           "missing_core": {
             "coding": [
               "SciCode"
