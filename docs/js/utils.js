@@ -325,16 +325,16 @@ export function renderSourcePill(model) {
 
 export function renderLoadError(error) {
   const message = tr("loadFailed", { message: error.message });
-  els.rankingBody.innerHTML = `<tr><td class="empty" colspan="10">${escapeHtml(message)}</td></tr>`;
-  els.histogramList.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
-  els.textRanking.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
-  els.top20Chart.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+  if (els.rankingBody) els.rankingBody.innerHTML = `<tr><td class="empty" colspan="10">${escapeHtml(message)}</td></tr>`;
+  if (els.histogramList) els.histogramList.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+  if (els.textRanking) els.textRanking.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+  if (els.top20Chart) els.top20Chart.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
   if (els.latestModels) els.latestModels.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
-  els.costScatter.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
-  els.scoreBands.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
-  els.providerChart.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
-  els.sourceExplorer.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
-  els.modelDetail.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+  if (els.costScatter) els.costScatter.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+  if (els.scoreBands) els.scoreBands.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+  if (els.providerChart) els.providerChart.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+  if (els.sourceExplorer) els.sourceExplorer.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+  if (els.modelDetail) els.modelDetail.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
   if (els.providerDetail) els.providerDetail.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
   if (els.compareResults) els.compareResults.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
 }

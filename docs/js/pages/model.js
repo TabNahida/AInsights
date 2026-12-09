@@ -7,7 +7,7 @@ import { modelSourceCardsHtml } from "./sources.js";
 import { formatBillingPrice, formatRateWithLocal, formatUnitPrice, pricingLocalUnitLabel, pricingOfferUnitLabel, pricingOffersForModel, pricingPlanTypeGroup, providerPricingCatalog } from "../pricing.js";
 import { renderRadarBasisNotes, renderRadarChart } from "../radar.js";
 import { customWeightItemLabel, formatModelDisplayScore, metricRank, rankForPreset, scoreRankMeta, valueRankMeta } from "../scoring.js";
-import { customBoardOrder, els, modalitySpecs, state } from "../state.js";
+import { SHOW_ESTIMATED_PROVIDER_PRICING, customBoardOrder, els, modalitySpecs, state } from "../state.js";
 import { benchmarkHref, clamp, compactNumber, currentModelBackSource, escapeHtml, findModelByRoute, formatDate, formatMoney, formatNumber, formatSpeed, formatTokens, formatWeight, initials, metricDefinition, modalitySupportState, modelBackHref, modelCompareHref, modelCost, modelHref, pageHref, presetLabel, providerColor, providerHref, renderIcon, renderModalitySupportGrid, renderModelIcon, renderSourcePill, sameModelIdentity, sourceType, sourceTypeLabel } from "../utils.js";
 
 export function renderModelDetail(ranked, preset) {
@@ -82,7 +82,7 @@ export function renderModelDetail(ranked, preset) {
       </section>
     </section>
 
-    ${renderModelPricingSection(model)}
+    ${SHOW_ESTIMATED_PROVIDER_PRICING ? renderModelPricingSection(model) : ""}
 
     <section class="detail-section">
       <div class="detail-section-head">

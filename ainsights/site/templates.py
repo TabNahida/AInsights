@@ -74,17 +74,22 @@ def compute_manifest_version(data_dir: Path) -> str:
 def _topbar_html() -> str:
     return (
         '    <header class="topbar">\n'
-        "      <div>\n"
-        '        <p class="eyebrow">AInsights</p>\n'
-        "        <h1>AI Insights Analysis</h1>\n"
-        "      </div>\n"
-        '      <div class="header-actions">\n'
-        '        <nav class="segmented-control compact" id="pageButtons" aria-label="页面"></nav>\n'
-        '        <div class="segmented-control compact" id="languageButtons" role="group" aria-label="语言"></div>\n'
-        '        <div class="source-block">\n'
-        '          <span id="updatedAt">加载中</span>\n'
-        f'          <a id="sourceLink" href="{SOURCE_URL}" target="_blank" rel="noreferrer">数据源</a>\n'
-        '          <a id="sourcesLink" class="source-badge" href="sources.html">全部数据源</a>\n'
+        '      <div class="topbar-inner">\n'
+        '        <a class="brand-lockup" href="index.html" aria-label="AInsights Home">\n'
+        '          <span class="brand-mark" aria-hidden="true">AI</span>\n'
+        '          <span class="brand-text">\n'
+        "            <h1>AInsights</h1>\n"
+        '            <span class="brand-sub">AIndex v2</span>\n'
+        "          </span>\n"
+        "        </a>\n"
+        '        <nav class="segmented-control compact topbar-nav" id="pageButtons" aria-label="页面"></nav>\n'
+        '        <div class="topbar-meta">\n'
+        '          <div class="segmented-control compact" id="languageButtons" role="group" aria-label="语言"></div>\n'
+        '          <div class="source-block">\n'
+        '            <span id="updatedAt">加载中</span>\n'
+        f'            <a id="sourceLink" href="{SOURCE_URL}" target="_blank" rel="noreferrer">数据源</a>\n'
+        '            <a id="sourcesLink" class="source-badge" href="sources.html">全部数据源</a>\n'
+        "          </div>\n"
         "        </div>\n"
         "      </div>\n"
         "    </header>"
@@ -182,6 +187,17 @@ def _render_app_page(
 
 def _home_main_html() -> str:
     return """      <section class="home-view" id="homeView">
+        <section class="home-hero" aria-labelledby="homeHeroTitle">
+          <div class="home-hero-copy">
+            <h2 id="homeHeroTitle" data-i18n="homeHeroTitle">开源与闭源大模型的实证能力基准榜</h2>
+            <p id="homeHeroSubtitle" data-i18n="homeHeroSubtitle">基于连续 2PL-IRT、60 天自动时效分层与跨代桥梁等值，按五大能力领域输出 0–100 期望分与实证误差 ±SE。</p>
+          </div>
+          <div class="home-hero-actions">
+            <a class="hero-cta-primary" href="full-rank.html" data-i18n="homeHeroPrimaryCta">浏览完整榜单</a>
+            <a class="hero-cta-secondary" href="methodology.html" data-i18n="homeHeroSecondaryCta">查看 2PL-IRT 方法论</a>
+          </div>
+        </section>
+
         <section class="home-metrics" id="homeMetrics" aria-label="首页摘要"></section>
 
         <section class="chart-shell latest-models-shell" aria-labelledby="latestModelsTitle">
@@ -203,16 +219,6 @@ def _home_main_html() -> str:
             <a id="viewFullRankingLink" href="full-rank.html">完整排名</a>
           </div>
           <div class="bar-chart" id="top20Chart"></div>
-        </section>
-
-        <section class="chart-shell" aria-labelledby="costScatterTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="costScatterTitle">排名模型最低可用价</h2>
-              <p id="costScatterSubtitle">固定 AInsights Top 10 / Top 50 后，只比较每个模型已核验的最低可比报价</p>
-            </div>
-          </div>
-          <div class="scatter-chart" id="costScatter"></div>
         </section>
 
         <section class="insight-grid" aria-label="数据分布">
@@ -671,14 +677,20 @@ def _render_methodology_html(
   </head>
   <body data-page="methodology">
     <header class="topbar">
-      <div>
-        <p class="eyebrow">AInsights</p>
-        <h1>AI Insights Analysis</h1>
-      </div>
-      <div class="source-block">
-        <a class="source-badge" href="index.html">Home</a>
-        <a class="source-badge" href="full-rank.html">Full Ranking</a>
-        <a class="source-badge" href="sources.html">Sources</a>
+      <div class="topbar-inner">
+        <a class="brand-lockup" href="index.html" aria-label="AInsights Home">
+          <span class="brand-mark" aria-hidden="true">AI</span>
+          <span class="brand-text">
+            <h1>AInsights</h1>
+            <span class="brand-sub">AIndex v2</span>
+          </span>
+        </a>
+        <div class="source-block methodology-topbar-links">
+          <a class="source-badge" href="index.html">Home</a>
+          <a class="source-badge" href="full-rank.html">Full Ranking</a>
+          <a class="source-badge" href="compare.html">Compare</a>
+          <a class="source-badge" href="sources.html">Sources</a>
+        </div>
       </div>
     </header>
 

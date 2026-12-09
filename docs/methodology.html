@@ -14,7 +14,7 @@
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AInsights Index Methodology - AI Insights Analysis","alternateName":["AInsights Index","AIndex","AIndex v2","AIndex v2 (Continuous 2PL-IRT)"],"url":"https://ainsights.tab.homes/methodology.html","description":"AIndex v2 (Continuous 2PL-IRT) estimates latent capability across five weighted boards (24/24/25/17/10) using freshness-aware continuous 2PL-IRT, active-anchor TCC 0-100 projection, and empirically calibrated ±SE."}</script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=909e68f52125" />
+    <link rel="stylesheet" href="./styles.css?v=f192c66eaff6" />
     <style>
       #benchmark-registry { scroll-margin-top: 150px; }
       #benchmark-registry td:nth-child(2) { width: 220px; }
@@ -22,14 +22,20 @@
   </head>
   <body data-page="methodology">
     <header class="topbar">
-      <div>
-        <p class="eyebrow">AInsights</p>
-        <h1>AI Insights Analysis</h1>
-      </div>
-      <div class="source-block">
-        <a class="source-badge" href="index.html">Home</a>
-        <a class="source-badge" href="full-rank.html">Full Ranking</a>
-        <a class="source-badge" href="sources.html">Sources</a>
+      <div class="topbar-inner">
+        <a class="brand-lockup" href="index.html" aria-label="AInsights Home">
+          <span class="brand-mark" aria-hidden="true">AI</span>
+          <span class="brand-text">
+            <h1>AInsights</h1>
+            <span class="brand-sub">AIndex v2</span>
+          </span>
+        </a>
+        <div class="source-block methodology-topbar-links">
+          <a class="source-badge" href="index.html">Home</a>
+          <a class="source-badge" href="full-rank.html">Full Ranking</a>
+          <a class="source-badge" href="compare.html">Compare</a>
+          <a class="source-badge" href="sources.html">Sources</a>
+        </div>
       </div>
     </header>
 
@@ -310,6 +316,6 @@
       AInsights Index / AIndex v2 recalculates continuous 2PL-IRT scores from observed results and publishes ±SE uncertainty and evidence-tier diagnostics alongside the score order.
     </footer>
     <script id="methodologyCalibrationData" type="application/json">{"freshness":{"window_days":60,"reference_date":"2026-12-08","cutoff_date":"2026-10-09"},"boards":{"coding":{"label":"Coding","weight":24,"dispersion":0.0518,"items":[{"key":"Terminal-Bench v4.1","label":"Terminal-Bench v4.1","tier":"active_anchor","enabled":true,"a":1.3507,"d":2.732},{"key":"Terminal-Bench v4.0","label":"Terminal-Bench v4.0","tier":"bridge","enabled":true,"a":1.3253,"d":2.7884},{"key":"Terminal-Bench v2.1","label":"Terminal-Bench v2.1","tier":"bridge","enabled":true,"a":1.319,"d":0.6646},{"key":"Terminal-Bench Hard","label":"Terminal-Bench Hard","tier":"bridge","enabled":true,"a":1.3596,"d":1.3411},{"key":"FrontierCode-AA 2.0","label":"FrontierCode-AA 2.0","tier":"active_anchor","enabled":true,"a":1.0639,"d":3.2958},{"key":"FrontierCode","label":"FrontierCode (v1)","tier":"bridge","enabled":true,"a":0.9333,"d":2.528},{"key":"LiveCodeBench","label":"LiveCodeBench","tier":"bridge","enabled":true,"a":1.5338,"d":-0.4332}]},"agentic-tool-work":{"label":"Agentic/tool work","weight":24,"dispersion":0.0314,"items":[{"key":"AutomationBench-AA","label":"AutomationBench-AA","tier":"active_anchor","enabled":true,"a":1.6451,"d":1.6949},{"key":"AA-Briefcase","label":"AA-Briefcase","tier":"active_anchor","enabled":true,"a":1.4145,"d":1.9829},{"key":"GDPval-AA v2","label":"GDPval-AA v2","tier":"bridge","enabled":true,"a":1.3547,"d":1.7539},{"key":"τ³-Banking","label":"τ³-Banking","tier":"bridge","enabled":true,"a":0.9346,"d":2.1636},{"key":"τ²-Bench Telecom","label":"τ²-Bench Telecom","tier":"bridge","enabled":true,"a":1.7333,"d":-0.5238},{"key":"AA-AnalystAgent (pass^5)","label":"AA-AnalystAgent (pass^5)","tier":"active_specialist","enabled":true,"a":1.0098,"d":2.085},{"key":"EnterpriseOps-Gym","label":"EnterpriseOps-Gym","tier":"active_specialist","enabled":true,"a":0.8689,"d":1.7473},{"key":"Harvey LAB-AA","label":"Harvey LAB-AA","tier":"active_specialist","enabled":true,"a":1.0204,"d":4.7504}]},"hard-reasoning":{"label":"Hard reasoning","weight":25,"dispersion":0.0167,"items":[{"key":"CritPt v2 Agentic Hard","label":"CritPt v2 Agentic Hard","tier":"active_anchor","enabled":true,"a":1.1957,"d":1.9189},{"key":"CritPt","label":"CritPt (v1)","tier":"bridge","enabled":true,"a":1.4531,"d":2.6787},{"key":"HLE-Diamond","label":"HLE-Diamond","tier":"active_anchor","enabled":true,"a":1.1486,"d":2.2318},{"key":"Humanity's Last Exam","label":"Humanity's Last Exam (v1)","tier":"bridge","enabled":true,"a":1.1645,"d":1.598},{"key":"FrontierPhysics","label":"FrontierPhysics","tier":"active_specialist","enabled":true,"a":1.0342,"d":3.9846},{"key":"VIALS","label":"VIALS","tier":"active_specialist","enabled":true,"a":0.999,"d":1.8604}]},"knowledge-science":{"label":"Knowledge/science","weight":17,"dispersion":0.0227,"items":[{"key":"Terminal-Bench-Science","label":"Terminal-Bench-Science","tier":"active_anchor","enabled":true,"a":1.7319,"d":2.1128},{"key":"SciCode","label":"SciCode","tier":"bridge","enabled":true,"a":0.8376,"d":0.7733},{"key":"AA-Omniscience v1.1 Accuracy","label":"AA-Omniscience v1.1 Accuracy","tier":"active_anchor","enabled":true,"a":0.9397,"d":1.6218},{"key":"AA-Omniscience Accuracy","label":"AA-Omniscience v1.0 Accuracy","tier":"bridge","enabled":true,"a":1.0279,"d":1.3353},{"key":"GPQA Diamond","label":"GPQA Diamond","tier":"bridge","enabled":true,"a":1.4867,"d":-0.6184},{"key":"HealthBench Professional","label":"HealthBench Professional","tier":"active_specialist","enabled":true,"a":0.9577,"d":1.2639},{"key":"MKA-Climb","label":"MKA-Climb","tier":"active_specialist","enabled":true,"a":0.9533,"d":1.7858}]},"instruction-context":{"label":"Instruction/context","weight":10,"dispersion":0.0411,"items":[{"key":"GDP.pdf","label":"GDP.pdf","tier":"active_anchor","enabled":true,"a":1.2978,"d":2.3522},{"key":"MLCR-AA Overall","label":"MLCR-AA Overall","tier":"active_anchor","enabled":true,"a":1.2402,"d":2.3164},{"key":"AA-LCR v1.1","label":"AA-LCR v1.1","tier":"bridge","enabled":true,"a":1.712,"d":0.0941},{"key":"IFBench","label":"IFBench (AA)","tier":"bridge","enabled":true,"a":0.8145,"d":-0.214}]}}}</script>
-    <script type="module" src="./js/methodology-viz.js?v=04637728a469"></script>
+    <script type="module" src="./js/methodology-viz.js?v=35cc29a8fb7c"></script>
   </body>
 </html>

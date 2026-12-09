@@ -142,6 +142,11 @@ class UpdateWorkflowTests(unittest.TestCase):
         self.assertLess(validate_position, tests_position)
         self.assertLess(tests_position, commit_position)
 
+    def test_requirements_include_runtime_dependencies(self):
+        reqs = (PROJECT_ROOT / "requirements.txt").read_text(encoding="utf-8").lower()
+        for pkg in ("cryptography", "numpy", "scipy"):
+            self.assertRegex(reqs, rf"(?m)^{pkg}\b")
+
 
 if __name__ == "__main__":
     unittest.main()

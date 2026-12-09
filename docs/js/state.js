@@ -39,7 +39,8 @@ export const missingModePresets = {
 };
 export const metricCoverageFilterOptions = [0, 10, 25, 50, 100, 250];
 export const methodologyPageHref = "methodology.html";
-export const pageOrder = ["home", "ranking", "compare", "providers", "benchmarks", "sources", "contribute"];
+export const SHOW_ESTIMATED_PROVIDER_PRICING = false;
+export const pageOrder = ["home", "ranking", "compare", "benchmarks", "sources", "contribute"];
 export const viewOrder = ["histogram", "table", "text"];
 export const sourceFilterOrder = ["all", "open", "closed", "unknown"];
 export const contributionModes = ["score", "model", "benchmark"];

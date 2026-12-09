@@ -4,14 +4,16 @@ import { tr } from "../i18n.js";
 import { renderSourceExplorer } from "./sources.js";
 import { formatUnitPrice, priceLeaderboardRows, pricingOfferUnitLabel, providerPricingCatalog } from "../pricing.js";
 import { formatModelDisplayScore } from "../scoring.js";
-import { HOME_PRICE_LIST_LIMIT, els, state } from "../state.js";
+import { HOME_PRICE_LIST_LIMIT, SHOW_ESTIMATED_PROVIDER_PRICING, els, state } from "../state.js";
 import { bestValueModel, clamp, compactNumber, escapeHtml, formatAxisCost, formatDate, formatMoney, formatNumber, linearTicks, logTicks, median, modelCost, modelHref, pageHref, parsedReleaseTime, providerColor, providerHref, renderCompareEntry, renderIcon, renderModelIcon, renderProviderTextLink, safeScore, scatterLabelPlacements, scatterLabelText, sourceType, sourceTypeLabel } from "../utils.js";
 
 export function renderHome(models, displayModels = models) {
   renderHomeMetrics(models);
   renderLatestModels(displayModels);
   renderTop20Chart(models.slice(0, state.topChartLimit));
-  renderPriceLeaderboards(models);
+  if (SHOW_ESTIMATED_PROVIDER_PRICING) {
+    renderPriceLeaderboards(models);
+  }
   renderScoreBands(models);
   renderProviderChart(models);
   renderSourceExplorer(els.sourceExplorer);
@@ -78,10 +80,11 @@ export function renderHomeMetrics(models) {
   els.homeMetrics.innerHTML = stats.map(renderHomeMetric).join("");
 }
 
-export function renderHomeMetric(stat) {
+export function renderHomeMetric(stat, index = 0) {
+  const featuredClass = index === 0 ? " is-leader" : "";
   if (stat.model) {
     return `
-      <article class="home-metric">
+      <article class="home-metric${featuredClass}">
         <span class="home-metric-label">${escapeHtml(stat.label)}</span>
         <a class="home-metric-model" href="${escapeHtml(modelHref(stat.model))}">
           ${renderModelIcon(stat.model)}
@@ -92,7 +95,7 @@ export function renderHomeMetric(stat) {
     `;
   }
   return `
-    <article class="home-metric">
+    <article class="home-metric${featuredClass}">
       <span class="home-metric-label">${escapeHtml(stat.label)}</span>
       <strong class="home-metric-number">${escapeHtml(stat.value)}</strong>
       <span class="home-metric-meta">${escapeHtml(stat.meta)}</span>
@@ -114,9 +117,14 @@ export function renderTop20Chart(models) {
       ${models.map((model, index) => {
         const width = clamp((model.score / maxScore) * 100, 8, 100);
         const color = providerColor(model, index);
+        const rankNum = model.rank || index + 1;
+        const podiumClass = rankNum <= 3 ? ` is-podium-${rankNum}` : "";
+        const seInline = model.scoreMeta && model.scoreMeta.startsWith("±")
+          ? `<small class="top-bar-se">${escapeHtml(model.scoreMeta)}</small>`
+          : "";
         return `
-          <article class="top-bar-item" data-card-href="${escapeHtml(modelHref(model, "home"))}" role="link" tabindex="0" title="${escapeHtml(model.model)}" style="--bar-width: ${width}%; --bar-color: ${color}">
-            <span class="top-bar-rank">#${model.rank || index + 1}</span>
+          <article class="top-bar-item${podiumClass}" data-card-href="${escapeHtml(modelHref(model, "home"))}" role="link" tabindex="0" title="${escapeHtml(model.model)}" style="--bar-width: ${width}%; --bar-color: ${color}">
+            <span class="top-bar-rank">#${rankNum}</span>
             <span class="top-bar-model">
               ${renderModelIcon(model)}
               <span>
@@ -125,7 +133,7 @@ export function renderTop20Chart(models) {
               </span>
             </span>
             <span class="top-bar-track"><span></span></span>
-            <span class="top-bar-value">${formatModelDisplayScore(model)}</span>
+            <span class="top-bar-value"><b>${formatModelDisplayScore(model)}</b>${seInline}</span>
           </article>
         `;
       }).join("")}

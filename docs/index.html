@@ -15,27 +15,43 @@
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI Insights Analysis","alternateName":["AInsights Index","AIndex","AIndex v2","AIndex v2 (Continuous 2PL-IRT)"],"url":"https://ainsights.tab.homes/","description":"AInsights compares AI models with AInsights Index (AIndex v2 Continuous 2PL-IRT), benchmark rankings, cost, speed, and source-backed evaluation data."}</script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=909e68f52125" />
+    <link rel="stylesheet" href="./styles.css?v=f192c66eaff6" />
   </head>
   <body data-page="home">
     <header class="topbar">
-      <div>
-        <p class="eyebrow">AInsights</p>
-        <h1>AI Insights Analysis</h1>
-      </div>
-      <div class="header-actions">
-        <nav class="segmented-control compact" id="pageButtons" aria-label="页面"></nav>
-        <div class="segmented-control compact" id="languageButtons" role="group" aria-label="语言"></div>
-        <div class="source-block">
-          <span id="updatedAt">加载中</span>
-          <a id="sourceLink" href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank" rel="noreferrer">数据源</a>
-          <a id="sourcesLink" class="source-badge" href="sources.html">全部数据源</a>
+      <div class="topbar-inner">
+        <a class="brand-lockup" href="index.html" aria-label="AInsights Home">
+          <span class="brand-mark" aria-hidden="true">AI</span>
+          <span class="brand-text">
+            <h1>AInsights</h1>
+            <span class="brand-sub">AIndex v2</span>
+          </span>
+        </a>
+        <nav class="segmented-control compact topbar-nav" id="pageButtons" aria-label="页面"></nav>
+        <div class="topbar-meta">
+          <div class="segmented-control compact" id="languageButtons" role="group" aria-label="语言"></div>
+          <div class="source-block">
+            <span id="updatedAt">加载中</span>
+            <a id="sourceLink" href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank" rel="noreferrer">数据源</a>
+            <a id="sourcesLink" class="source-badge" href="sources.html">全部数据源</a>
+          </div>
         </div>
       </div>
     </header>
 
     <main>
       <section class="home-view" id="homeView">
+        <section class="home-hero" aria-labelledby="homeHeroTitle">
+          <div class="home-hero-copy">
+            <h2 id="homeHeroTitle" data-i18n="homeHeroTitle">开源与闭源大模型的实证能力基准榜</h2>
+            <p id="homeHeroSubtitle" data-i18n="homeHeroSubtitle">基于连续 2PL-IRT、60 天自动时效分层与跨代桥梁等值，按五大能力领域输出 0–100 期望分与实证误差 ±SE。</p>
+          </div>
+          <div class="home-hero-actions">
+            <a class="hero-cta-primary" href="full-rank.html" data-i18n="homeHeroPrimaryCta">浏览完整榜单</a>
+            <a class="hero-cta-secondary" href="methodology.html" data-i18n="homeHeroSecondaryCta">查看 2PL-IRT 方法论</a>
+          </div>
+        </section>
+
         <section class="home-metrics" id="homeMetrics" aria-label="首页摘要"></section>
 
         <section class="chart-shell latest-models-shell" aria-labelledby="latestModelsTitle">
@@ -57,16 +73,6 @@
             <a id="viewFullRankingLink" href="full-rank.html">完整排名</a>
           </div>
           <div class="bar-chart" id="top20Chart"></div>
-        </section>
-
-        <section class="chart-shell" aria-labelledby="costScatterTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="costScatterTitle">排名模型最低可用价</h2>
-              <p id="costScatterSubtitle">固定 AInsights Top 10 / Top 50 后，只比较每个模型已核验的最低可比报价</p>
-            </div>
-          </div>
-          <div class="scatter-chart" id="costScatter"></div>
         </section>
 
         <section class="insight-grid" aria-label="数据分布">
@@ -108,6 +114,6 @@
       · <a href="https://github.com/TabNahida/AInsights" target="_blank" rel="noreferrer">TabNahida/AInsights</a>
     </footer>
 
-    <script type="module" src="./js/main.js?v=04637728a469"></script>
+    <script type="module" src="./js/main.js?v=35cc29a8fb7c"></script>
   </body>
 </html>

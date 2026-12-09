@@ -465,8 +465,9 @@ export function renderHistogram(models) {
 
 export function renderHistogramRow(model) {
   const scoreWidth = modelScoreBarValue(model);
+  const podiumClass = model.rank >= 1 && model.rank <= 3 ? ` is-podium-${model.rank}` : "";
   return `
-    <div class="histogram-row" data-card-href="${escapeHtml(modelHref(model, "ranking"))}" role="link" tabindex="0" aria-label="${escapeHtml(`${tr("modelDetails")} ${model.model}`)}">
+    <div class="histogram-row${podiumClass}" data-card-href="${escapeHtml(modelHref(model, "ranking"))}" role="link" tabindex="0" aria-label="${escapeHtml(`${tr("modelDetails")} ${model.model}`)}">
       <div class="histogram-rank">${escapeHtml(rankLabel(model))}</div>
       <div class="histogram-model">
         ${renderModelIcon(model)}
@@ -498,8 +499,9 @@ export function renderTable(models) {
 export function renderRow(model, showAudit = hasAuditMethods()) {
   const scoreWidth = modelScoreBarValue(model);
   const reason = model.isReasoning ? `<span class="pill">${escapeHtml(tr("reasoning"))}</span>` : "";
+  const podiumClass = model.rank >= 1 && model.rank <= 3 ? ` class="is-podium-${model.rank}"` : "";
   return `
-    <tr data-card-href="${escapeHtml(modelHref(model, "ranking"))}" tabindex="0" aria-label="${escapeHtml(`${tr("modelDetails")} ${model.model}`)}">
+    <tr${podiumClass} data-card-href="${escapeHtml(modelHref(model, "ranking"))}" tabindex="0" aria-label="${escapeHtml(`${tr("modelDetails")} ${model.model}`)}">
       <td class="rank-col">${escapeHtml(rankLabel(model))}</td>
       <td>
         <div class="model-main">
