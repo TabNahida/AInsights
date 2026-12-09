@@ -1,0 +1,1671 @@
+[
+  {
+    "id": "swe-bench-pro",
+    "label": "SWE-Bench Pro",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SWE",
+    "openaiLabel": "SWE-Bench Pro (Public)"
+  },
+  {
+    "id": "terminal-bench-2",
+    "label": "Terminal-Bench 2.0",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "TERM",
+    "openaiLabel": "Terminal-Bench 2.0"
+  },
+  {
+    "id": "terminal-bench",
+    "label": "Terminal-Bench",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "TERM"
+  },
+  {
+    "id": "terminal-bench-hard",
+    "label": "Terminal-Bench Hard",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "TERM+"
+  },
+  {
+    "id": "frontier-bench-v0-1",
+    "label": "Frontier-Bench v0.1",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "FB"
+  },
+  {
+    "id": "frontiercode-diamond",
+    "label": "FrontierCode Diamond",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "FCD"
+  },
+  {
+    "id": "frontiercode-v1-1-main",
+    "label": "FrontierCode v1.1 Main",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "FC"
+  },
+  {
+    "id": "frontiercode-v1-1-main-cognition",
+    "label": "FrontierCode v1.1 Main (Cognition run)",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "FC"
+  },
+  {
+    "id": "swe-bench-verified",
+    "label": "SWE-bench Verified",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SWE-V"
+  },
+  {
+    "id": "swe-bench-multilingual",
+    "label": "SWE-bench Multilingual",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SWE-M"
+  },
+  {
+    "id": "multi-swe-bench",
+    "label": "Multi-SWE-Bench",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "MSWE"
+  },
+  {
+    "id": "swe-bench-openhands",
+    "label": "SWE-Bench (OpenHands)",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SWE-O"
+  },
+  {
+    "id": "expert-swe-internal",
+    "label": "Expert-SWE (Internal)",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "EXP",
+    "openaiLabel": "Expert-SWE (Internal)"
+  },
+  {
+    "id": "gdpval-wins-ties",
+    "label": "GDPval (wins or ties)",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "GDP",
+    "openaiLabel": "GDPval (wins or ties)"
+  },
+  {
+    "id": "gdpval-aa-elo",
+    "label": "GDPval-AA Elo",
+    "category": "Professional work",
+    "unit": "Elo",
+    "icon": "GDP"
+  },
+  {
+    "id": "gdp-pdf",
+    "label": "GDP.pdf",
+    "category": "Knowledge work vision",
+    "unit": "%",
+    "icon": "PDF"
+  },
+  {
+    "id": "finance-agent-v1-1",
+    "label": "Finance Agent v1.1",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "FIN"
+  },
+  {
+    "id": "osworld-verified",
+    "label": "OSWorld-Verified",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "OS",
+    "openaiLabel": "OSWorld-Verified"
+  },
+  {
+    "id": "webarena-verified",
+    "label": "WebArena-Verified",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "WEB"
+  },
+  {
+    "id": "androidworld",
+    "label": "AndroidWorld",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "AND"
+  },
+  {
+    "id": "recreationbench",
+    "label": "RecreationBench",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "REC"
+  },
+  {
+    "id": "toolathlon",
+    "label": "Toolathlon",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "TOOL",
+    "openaiLabel": "Toolathlon"
+  },
+  {
+    "id": "automationbench",
+    "label": "AutomationBench",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "AUTO"
+  },
+  {
+    "id": "browsecomp",
+    "label": "BrowseComp",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "WEB",
+    "openaiLabel": "BrowseComp"
+  },
+  {
+    "id": "posttrainbench",
+    "label": "PostTrainBench",
+    "category": "Agentic training",
+    "unit": "%",
+    "icon": "PTB"
+  },
+  {
+    "id": "browsecomp-context",
+    "label": "BrowseComp (Context Manage)",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "WEB+"
+  },
+  {
+    "id": "hle-tools",
+    "label": "HLE w/ tools",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "HLE+"
+  },
+  {
+    "id": "mcp-atlas",
+    "label": "MCP-Atlas Public",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "MCP"
+  },
+  {
+    "id": "frontiermath-tier-1-3",
+    "label": "FrontierMath Tier 1-3",
+    "category": "Academic reasoning",
+    "unit": "%",
+    "icon": "FM",
+    "openaiLabel": "FrontierMath Tier 1–3"
+  },
+  {
+    "id": "frontiermath-tier-4",
+    "label": "FrontierMath Tier 4",
+    "category": "Academic reasoning",
+    "unit": "%",
+    "icon": "FM4",
+    "openaiLabel": "FrontierMath Tier 4"
+  },
+  {
+    "id": "cybergym",
+    "label": "CyberGym",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "CY",
+    "openaiLabel": "CyberGym"
+  },
+  {
+    "id": "exploitbench-cap",
+    "label": "ExploitBench (Cap%)",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "EX"
+  },
+  {
+    "id": "mmlu-pro",
+    "label": "MMLU-Pro",
+    "category": "Academic reasoning",
+    "unit": "%",
+    "icon": "MMLU"
+  },
+  {
+    "id": "gpqa-diamond",
+    "label": "GPQA Diamond",
+    "category": "Academic reasoning",
+    "unit": "%",
+    "icon": "GPQA"
+  },
+  {
+    "id": "hle",
+    "label": "Humanity's Last Exam",
+    "category": "Academic reasoning",
+    "unit": "%",
+    "icon": "HLE"
+  },
+  {
+    "id": "critpt",
+    "label": "CritPt",
+    "category": "Reasoning",
+    "unit": "%",
+    "icon": "CPT"
+  },
+  {
+    "id": "blueprint-bench-2",
+    "label": "Blueprint-Bench 2",
+    "category": "Spatial reasoning",
+    "unit": "%",
+    "icon": "BP"
+  },
+  {
+    "id": "biomysterybench-hard",
+    "label": "BioMysteryBench hard",
+    "category": "Biology",
+    "unit": "%",
+    "icon": "BIO"
+  },
+  {
+    "id": "biomysterybench-human-solved",
+    "label": "BioMysteryBench human solved",
+    "category": "Biology",
+    "unit": "%",
+    "icon": "BIO"
+  },
+  {
+    "id": "legal-agent-benchmark",
+    "label": "Legal Agent Benchmark",
+    "category": "Legal",
+    "unit": "%",
+    "icon": "LAW"
+  },
+  {
+    "id": "healthbench-professional",
+    "label": "HealthBench Professional",
+    "category": "Health",
+    "unit": "%",
+    "icon": "HB"
+  },
+  {
+    "id": "livecodebench",
+    "label": "LiveCodeBench",
+    "category": "Coding",
+    "unit": "%",
+    "icon": "LCB"
+  },
+  {
+    "id": "kimi-code-bench-v2",
+    "label": "Kimi Code Bench v2",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "KCB"
+  },
+  {
+    "id": "programbench",
+    "label": "ProgramBench",
+    "category": "Code generation",
+    "unit": "%",
+    "icon": "PROG"
+  },
+  {
+    "id": "mls-bench-lite",
+    "label": "MLS Bench Lite",
+    "category": "ML coding",
+    "unit": "%",
+    "icon": "MLS"
+  },
+  {
+    "id": "mle-bench",
+    "label": "MLE-Bench",
+    "category": "ML engineering",
+    "unit": "%",
+    "icon": "MLE"
+  },
+  {
+    "id": "scicode",
+    "label": "SciCode",
+    "category": "Coding",
+    "unit": "%",
+    "icon": "SCI"
+  },
+  {
+    "id": "aime-2024",
+    "label": "AIME 2024",
+    "category": "Math",
+    "unit": "%",
+    "icon": "A24"
+  },
+  {
+    "id": "aime-2025",
+    "label": "AIME 2025",
+    "category": "Math",
+    "unit": "%",
+    "icon": "A25"
+  },
+  {
+    "id": "aime-2026",
+    "label": "AIME 2026",
+    "category": "Math",
+    "unit": "%",
+    "icon": "A26"
+  },
+  {
+    "id": "hmmt-2026-feb",
+    "label": "HMMT Feb 2026",
+    "category": "Math",
+    "unit": "%",
+    "icon": "H26"
+  },
+  {
+    "id": "hmmt-2025-nov",
+    "label": "HMMT Nov 2025",
+    "category": "Math",
+    "unit": "%",
+    "icon": "H25"
+  },
+  {
+    "id": "imoanswerbench",
+    "label": "IMOAnswerBench",
+    "category": "Math",
+    "unit": "%",
+    "icon": "IMO"
+  },
+  {
+    "id": "skillsbench",
+    "label": "SkillsBench Avg5",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SKL"
+  },
+  {
+    "id": "qwenwebbench",
+    "label": "QwenWebBench",
+    "category": "Frontend coding",
+    "unit": "Elo",
+    "icon": "WEB"
+  },
+  {
+    "id": "qwen-swebench",
+    "label": "QwenSWEBench",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "QSWE"
+  },
+  {
+    "id": "coworkbench",
+    "label": "CoWorkBench",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "COW"
+  },
+  {
+    "id": "claw-eval",
+    "label": "Claw-Eval Avg",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "CLAW"
+  },
+  {
+    "id": "nl2repo",
+    "label": "NL2Repo",
+    "category": "Repository generation",
+    "unit": "%",
+    "icon": "N2R"
+  },
+  {
+    "id": "deepswe",
+    "label": "DeepSWE",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "DSWE"
+  },
+  {
+    "id": "frontierswe-dominance",
+    "label": "FrontierSWE Dominance",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "FSWE"
+  },
+  {
+    "id": "swe-marathon",
+    "label": "SWE-Marathon",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SWEM"
+  },
+  {
+    "id": "kimi-claw-24-7",
+    "label": "Kimi Claw 24/7 Bench",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "CLAW"
+  },
+  {
+    "id": "mcp-mark-verified",
+    "label": "MCP Mark Verified",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "MCPV"
+  },
+  {
+    "id": "tau-bench",
+    "label": "τ-Bench",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU"
+  },
+  {
+    "id": "tau-bench-airline",
+    "label": "τ-Bench Airline",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU-A"
+  },
+  {
+    "id": "tau-bench-retail",
+    "label": "τ-Bench Retail",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU-R"
+  },
+  {
+    "id": "bfcl-v3",
+    "label": "BFCL v3",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "BFCL"
+  },
+  {
+    "id": "bfcl-v4",
+    "label": "BFCL v4",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "BFCL"
+  },
+  {
+    "id": "arc-agi-2",
+    "label": "ARC-AGI-2",
+    "category": "Abstract reasoning",
+    "unit": "%",
+    "icon": "ARC"
+  },
+  {
+    "id": "livecodebench-pro-elo",
+    "label": "LiveCodeBench Pro",
+    "category": "Coding",
+    "unit": "Elo",
+    "icon": "LCB+"
+  },
+  {
+    "id": "apex-agents",
+    "label": "APEX-Agents",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "APEX"
+  },
+  {
+    "id": "tau2-bench-retail",
+    "label": "τ²-Bench Retail",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU2"
+  },
+  {
+    "id": "tau2-bench-airline",
+    "label": "τ²-Bench Airline",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU2"
+  },
+  {
+    "id": "tau2-bench-telecom",
+    "label": "τ²-Bench Telecom",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU2"
+  },
+  {
+    "id": "tau2-bench-average",
+    "label": "τ²-Bench Avg",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU2"
+  },
+  {
+    "id": "tau2-bench-weighted",
+    "label": "τ²-Bench Weighted",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU2"
+  },
+  {
+    "id": "mmmu-pro",
+    "label": "MMMU-Pro",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "MMMU"
+  },
+  {
+    "id": "mmmlu",
+    "label": "MMMLU",
+    "category": "Multilingual knowledge",
+    "unit": "%",
+    "icon": "MLU"
+  },
+  {
+    "id": "charxiv-no-tools",
+    "label": "CharXiv Reasoning",
+    "category": "Visual reasoning",
+    "unit": "%",
+    "icon": "CX"
+  },
+  {
+    "id": "charxiv-tools",
+    "label": "CharXiv Reasoning w/ tools",
+    "category": "Visual reasoning",
+    "unit": "%",
+    "icon": "CX+"
+  },
+  {
+    "id": "claw-eval-mm-pass3",
+    "label": "ClawEval-MM pass@3",
+    "category": "Multimodal tool use",
+    "unit": "%",
+    "icon": "CLAW"
+  },
+  {
+    "id": "claw-eval-mm-average",
+    "label": "ClawEval-MM average",
+    "category": "Multimodal tool use",
+    "unit": "%",
+    "icon": "CLAW"
+  },
+  {
+    "id": "swe-mm",
+    "label": "SWE-MM",
+    "category": "Multimodal coding",
+    "unit": "%",
+    "icon": "SWE-MM"
+  },
+  {
+    "id": "vision2web",
+    "label": "Vision2Web",
+    "category": "Multimodal coding",
+    "unit": "%",
+    "icon": "V2W"
+  },
+  {
+    "id": "mrcr-v2-128k",
+    "label": "MRCR v2 128K",
+    "category": "Long context",
+    "unit": "%",
+    "icon": "MRCR"
+  },
+  {
+    "id": "mrcr-v2-1m",
+    "label": "MRCR v2 1M",
+    "category": "Long context",
+    "unit": "%",
+    "icon": "MRCR"
+  },
+  {
+    "id": "bigbench-extra-hard",
+    "label": "BigBench Extra Hard",
+    "category": "Reasoning",
+    "unit": "%",
+    "icon": "BBEH"
+  },
+  {
+    "id": "codeforces-elo",
+    "label": "Codeforces Elo",
+    "category": "Coding",
+    "unit": "Elo",
+    "icon": "CF"
+  },
+  {
+    "id": "deepsearchqa-f1",
+    "label": "DeepSearchQA F1",
+    "category": "Agentic search",
+    "unit": "%",
+    "icon": "DSQ"
+  },
+  {
+    "id": "mathvision-python",
+    "label": "MathVision w/ Python",
+    "category": "Multimodal math",
+    "unit": "%",
+    "icon": "MV"
+  },
+  {
+    "id": "mathvision",
+    "label": "MathVision",
+    "category": "Multimodal math",
+    "unit": "%",
+    "icon": "MV"
+  },
+  {
+    "id": "job-bench",
+    "label": "Job Bench",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "JOB"
+  },
+  {
+    "id": "aa-briefcase-elo",
+    "label": "AA-Briefcase Elo",
+    "category": "Professional work",
+    "unit": "Elo",
+    "icon": "CASE"
+  },
+  {
+    "id": "officeqa-pro",
+    "label": "Office QA Pro",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "OFF"
+  },
+  {
+    "id": "spreadsheetbench-2",
+    "label": "SpreadsheetBench 2",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "SHEET"
+  },
+  {
+    "id": "deck-bench-internal",
+    "label": "DECK-Bench (Internal)",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "DECK"
+  },
+  {
+    "id": "mmmu-pro-python",
+    "label": "MMMU-Pro w/ Python",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "MMMU+"
+  },
+  {
+    "id": "babyvision-python",
+    "label": "BabyVision w/ Python",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "BABY"
+  },
+  {
+    "id": "babyvision",
+    "label": "BabyVision",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "BABY"
+  },
+  {
+    "id": "zerobench-pass5",
+    "label": "ZeroBench pass@5",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "ZERO"
+  },
+  {
+    "id": "zerobench-python-pass5",
+    "label": "ZeroBench w/ Python pass@5",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "ZERO+"
+  },
+  {
+    "id": "worldvqa-forceanswer",
+    "label": "WorldVQA ForceAnswer",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "WVQA"
+  },
+  {
+    "id": "omnidocbench",
+    "label": "OmniDocBench",
+    "category": "Document understanding",
+    "unit": "%",
+    "icon": "DOC"
+  },
+  {
+    "id": "perceptionbench",
+    "label": "PerceptionBench",
+    "category": "Visual perception",
+    "unit": "%",
+    "icon": "PERC"
+  },
+  {
+    "id": "realworldqa",
+    "label": "RealWorldQA",
+    "category": "Visual perception",
+    "unit": "%",
+    "icon": "RWQA"
+  },
+  {
+    "id": "erqa",
+    "label": "ERQA",
+    "category": "Embodied intelligence",
+    "unit": "%",
+    "icon": "ERQA"
+  },
+  {
+    "id": "v-star-python",
+    "label": "V* w/ Python",
+    "category": "Visual reasoning",
+    "unit": "%",
+    "icon": "V*"
+  },
+  {
+    "id": "research-eval-reka",
+    "label": "Research-Eval Reka",
+    "category": "Agentic search",
+    "unit": "%",
+    "icon": "REKA"
+  },
+  {
+    "id": "frames",
+    "label": "FRAMES",
+    "category": "Agentic search",
+    "unit": "%",
+    "icon": "FRM"
+  },
+  {
+    "id": "x-browse",
+    "label": "X Browse",
+    "category": "Agentic search",
+    "unit": "%",
+    "icon": "XB"
+  },
+  {
+    "id": "terminal-bench-2-1",
+    "label": "Terminal-Bench 2.1",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "TERM"
+  },
+  {
+    "id": "ifbench",
+    "label": "IFBench",
+    "category": "Instruction following",
+    "unit": "%",
+    "icon": "IF"
+  },
+  {
+    "id": "aa-lcr",
+    "label": "AA-LCR",
+    "category": "Long context",
+    "unit": "%",
+    "icon": "LCR"
+  },
+  {
+    "id": "aa-omniscience",
+    "label": "AA-Omniscience",
+    "category": "Factuality",
+    "unit": "score",
+    "icon": "OMNI"
+  },
+  {
+    "id": "aa-omniscience-accuracy",
+    "label": "AA-Omniscience Accuracy",
+    "category": "Factuality",
+    "unit": "%",
+    "icon": "OMNI"
+  },
+  {
+    "id": "aa-omniscience-non-hallucination",
+    "label": "AA-Omniscience Non-Hallucination",
+    "category": "Factuality",
+    "unit": "%",
+    "icon": "OMNI"
+  },
+  {
+    "id": "tau3-banking",
+    "label": "τ³-Banking",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU3"
+  },
+  {
+    "id": "fullstackbench",
+    "label": "FullStackBench",
+    "category": "Coding",
+    "unit": "%",
+    "icon": "FSB"
+  },
+  {
+    "id": "pinchbench",
+    "label": "PinchBench",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "PIN"
+  },
+  {
+    "id": "taubench-v3-average",
+    "label": "TauBench v3 Avg",
+    "category": "Agentic workflow",
+    "unit": "%",
+    "icon": "TAU3"
+  },
+  {
+    "id": "ifbench-prompt-loose",
+    "label": "IFBench Prompt Loose",
+    "category": "Instruction following",
+    "unit": "%",
+    "icon": "IF"
+  },
+  {
+    "id": "multi-challenge",
+    "label": "Multi-Challenge",
+    "category": "Instruction following",
+    "unit": "%",
+    "icon": "MC"
+  },
+  {
+    "id": "ruler-1m",
+    "label": "RULER 1M",
+    "category": "Long context",
+    "unit": "%",
+    "icon": "RUL"
+  },
+  {
+    "id": "longbench-v2-1m",
+    "label": "LongBench v2 ≤1M",
+    "category": "Long context",
+    "unit": "%",
+    "icon": "LB2"
+  },
+  {
+    "id": "mmlu-prox",
+    "label": "MMLU-ProX",
+    "category": "Multilingual knowledge",
+    "unit": "%",
+    "icon": "MPX"
+  },
+  {
+    "id": "wmt24-plusplus",
+    "label": "WMT24++",
+    "category": "Multilingual generation",
+    "unit": "%",
+    "icon": "WMT"
+  },
+  {
+    "id": "agents-last-exam",
+    "label": "Agents' Last Exam",
+    "category": "Agentic reasoning",
+    "unit": "%",
+    "icon": "ALE"
+  },
+  {
+    "id": "management-consulting-internal",
+    "label": "Management Consulting Tasks (Internal)",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "MGT"
+  },
+  {
+    "id": "big-finance-bench",
+    "label": "Big Finance Bench",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "BFB"
+  },
+  {
+    "id": "deepswe-v1-1",
+    "label": "DeepSWE v1.1",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "DSWE"
+  },
+  {
+    "id": "genebench-pro",
+    "label": "GeneBench Pro",
+    "category": "Biology",
+    "unit": "%",
+    "icon": "GENE"
+  },
+  {
+    "id": "lifescibench",
+    "label": "LifeSciBench",
+    "category": "Life sciences",
+    "unit": "%",
+    "icon": "LIFE"
+  },
+  {
+    "id": "medchembench-internal",
+    "label": "MedChemBench (Internal)",
+    "category": "Chemistry",
+    "unit": "%",
+    "icon": "MED"
+  },
+  {
+    "id": "osworld-2",
+    "label": "OSWorld 2.0",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "OS2"
+  },
+  {
+    "id": "benchcad",
+    "label": "BenchCAD",
+    "category": "Computer-aided design",
+    "unit": "%",
+    "icon": "CAD"
+  },
+  {
+    "id": "benchcad-python",
+    "label": "BenchCAD (Python tool)",
+    "category": "Computer-aided design",
+    "unit": "%",
+    "icon": "CAD+"
+  },
+  {
+    "id": "capture-the-flag",
+    "label": "Capture-the-Flag Challenges",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "CTF"
+  },
+  {
+    "id": "sec-bench-pro",
+    "label": "SEC-Bench Pro",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "SEC"
+  },
+  {
+    "id": "exploitbench",
+    "label": "ExploitBench",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "EX"
+  },
+  {
+    "id": "exploitgym",
+    "label": "ExploitGym",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "EXG"
+  },
+  {
+    "id": "internal-research-debugging",
+    "label": "Internal Research Debugging Evaluation",
+    "category": "Research coding",
+    "unit": "%",
+    "icon": "DBG"
+  },
+  {
+    "id": "kernelgen-1p",
+    "label": "KernelGen 1P",
+    "category": "Systems coding",
+    "unit": "%",
+    "icon": "KRN"
+  },
+  {
+    "id": "nanogpt",
+    "label": "NanoGPT",
+    "category": "ML coding",
+    "unit": "%",
+    "icon": "NGPT"
+  },
+  {
+    "id": "posttrainbench-lite",
+    "label": "PostTrainBench Lite",
+    "category": "Agentic training",
+    "unit": "%",
+    "icon": "PTB"
+  },
+  {
+    "id": "rsi-index",
+    "label": "RSI Index",
+    "category": "Self-improvement",
+    "unit": "%",
+    "icon": "RSI"
+  },
+  {
+    "id": "mmmu-pro-no-tools",
+    "label": "MMMU Pro (no tools)",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "MMMU"
+  },
+  {
+    "id": "mmmu-pro-tools",
+    "label": "MMMU Pro (with tools)",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "MMMU+"
+  },
+  {
+    "id": "frontiermath-tier-1-3-v2",
+    "label": "FrontierMath Tier 1-3 (v2)",
+    "category": "Academic reasoning",
+    "unit": "%",
+    "icon": "FM2"
+  },
+  {
+    "id": "frontiermath-tier-4-v2",
+    "label": "FrontierMath Tier 4 (v2)",
+    "category": "Academic reasoning",
+    "unit": "%",
+    "icon": "FM4"
+  },
+  {
+    "id": "frontiermath-tier-4-v2-epoch",
+    "label": "FrontierMath Tier 4 v2 (Epoch run)",
+    "category": "Academic reasoning",
+    "unit": "%",
+    "icon": "FM4"
+  },
+  {
+    "id": "openai-mrcr-v2-256k-512k",
+    "label": "OpenAI MRCR v2 8-needle 256K-512K",
+    "category": "Long context",
+    "unit": "%",
+    "icon": "MRCR"
+  },
+  {
+    "id": "openai-mrcr-v2-512k-1m",
+    "label": "OpenAI MRCR v2 8-needle 512K-1M",
+    "category": "Long context",
+    "unit": "%",
+    "icon": "MRCR"
+  },
+  {
+    "id": "graphwalks-bfs-256k-f1",
+    "label": "GraphWalks BFS 256K F1",
+    "category": "Long context",
+    "unit": "%",
+    "icon": "GW"
+  },
+  {
+    "id": "graphwalks-bfs-1m-f1",
+    "label": "GraphWalks BFS 1M F1",
+    "category": "Long context",
+    "unit": "%",
+    "icon": "GW"
+  },
+  {
+    "id": "arc-agi-3",
+    "label": "ARC-AGI-3",
+    "category": "Abstract reasoning",
+    "unit": "%",
+    "icon": "ARC3"
+  },
+  {
+    "id": "arc-agi-3-standard",
+    "label": "ARC-AGI-3 (Standard harness)",
+    "category": "Abstract reasoning",
+    "unit": "%",
+    "icon": "ARC3"
+  },
+  {
+    "id": "agents-last-exam-v1-overall-pass-rate",
+    "label": "Agents' Last Exam V1 (Overall Pass Rate)",
+    "category": "Agentic work",
+    "unit": "%",
+    "icon": "ALE"
+  },
+  {
+    "id": "toolathlon-verified-owner",
+    "label": "Toolathlon-Verified (official Pass@1)",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "TOOL"
+  },
+  {
+    "id": "osworld-v2-v2026-06-24-standard-500",
+    "label": "OSWorld 2.0 (v2026.06.24, Standard, 500 steps)",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "OS2"
+  },
+  {
+    "id": "deepswe-v1-1-owner-mini-swe-agent",
+    "label": "DeepSWE v1.1 (DataCurve mini-swe-agent)",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SWE"
+  },
+  {
+    "id": "epoch-chess-puzzles-v1-1-6",
+    "label": "Chess Puzzles v1.1.6 (Epoch run)",
+    "category": "Hard reasoning",
+    "unit": "%",
+    "icon": "CHESS"
+  },
+  {
+    "id": "epoch-mystery-game-puzzles-v1-0-4",
+    "label": "Mystery Game Puzzles v1.0.4 (Epoch run)",
+    "category": "Hard reasoning",
+    "unit": "%",
+    "icon": "GAME"
+  },
+  {
+    "id": "swe-marathon-v1-1-owner",
+    "label": "SWE-Marathon v1.1 (official 20-task run)",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SWE"
+  },
+  {
+    "id": "epoch-ebr-bench-card-ban-v4",
+    "label": "EBR-bench v4 Card-ban (Epoch single-agent)",
+    "category": "Hard reasoning",
+    "unit": "%",
+    "icon": "EBR"
+  },
+  {
+    "id": "aa-analyst-agent-pass5",
+    "label": "AA-AnalystAgent (pass^5)",
+    "category": "Agentic analysis",
+    "unit": "%",
+    "icon": "AA"
+  },
+  {
+    "id": "mlcr-aa-overall",
+    "label": "MLCR-AA (Overall)",
+    "category": "Medical long-context reasoning",
+    "unit": "%",
+    "icon": "MLCR"
+  },
+  {
+    "id": "terminal-bench-science-aa",
+    "label": "Terminal-Bench-Science v0.1.0 (AA)",
+    "category": "Agentic scientific work",
+    "unit": "%",
+    "icon": "SCI"
+  },
+  {
+    "id": "aa-briefcase-rubric-pass-rate",
+    "label": "AA-Briefcase v1.1 (Rubric Pass Rate)",
+    "category": "Agentic document work",
+    "unit": "%",
+    "icon": "CASE"
+  },
+  {
+    "id": "harvey-lab-aa-all-pass-rate",
+    "label": "Harvey LAB-AA (All-pass Rate)",
+    "category": "Legal agentic work",
+    "unit": "%",
+    "icon": "LAB"
+  },
+  {
+    "id": "terminal-bench-3",
+    "label": "Terminal-Bench 3.0",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "TERM3"
+  },
+  {
+    "id": "programbench-almost-solved",
+    "label": "ProgramBench Almost Solved",
+    "category": "Coding",
+    "unit": "%",
+    "icon": "PROG"
+  },
+  {
+    "id": "swe-marathon-v1-1",
+    "label": "SWE-Marathon v1.1",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SWEM"
+  },
+  {
+    "id": "exploitgym-2h",
+    "label": "ExploitGym 2h",
+    "category": "Cybersecurity",
+    "unit": "score",
+    "icon": "EXG"
+  },
+  {
+    "id": "exploitgym-6h",
+    "label": "ExploitGym 6h",
+    "category": "Cybersecurity",
+    "unit": "score",
+    "icon": "EXG"
+  },
+  {
+    "id": "agents-last-exam-cli",
+    "label": "Agents' Last Exam (CLI)",
+    "category": "Agentic reasoning",
+    "unit": "%",
+    "icon": "ALE"
+  },
+  {
+    "id": "gdpval-aa-v2-elo",
+    "label": "GDPval-AA v2 Elo",
+    "category": "Professional work",
+    "unit": "Elo",
+    "icon": "GDP"
+  },
+  {
+    "id": "automationbench-v1-0-6",
+    "label": "AutomationBench v1.0.6",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "AUTO"
+  },
+  {
+    "id": "dsbench-fullstack",
+    "label": "DSBench-FullStack",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "DSB"
+  },
+  {
+    "id": "dsbench-hard",
+    "label": "DSBench-Hard",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "DSB"
+  },
+  {
+    "id": "research-rubrics",
+    "label": "ResearchRubrics",
+    "category": "Agentic search",
+    "unit": "%",
+    "icon": "RR"
+  },
+  {
+    "id": "saas-bench",
+    "label": "SaaS-Bench",
+    "category": "Professional work",
+    "unit": "%",
+    "icon": "SAAS"
+  },
+  {
+    "id": "harvey-lab-aa",
+    "label": "Harvey Lab-AA",
+    "category": "Legal",
+    "unit": "%",
+    "icon": "LAW"
+  },
+  {
+    "id": "corpfin-v2",
+    "label": "CorpFin v2",
+    "category": "Finance",
+    "unit": "%",
+    "icon": "FIN"
+  },
+  {
+    "id": "finance-agent-v2",
+    "label": "Finance Agent v2",
+    "category": "Finance",
+    "unit": "%",
+    "icon": "FIN"
+  },
+  {
+    "id": "legal-research-bench",
+    "label": "Legal Research Bench",
+    "category": "Legal",
+    "unit": "%",
+    "icon": "LAW"
+  },
+  {
+    "id": "video-mme-sub",
+    "label": "Video-MME (with subtitles)",
+    "category": "Video understanding",
+    "unit": "%",
+    "icon": "VID"
+  },
+  {
+    "id": "mmvu",
+    "label": "MMVU",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "MMVU"
+  },
+  {
+    "id": "arc-agi-1",
+    "label": "ARC-AGI-1",
+    "category": "Abstract reasoning",
+    "unit": "%",
+    "icon": "ARC"
+  },
+  {
+    "id": "terminal-bench-4",
+    "label": "Terminal-Bench 4.0",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "TERM"
+  },
+  {
+    "id": "terminal-bench-science-0-1",
+    "label": "Terminal-Bench Science 0.1",
+    "category": "Scientific reasoning",
+    "unit": "%",
+    "icon": "SCI"
+  },
+  {
+    "id": "osworld-2-offline-2026-08-08-partial",
+    "label": "OSWorld 2.0 Offline (2026-08-08, partial)",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "OS"
+  },
+  {
+    "id": "osworld-2-opus55-release-partial",
+    "label": "OSWorld 2.0 (Opus 5.5 release, partial)",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "OS"
+  },
+  {
+    "id": "screenspot-pro-no-tools",
+    "label": "ScreenSpot-Pro (no tools)",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "GUI"
+  },
+  {
+    "id": "frontiercode-v1-1-extended",
+    "label": "FrontierCode v1.1 Extended (score)",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "CODE"
+  },
+  {
+    "id": "exploitbench-2026-06-08",
+    "label": "ExploitBench (June-August 2026)",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "CYB"
+  },
+  {
+    "id": "sre-bench",
+    "label": "SRE-Bench",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "SRE"
+  },
+  {
+    "id": "apexbench-pass1",
+    "label": "ApexBench (Pass@1)",
+    "category": "Agentic reasoning",
+    "unit": "%",
+    "icon": "APEX"
+  },
+  {
+    "id": "chartography",
+    "label": "Chartography",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "CHART"
+  },
+  {
+    "id": "lvbench",
+    "label": "LVBench",
+    "category": "Video understanding",
+    "unit": "%",
+    "icon": "VID"
+  },
+  {
+    "id": "hle-text-only",
+    "label": "Humanity's Last Exam (text-only subset)",
+    "category": "Reasoning",
+    "unit": "%",
+    "icon": "HLE"
+  },
+  {
+    "id": "matharena-apex",
+    "label": "MathArena Apex",
+    "category": "Mathematics",
+    "unit": "%",
+    "icon": "MATH"
+  },
+  {
+    "id": "agents-last-exam-pass1",
+    "label": "Agents' Last Exam (Pass@1)",
+    "category": "Agentic reasoning",
+    "unit": "%",
+    "icon": "ALE"
+  },
+  {
+    "id": "chartography-tools",
+    "label": "Chartography (with tools)",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "CHART"
+  },
+  {
+    "id": "babyvision-tools",
+    "label": "BabyVision (with tools)",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "VIS"
+  },
+  {
+    "id": "zerobench-main-tools-pass5",
+    "label": "ZeroBench Main (with tools, Pass@5)",
+    "category": "Multimodal reasoning",
+    "unit": "%",
+    "icon": "ZERO"
+  },
+  {
+    "id": "swe-bench-multimodal",
+    "label": "SWE-bench Multimodal",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "SWE"
+  },
+  {
+    "id": "cursorbench-3-2-0",
+    "label": "CursorBench 3.2.0",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "CUR"
+  },
+  {
+    "id": "osworld-2-aug2026-anthropic-partial",
+    "label": "OSWorld 2.0 (Aug 2026 + Anthropic fixes, partial)",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "OS2"
+  },
+  {
+    "id": "osworld-2-aug2026-anthropic-strict",
+    "label": "OSWorld 2.0 (Aug 2026 + Anthropic fixes, strict)",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "OS2"
+  },
+  {
+    "id": "osworld-2-pre0808-best3-partial",
+    "label": "OSWorld 2.0 (pre-Aug 8 patch, best of 3 partial)",
+    "category": "Computer use",
+    "unit": "%",
+    "icon": "OS2"
+  },
+  {
+    "id": "hle-verified-1811",
+    "label": "HLE-Verified (1,811 items)",
+    "category": "Academic reasoning",
+    "unit": "%",
+    "icon": "HLEV"
+  },
+  {
+    "id": "lvbench-agentic",
+    "label": "LVBench (agentic)",
+    "category": "Video understanding",
+    "unit": "%",
+    "icon": "LV"
+  },
+  {
+    "id": "lvbench-static",
+    "label": "LVBench (static)",
+    "category": "Video understanding",
+    "unit": "%",
+    "icon": "LV"
+  },
+  {
+    "id": "labbench2",
+    "label": "LABBench2",
+    "category": "Biology",
+    "unit": "%",
+    "icon": "LAB"
+  },
+  {
+    "id": "humaneval-plus",
+    "label": "HumanEval+",
+    "category": "Coding",
+    "unit": "%",
+    "icon": "HE+"
+  },
+  {
+    "id": "mbpp-plus",
+    "label": "MBPP+",
+    "category": "Coding",
+    "unit": "%",
+    "icon": "MBPP"
+  },
+  {
+    "id": "livecodebench-v6",
+    "label": "LiveCodeBench v6",
+    "category": "Coding",
+    "unit": "%",
+    "icon": "LCB6"
+  },
+  {
+    "id": "finfirst",
+    "label": "FinFIRST",
+    "category": "Financial research",
+    "unit": "%",
+    "icon": "FIN"
+  },
+  {
+    "id": "finsearchcomp-verified",
+    "label": "FinSearchComp Verified",
+    "category": "Financial research",
+    "unit": "%",
+    "icon": "FIN"
+  },
+  {
+    "id": "fincraft",
+    "label": "FinCRAFT",
+    "category": "Financial research",
+    "unit": "%",
+    "icon": "FIN"
+  },
+  {
+    "id": "spreadsheetbench-v1-claude-code",
+    "label": "SpreadsheetBench V1 (Claude Code)",
+    "category": "Agentic work",
+    "unit": "%",
+    "icon": "SHEET"
+  },
+  {
+    "id": "spreadsheetbench-v2-claude-code",
+    "label": "SpreadsheetBench V2 (Claude Code)",
+    "category": "Agentic work",
+    "unit": "%",
+    "icon": "SHEET"
+  },
+  {
+    "id": "mimo-code-bench",
+    "label": "MiMo Code Bench (internal)",
+    "category": "Coding",
+    "unit": "%",
+    "icon": "CODE"
+  },
+  {
+    "id": "toolathlon-verified",
+    "label": "Toolathlon-Verified",
+    "category": "Tool use",
+    "unit": "%",
+    "icon": "TOOL"
+  },
+  {
+    "id": "gdpval-aa-v2-1-elo",
+    "label": "GDPval-AA v2.1 Elo",
+    "category": "Professional work",
+    "unit": "Elo",
+    "icon": "GDP"
+  },
+  {
+    "id": "cybergym-mimo-corrected",
+    "label": "CyberGym (MiMo corrected environments)",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "CYB"
+  },
+  {
+    "id": "mimo-cyber-bench",
+    "label": "MiMo Cyber Bench (internal)",
+    "category": "Cybersecurity",
+    "unit": "%",
+    "icon": "CYB"
+  },
+  {
+    "id": "mimo-visual-coding",
+    "label": "MiMo Visual Coding (internal)",
+    "category": "Visual coding",
+    "unit": "%",
+    "icon": "VIS"
+  },
+  {
+    "id": "cursorbench-4",
+    "label": "CursorBench 4.0",
+    "category": "Agentic coding",
+    "unit": "%",
+    "icon": "CODE"
+  },
+  {
+    "id": "eebench",
+    "label": "EEBench",
+    "category": "Electrical engineering",
+    "unit": "%",
+    "icon": "EE"
+  },
+  {
+    "id": "aa-briefcase-v1-1-elo",
+    "label": "AA Briefcase v1.1 Elo",
+    "category": "Professional work",
+    "unit": "Elo",
+    "icon": "WORK"
+  },
+  {
+    "id": "gdpval-grok-4-7-elo",
+    "label": "GDPval Elo (Grok 4.7 release; version unspecified)",
+    "category": "Professional work",
+    "unit": "Elo",
+    "icon": "GDP"
+  },
+  {
+    "id": "grok-build-aa-coding-agent-index",
+    "label": "AA Coding Agent Index (Grok Build)",
+    "category": "Coding agent system",
+    "unit": "index",
+    "icon": "CODE"
+  },
+  {
+    "id": "grok-build-deepswe-v1-1",
+    "label": "DeepSWE v1.1 (Grok Build)",
+    "category": "Coding agent system",
+    "unit": "%",
+    "icon": "CODE"
+  },
+  {
+    "id": "grok-build-terminal-bench-4",
+    "label": "Terminal-Bench 4.0 (Grok Build)",
+    "category": "Coding agent system",
+    "unit": "%",
+    "icon": "TERM"
+  },
+  {
+    "id": "grok-build-swe-atlas-qna",
+    "label": "SWE-Atlas-QnA (Grok Build)",
+    "category": "Coding agent system",
+    "unit": "%",
+    "icon": "CODE"
+  }
+]

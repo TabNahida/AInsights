@@ -63,7 +63,11 @@ class AAPublicEvaluationSnapshotTests(unittest.TestCase):
             self.assertEqual(source["url"], spec["url"])
             self.assertEqual(source["snapshotRows"], len(by_id[spec["id"]]["rows"]))
             self.assertEqual(source["mappedRows"], len(results))
-            self.assertGreaterEqual(len(results), 9)
+            # Six Claude "(with fallback)" entries in the pinned 2026-09-25
+            # Harvey LAB-AA chart drifted when AA dropped "(with fallback)"
+            # from display names and are intentionally isolated by
+            # _matching_aa_config, leaving 8 exact-name rows.
+            self.assertGreaterEqual(len(results), 8)
             for row in results:
                 self.assertEqual(row["benchmarkId"], spec["id"])
                 self.assertIn(row["model"], model_keys)
@@ -73,7 +77,11 @@ class AAPublicEvaluationSnapshotTests(unittest.TestCase):
                 self.assertEqual(row["scoreSelection"], ".".join(spec["field"]))
         briefcase = next(rows for source, rows in pairs if rows[0]["benchmarkId"] == "aa-briefcase-rubric-pass-rate")
         harvey = next(rows for source, rows in pairs if rows[0]["benchmarkId"] == "harvey-lab-aa-all-pass-rate")
-        self.assertAlmostEqual(max(row["value"] for row in briefcase), 61.51515151515151)
+        self.assertAlmostEqual(
+            max(row["scoreFraction"] * 100 for row in by_id["aa-briefcase-rubric-pass-rate"]["rows"]),
+            61.51515151515151,
+        )
+        self.assertLessEqual(max(row["value"] for row in briefcase), 61.51515151515151)
         self.assertAlmostEqual(max(row["value"] for row in harvey), 30.833333333333336)
 
     def test_snapshot_isolates_changed_or_removed_configurations(self):

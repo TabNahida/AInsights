@@ -4,17 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Compare Models - AI Insights Analysis</title>
-    <meta name="description" content="Compare AI models side by side with AInsights Index (AIndex), benchmark coverage, cost, speed, and source-backed evaluation data." />
-    <meta name="keywords" content="AInsights Index, AIndex, AI model benchmark, LLM leaderboard, Artificial Analysis" />
+    <meta name="description" content="Compare AI models side by side with AInsights Index (AIndex v2 Continuous 2PL-IRT), benchmark coverage, cost, speed, and source-backed evaluation data." />
+    <meta name="keywords" content="AInsights Index, AIndex v2, AI model comparison, LLM benchmark" />
+    <meta name="ainsights-manifest" content="./data/manifest.json?v=20ffd22b29e0" />
     <link rel="canonical" href="https://ainsights.tab.homes/compare.html" />
     <meta property="og:title" content="Compare Models - AI Insights Analysis" />
-    <meta property="og:description" content="Compare AI models with AInsights Index (AIndex), benchmark evidence, cost, speed, and source-backed rankings." />
+    <meta property="og:description" content="Compare AI models side by side across capability boards, vision benchmarks, modalities, speed, and pricing." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ainsights.tab.homes/compare.html" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Compare Models - AI Insights Analysis","alternateName":["AInsights Index","AIndex"],"url":"https://ainsights.tab.homes/compare.html","description":"Compare AI models side by side with AInsights Index (AIndex), benchmark coverage, cost, speed, and source-backed evaluation data."}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Compare Models - AI Insights Analysis","alternateName":["AInsights Index","AIndex","AIndex v2","AIndex v2 (Continuous 2PL-IRT)"],"url":"https://ainsights.tab.homes/compare.html","description":"Compare AI models side by side with AInsights Index (AIndex v2 Continuous 2PL-IRT), benchmark coverage, cost, speed, and source-backed evaluation data."}</script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20260919-fable-radar" />
+    <link rel="stylesheet" href="./styles.css?v=909e68f52125" />
   </head>
   <body data-page="compare">
     <header class="topbar">
@@ -34,146 +35,6 @@
     </header>
 
     <main>
-      <section class="home-view" id="homeView" hidden>
-        <section class="home-metrics" id="homeMetrics" aria-label="首页摘要"></section>
-
-        <section class="chart-shell latest-models-shell" aria-labelledby="latestModelsTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="latestModelsTitle">最新模型</h2>
-              <p id="latestModelsSubtitle">按发布日期展示最近进入数据集的去重模型</p>
-            </div>
-          </div>
-          <div class="latest-models" id="latestModels"></div>
-        </section>
-
-        <section class="chart-shell" aria-labelledby="top20Title">
-          <div class="chart-head">
-            <div>
-              <h2 id="top20Title">AInsights Index Top</h2>
-              <p id="top20Subtitle">固定使用 AInsights Index，按宽度最多展示 30 个去重模型</p>
-            </div>
-            <a id="viewFullRankingLink" href="full-rank.html">完整排名</a>
-          </div>
-          <div class="bar-chart" id="top20Chart"></div>
-        </section>
-
-        <section class="chart-shell" aria-labelledby="costScatterTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="costScatterTitle">智能 vs 运行成本</h2>
-              <p id="costScatterSubtitle">分数与 AA Intelligence Index 运行成本</p>
-            </div>
-          </div>
-          <div class="scatter-chart" id="costScatter"></div>
-        </section>
-
-        <section class="insight-grid" aria-label="数据分布">
-          <section class="chart-shell" aria-labelledby="scoreBandsTitle">
-            <div class="chart-head">
-              <div>
-                <h2 id="scoreBandsTitle">分数带分布</h2>
-                <p id="scoreBandsSubtitle">去重模型在 AInsights Index 上的集中区间</p>
-              </div>
-            </div>
-            <div class="score-bands" id="scoreBands"></div>
-          </section>
-
-          <section class="chart-shell" aria-labelledby="providerChartTitle">
-            <div class="chart-head">
-              <div>
-                <h2 id="providerChartTitle">机构覆盖</h2>
-                <p id="providerChartSubtitle">按可评分去重模型数量和最高分展示</p>
-              </div>
-            </div>
-            <div class="provider-chart" id="providerChart"></div>
-          </section>
-        </section>
-
-        <section class="chart-shell source-explorer" aria-labelledby="sourceExplorerTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="sourceExplorerTitle">测评源地图</h2>
-              <p id="sourceExplorerSubtitle">AA Core 与已链接的独立 benchmark 扩展来源，并列展示计分角色与协议</p>
-            </div>
-          </div>
-          <div class="source-grid" id="sourceExplorer"></div>
-        </section>
-      </section>
-
-      <section class="ranking-view" id="rankingView" hidden>
-        <section class="controls" aria-label="排名控制">
-          <div class="preset-row" id="presetButtons" role="tablist" aria-label="排名预设"></div>
-          <div class="switch-row">
-            <div class="segmented-control" id="viewButtons" role="group" aria-label="展示方式"></div>
-            <div class="segmented-control" id="sourceFilterButtons" role="group" aria-label="模型来源"></div>
-          </div>
-          <div class="filter-row">
-            <label class="search-label">
-              <span id="searchLabel">搜索</span>
-              <input id="searchInput" type="search" placeholder="模型或机构" />
-            </label>
-            <label class="toggle-label">
-              <input id="dedupeToggle" type="checkbox" checked />
-              <span id="dedupeLabel">去除重复档位</span>
-            </label>
-          </div>
-          <div class="summary-row" id="summaryRow"></div>
-        </section>
-
-        <section class="custom-panel" id="customPanel" hidden>
-          <div class="panel-head">
-            <h2 id="customTitle">自定义占比</h2>
-            <button id="resetWeightsButton" type="button">重置</button>
-          </div>
-          <div class="weights-grid" id="weightsGrid"></div>
-        </section>
-
-        <section class="ranking-shell">
-          <div class="histogram-list" id="histogramList"></div>
-          <div class="table-wrap" id="tableRanking">
-            <table>
-              <thead>
-                <tr>
-                  <th class="rank-col">#</th>
-                  <th id="modelHeader">模型</th>
-                  <th id="scoreHeader">综合分</th>
-                  <th id="speedHeader">速度</th>
-                  <th id="contextHeader">上下文</th>
-                  <th id="priceHeader">价格</th>
-                  <th id="sourceHeader">来源</th>
-                  <th id="coverageHeader">覆盖</th>
-                </tr>
-              </thead>
-              <tbody id="rankingBody"></tbody>
-            </table>
-          </div>
-          <div class="text-ranking" id="textRanking" hidden></div>
-        </section>
-      </section>
-
-      <section class="sources-view" id="sourcesView" hidden>
-        <section class="chart-shell sources-shell" aria-labelledby="sourcesPageTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="sourcesPageTitle">全部数据源</h2>
-              <p id="sourcesPageSubtitle">主数据、公开榜单、官方发布和模型卡来源</p>
-            </div>
-          </div>
-          <div class="source-overview-grid" id="sourceOverview"></div>
-        </section>
-
-        <section class="chart-shell source-map-shell" aria-labelledby="sourceMetricMapTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="sourceMetricMapTitle">数据源与测试项映射</h2>
-              <p id="sourceMetricMapSubtitle">每个来源对应的 benchmark、覆盖模型数和分数记录</p>
-            </div>
-          </div>
-          <div class="source-metric-map" id="sourceMetricMap"></div>
-        </section>
-      </section>
-
       <section class="compare-view" id="compareView">
         <section class="chart-shell compare-picker-shell" aria-labelledby="comparePageTitle">
           <div class="chart-head">
@@ -205,36 +66,13 @@
         </section>
         <div class="compare-results" id="compareResults"></div>
       </section>
-
-      <section class="benchmark-view" id="benchmarkView" hidden>
-        <div class="benchmark-detail" id="benchmarkDetail"></div>
-      </section>
-
-      <section class="model-view" id="modelView" hidden>
-        <div class="model-detail" id="modelDetail"></div>
-      </section>
-
-      <section class="provider-view" id="providerView" hidden>
-        <div class="provider-detail" id="providerDetail"></div>
-      </section>
     </main>
 
     <footer class="site-footer" id="siteFooter">
-      数据来源：<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank" rel="noreferrer">Artificial Analysis</a> Core 与已链接的独立 benchmark 扩展来源。AIndex 方案 18 基于这些观测成绩重新计算。
+      数据来源：<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank" rel="noreferrer">Artificial Analysis</a> 活跃基准与历史桥梁评测源。AIndex v2（连续 2PL-IRT）基于这些观测成绩重新计算。
       · <a href="https://github.com/TabNahida/AInsights" target="_blank" rel="noreferrer">TabNahida/AInsights</a>
     </footer>
 
-    <template id="metricTemplate">
-      <label class="weight-control">
-        <span></span>
-        <input type="range" min="0" max="100" step="0.01" />
-        <output></output>
-      </label>
-    </template>
-
-    <script src="./data/models.js?v=25d3d2b82ff0"></script>
-    <script src="./app-utils.js?v=20260812-pricing3"></script>
-    <script src="./app.js?v=20260922-aa-fields"></script>
+    <script type="module" src="./js/main.js?v=04637728a469"></script>
   </body>
 </html>
-

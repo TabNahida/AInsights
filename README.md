@@ -2,21 +2,21 @@
 
 Compare AI models across intelligence, coding, agentic behavior, speed, cost, and raw benchmark quality.
 
-The default leaderboard uses **AIndex Mixed Core 07**. Coding, agentic/tool work, hard reasoning, knowledge/science, and instruction/context use weights **24%, 24%, 27%, 16%, 9%** respectively.
+The default leaderboard uses **AIndex v2 (Freshness-Aware Continuous 2PL-IRT)**. Coding, agentic/tool work, hard reasoning, knowledge/science, and instruction/context use fixed weights **24%, 24%, 25%, 17%, 10%** respectively.
 
-| Board | Core | Weight |
+| Board | Current Active Anchors (60-day) | Weight |
 | --- | --- | ---: |
-| Coding | Terminal-Bench v4.0 + SciCode | 24% |
-| Agentic/tool work | AutomationBench-AA + τ³-Banking | 24% |
-| Hard reasoning | CritPt | 27% |
-| Knowledge/science | AA-Omniscience Accuracy + GDP.pdf | 16% |
-| Instruction/context | AA-LCR v1.1 | 9% |
+| Coding | Terminal-Bench v4.1 + FrontierCode-AA 2.0 | 24% |
+| Agentic/tool work | AutomationBench-AA + AA-Briefcase | 24% |
+| Hard reasoning | CritPt v2 Agentic Hard + HLE-Diamond | 25% |
+| Knowledge/science | Terminal-Bench-Science + AA-Omniscience v1.1 Accuracy | 17% |
+| Instruction/context | GDP.pdf + MLCR-AA Overall | 10% |
 
-A single Core item supplies its board's whole base; two items each supply half. Missing Core observations keep their fixed share with zero contribution; observed zero is valid. A configuration is excluded if any board has no observed Core or at least four configured Core items are missing. Representatives are chosen by descending inference priority and then slug **before** eligibility; evidence is never borrowed across configurations. Terminal v4 is the only scoring version. AIME, LiveCodeBench, GPQA and old short-math tests are excluded from Core. All AIME years are also excluded from Extra Tests. The current 19 Extra Tests include owner-run FrontierCode Main, DeepSWE v1.1, SWE-Marathon v1.1, FrontierMath Tier 4 v2, Epoch Chess/Mystery puzzles, EBR-bench Card-ban, OSWorld 2.0, and several difficult AA evaluations. Each published Extra Test needs at least three exact-configuration fitting observations; the full board registry and protocol limitations are in [Methodology](docs/methodology.html#extension-registry).
+Each refresh classifies every benchmark in each capability pool deterministically over a rolling 60-day freshness window relative to the latest release date into **Active Anchors** (core-family tests observed on ≥50% of recent releases), **Active Specialists** (targeted independent tests with ≥5 recent observations, contributing symmetrically under a 0.45 per-board weight cap), **Historical Bridges** (older or retired core-family tests with ≥10 total observations linking earlier generations without missing-as-zero cliffs), or **Frozen Snapshots** (isolated until refreshed). Representatives are chosen per `variantGroup` by descending `variantPriority` and then ascending slug **before** eligibility; exact configurations reuse the frozen deduplicated item parameters (`a ∈ [0.58, 1.73]`, `d`, `N_eff = 10`).
 
-The existing extension calculation remains: globally remove Core families and legacy Terminal, fit nonnegative-slope OLS only on complete-Core boards in the eligible representative cohort, retain positive residuals, aggregate `log(1 + sum(expm1(residual)))`, and cap with pooled positive-residual `mean + sqrt(2) * population_SD`. Incomplete-Core boards earn no extension bonus. Each board is `min(100, core + capped_bonus)`; AIndex is the sum of board score times its fixed weight. Exact configurations reuse the representative cohort's calibration.
+Eligibility requires at least one enabled benchmark in all five boards and at least five distinct families overall. Latent board ability `θ_ib` is projected via the **Test Characteristic Curve (TCC)** over each board's Active Anchors onto a 0–100 expected score, combined with fixed board weights (24/24/25/17/10), and paired with empirically dispersion-calibrated `±SE` uncertainty and an explicit evidence tier (`Full Active` / `Partial Active` / `Historical Bridge`). Full fitted parameters and pool details are auto-generated in [Methodology](docs/methodology.html#benchmark-registry).
 
-The displayed 0–100 points are direct scores. Named-model ordering preferences were used only to choose a historical experimental scheme; they never gate daily publication or retune weights. Legacy Scheme 18, equal-board 2PL and Rasch outputs remain historical/sensitivity audits.
+The displayed 0–100 points are direct TCC expected scores. Named-model ordering preferences never gate publication or retune weights. Legacy Mixed Core 07, Scheme 18, equal-board 2PL, and Rasch outputs remain optional historical/sensitivity audits.
 
 ## Update data
 
@@ -36,7 +36,7 @@ python benchmarks\discover_official_vendor_pages.py --output-json data\benchmark
 python benchmarks\collect_benchmark_scores.py --output-json data\benchmarks\benchmark_scores.json
 python benchmarks\validate_official_sources.py
 python scripts\build_docs_site.py
-python -B analysis\irt_leaderboard_exploration\validate_mixed_core_production.py --input docs\data\models.json
+python -B ainsights\ranking\validate_irt_v2.py --input docs\data\models.json
 ```
 
 The daily workflow refreshes Artificial Analysis and rebuilds the site; a separate
@@ -47,22 +47,19 @@ preserves previously discovered cards and pages during transient outages and
 feeds new candidates into the benchmark collector. Curated source specifications
 remain authoritative for versioned or multi-value benchmark semantics.
 
-The AA import covers the [Intelligence Index v4.3 suite](https://artificialanalysis.ai/methodology/intelligence-benchmarking),
-including AA-Briefcase, AutomationBench-AA, Terminal-Bench v4.0, GDP.pdf, and an
-explicit AA-LCR v1.1 column. AA-Briefcase and GDPval-AA v2 use the bounded
-`100 * clamp((Elo - 500) / 2000, 0, 1)` scale; these are Elo-derived points,
-not task pass percentages. The import uses the published current Elo/normalized
-fields, not the frozen-at-entry Elo values used internally by AA's composite.
-AutomationBench-AA uses objective completion with guardrail failures, GDP.pdf
-uses all-pass (not mean criterion pass rate), and the other new task scores are
-converted from fractions to percentages. Current unversioned `gdpval` manifest
-fields update **GDPval-AA v2**; the legacy GDPval-AA column is retained only as
-historical data. AA-LCR remains a compatibility alias for the current `lcr`
-field (v1.1), while Terminal-Bench v2.1 and v4.0 remain separate observations.
-SciCode's upstream v1.0.1 regrading continues through the existing `scicode` field.
-The exact pre-v4.3 CSV schema is accepted for migration without disabling row
-or score coverage validation. Adding these data columns makes them available
-to the site. The production Core registry is the fixed Mixed Core 07 table above.
+The AA import covers the [Intelligence Index v5 & Progress Index v1 suite](https://artificialanalysis.ai/methodology/intelligence-benchmarking),
+including Terminal-Bench v4.1, FrontierCode-AA 2.0, CritPt v2 Agentic Hard, HLE-Diamond,
+Terminal-Bench-Science, AA-Omniscience v1.1 Accuracy (kept strictly separate from legacy v1.0),
+MLCR-AA Overall, AA-Briefcase, AutomationBench-AA, GDP.pdf, AA-AnalystAgent (pass^5),
+EnterpriseOps-Gym, Harvey LAB-AA, FrontierPhysics, VIALS, HealthBench Professional, and MKA-Climb.
+AA-Briefcase and GDPval-AA v2 use the bounded `100 * clamp((Elo - 500) / 2000, 0, 1)` scale;
+these are Elo-derived points, not task pass percentages. The import uses the published current
+Elo/normalized fields, not the frozen-at-entry Elo values used internally by AA's composite.
+AutomationBench-AA uses objective completion with guardrail failures, GDP.pdf uses all-pass
+(not mean criterion pass rate), and the other task scores are converted from fractions to
+percentages. Prior v4.2/v4.3 CSV schemas are accepted during migration without disabling row or
+score coverage validation. Adding these data columns makes them available to the site and to
+AIndex v2's automatic freshness tiering in `registry/policies/aindex_irt_v2.json`.
 
 The AA scraper validates row and score coverage before atomically replacing the
 snapshot. A large SciCode withdrawal is accepted only when the models page and

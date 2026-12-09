@@ -1,24 +1,24 @@
 {
   "method_id": "aindex_mixed_core",
   "candidate_id": "mixed_core_mc07",
-  "calibration_population_size": 148,
-  "bonus_cap_per_board": 16.75730793041933,
+  "calibration_population_size": 161,
+  "bonus_cap_per_board": 16.167698193988862,
   "cap_rule": "mean_plus_sqrt2_sd",
   "exact_reuses_deduplicated_calibration": true,
   "variant_group": {
     "ranking_grain": "variant_group",
-    "row_count": 148,
-    "unique_slugs": 148,
-    "unique_variant_groups": 148,
+    "row_count": 161,
+    "unique_slugs": 161,
+    "unique_variant_groups": 161,
     "max_final_score_identity_error": 0.0,
     "passed": true,
     "failures": []
   },
   "exact_config": {
     "ranking_grain": "exact_config",
-    "row_count": 227,
-    "unique_slugs": 227,
-    "unique_variant_groups": 149,
+    "row_count": 253,
+    "unique_slugs": 253,
+    "unique_variant_groups": 163,
     "max_final_score_identity_error": 0.0,
     "passed": true,
     "failures": []
@@ -26,10 +26,35 @@
   "passed": true,
   "core_eligibility": {
     "variant_group": {
-      "requested_count": 493,
-      "eligible_count": 148,
-      "excluded_count": 345,
+      "requested_count": 542,
+      "eligible_count": 161,
+      "excluded_count": 381,
       "excluded_models": [
+        {
+          "slug": "astra-for-law-6-2",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "AutomationBench-AA",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 8,
+          "empty_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
         {
           "slug": "claude-opus-4-6-adaptive",
           "missing_core_items": [
@@ -60,6 +85,145 @@
           "missing_core_count": 4,
           "empty_boards": [
             "coding"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "glm-5-4",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gpt-6-2-astra",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gpt-6-2-sol",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "minimax-m4",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "muse-ember",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "muse-ember-1-1",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "quasar-1-2-358b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -123,6 +287,63 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "qwen4-max",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-hydrogen",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-neon",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -250,6 +471,27 @@
           ]
         },
         {
+          "slug": "qwen4-35b-a3b",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "gemini-3-pro",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -262,6 +504,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-carbon",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -398,6 +659,25 @@
           ]
         },
         {
+          "slug": "inkling-small-high",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "k2-v2",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -414,6 +694,21 @@
           "reason": [
             "board_missing_all",
             "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "mistral-large-4",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 3,
+          "empty_boards": [
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all"
           ]
         },
         {
@@ -510,6 +805,44 @@
             "agentic-tool-work",
             "hard-reasoning",
             "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "agnes-2-5-pro-beta",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "AutomationBench-AA",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf"
+          ],
+          "missing_core_count": 4,
+          "empty_boards": [
+            "knowledge-science"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "amazon-ergo",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
             "instruction-context"
           ],
           "reason": [
@@ -1541,6 +1874,25 @@
           ]
         },
         {
+          "slug": "ernie-5-5-flash",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "exaone-4-0-1-2b-reasoning",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -2282,25 +2634,6 @@
             "hard-reasoning",
             "knowledge-science",
             "instruction-context"
-          ],
-          "reason": [
-            "board_missing_all",
-            "missing_at_least_four"
-          ]
-        },
-        {
-          "slug": "gemma-4-12b",
-          "missing_core_items": [
-            "Terminal-Bench v4.0",
-            "SciCode",
-            "AutomationBench-AA",
-            "τ³-Banking",
-            "GDP.pdf"
-          ],
-          "missing_core_count": 5,
-          "empty_boards": [
-            "coding",
-            "agentic-tool-work"
           ],
           "reason": [
             "board_missing_all",
@@ -3462,6 +3795,39 @@
           ]
         },
         {
+          "slug": "inkling-2-mini",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "inkling-2-small",
+          "missing_core_items": [
+            "CritPt",
+            "AA-Omniscience Accuracy"
+          ],
+          "missing_core_count": 2,
+          "empty_boards": [
+            "hard-reasoning"
+          ],
+          "reason": [
+            "board_missing_all"
+          ]
+        },
+        {
           "slug": "intellect-3",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -3638,6 +4004,25 @@
           ]
         },
         {
+          "slug": "joyai-vl",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "jt-35b-flash",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -3650,6 +4035,24 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "jt-4-1-flash-236b-a21b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 4,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -3688,6 +4091,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "k2-horizon-32b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -4026,6 +4448,44 @@
           ]
         },
         {
+          "slug": "lfm3-1-7b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "lfm3-vl-2b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "ling-1t",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -4081,6 +4541,46 @@
           ]
         },
         {
+          "slug": "ling-3-2-air",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "ling-3-2-flash",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "ling-flash-2-0",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -4113,6 +4613,31 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "lingsante-3-1-flash",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "AutomationBench-AA",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 8,
+          "empty_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
             "instruction-context"
           ],
           "reason": [
@@ -4634,6 +5159,25 @@
           ]
         },
         {
+          "slug": "midm-k-3-0-pro",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "mimo-v2-0206",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -4741,6 +5285,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "minicpm5-15b-a2-5b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -5234,6 +5797,75 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "nanbeige4-3-33b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "nemotron-3-5-bolt-e4b-4gb",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "AutomationBench-AA",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 8,
+          "empty_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "nemotron-3-5-bolt-e4b-q4km-64k",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "AutomationBench-AA",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 8,
+          "empty_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -6766,6 +7398,27 @@
           ]
         },
         {
+          "slug": "solar-mini-4-5",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "solar-open-100b-reasoning",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -6979,6 +7632,64 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "step-5",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "tencent-hy4",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "tencent-hy4-flash",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -7242,9 +7953,9 @@
       ]
     },
     "exact_config": {
-      "requested_count": 697,
-      "eligible_count": 227,
-      "excluded_count": 470,
+      "requested_count": 782,
+      "eligible_count": 253,
+      "excluded_count": 529,
       "excluded_models": [
         {
           "slug": "glm-4-5v",
@@ -7278,6 +7989,27 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "minimax-m4",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -7680,6 +8412,31 @@
           ]
         },
         {
+          "slug": "nemotron-3-5-bolt-e4b-q4km-64k",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "AutomationBench-AA",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 8,
+          "empty_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "qwen3-5-2b-non-reasoning",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -7692,6 +8449,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-neon-low",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -7753,6 +8529,44 @@
           "missing_core_count": 4,
           "empty_boards": [
             "coding"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "ernie-5-5-flash",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-carbon-medium",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -8093,6 +8907,45 @@
             "agentic-tool-work",
             "hard-reasoning",
             "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "step-5",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "quasar-1-2-358b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
             "instruction-context"
           ],
           "reason": [
@@ -8669,6 +9522,42 @@
           ]
         },
         {
+          "slug": "mistral-large-4-medium",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 4,
+          "empty_boards": [
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gpt-6-2-sol-xhigh",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "grok-2-1212",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -8706,6 +9595,27 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "glm-5-4-low",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -8774,6 +9684,44 @@
             "agentic-tool-work",
             "hard-reasoning",
             "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "lfm3-vl-2b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-neon-medium",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
             "instruction-context"
           ],
           "reason": [
@@ -9106,6 +10054,31 @@
           ]
         },
         {
+          "slug": "lingsante-3-1-flash",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "AutomationBench-AA",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 8,
+          "empty_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "qwen3-235b-a22b-instruct-2507",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -9337,6 +10310,25 @@
             "agentic-tool-work",
             "hard-reasoning",
             "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "muse-wonder-high",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
             "instruction-context"
           ],
           "reason": [
@@ -10210,6 +11202,25 @@
           ]
         },
         {
+          "slug": "nanbeige4-3-33b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "doubao-seed-code",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -10645,6 +11656,50 @@
           ]
         },
         {
+          "slug": "astra-for-law-6-2",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "AutomationBench-AA",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 8,
+          "empty_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gpt-6-2-astra-xhigh",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "qwen3-1.7b-instruct-reasoning",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -10899,6 +11954,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "joyai-vl",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -11257,6 +12331,31 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "nemotron-3-5-bolt-e4b-4gb",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "AutomationBench-AA",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 8,
+          "empty_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -11922,6 +13021,25 @@
           ]
         },
         {
+          "slug": "gpt-6-2-astra",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "command-r-plus-04-2024",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -11991,6 +13109,27 @@
           ]
         },
         {
+          "slug": "ling-3-2-flash",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "gpt-4-turbo",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -12052,6 +13191,27 @@
             "agentic-tool-work",
             "hard-reasoning",
             "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "muse-ember-1-1",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
             "instruction-context"
           ],
           "reason": [
@@ -12135,6 +13295,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "muse-ember-xhigh",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -12228,6 +13407,25 @@
             "agentic-tool-work",
             "hard-reasoning",
             "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-neon",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
             "instruction-context"
           ],
           "reason": [
@@ -12464,6 +13662,25 @@
           ]
         },
         {
+          "slug": "gpt-6-2-sol-medium",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "granite-4-1-8b",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -12565,6 +13782,25 @@
           ]
         },
         {
+          "slug": "midm-k-3-0-pro",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "magistral-medium-2509",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -12657,6 +13893,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-hydrogen-low",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -12813,6 +14068,44 @@
           ]
         },
         {
+          "slug": "gpt-6-2-astra-medium",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "minicpm5-15b-a2-5b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "gemini-1-0-pro",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -12926,18 +14219,58 @@
           ]
         },
         {
-          "slug": "jt-4-1-flash-236b-a21b-non-reasoning",
+          "slug": "jt-4-1-flash-236b-a21b-0709-non-reasoning",
           "missing_core_items": [
             "Terminal-Bench v4.0",
             "SciCode",
             "AutomationBench-AA",
             "τ³-Banking",
+            "AA-Omniscience Accuracy",
             "GDP.pdf"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "agentic-tool-work",
+            "knowledge-science"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "k2-horizon-32b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
           ],
           "missing_core_count": 5,
           "empty_boards": [
-            "coding",
-            "agentic-tool-work"
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-carbon",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -13214,6 +14547,25 @@
           ]
         },
         {
+          "slug": "gemini-4-neon-high",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "minimax-m1-80k",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -13394,6 +14746,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gpt-6-2-sol",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -13595,6 +14966,25 @@
           ]
         },
         {
+          "slug": "tencent-hy4-flash",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "apriel-v1-6-15b-thinker",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -13626,6 +15016,25 @@
           "missing_core_count": 4,
           "empty_boards": [
             "coding"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gpt-6-2-sol-low",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -14106,6 +15515,24 @@
           ]
         },
         {
+          "slug": "jt-4-1-flash-236b-a21b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 4,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "deepseek-r1-distill-qwen-14b",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -14228,6 +15655,25 @@
             "agentic-tool-work",
             "hard-reasoning",
             "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-carbon-low",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
             "instruction-context"
           ],
           "reason": [
@@ -14472,6 +15918,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "inkling-high",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -14744,6 +16209,25 @@
           ]
         },
         {
+          "slug": "deepseek-v4-1-flash-1017-high",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "diffusiongemma-26b-a4b",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -14800,6 +16284,27 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "solar-mini-4-5",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -14907,6 +16412,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "lfm3-1-7b",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -15110,6 +16634,25 @@
           ]
         },
         {
+          "slug": "gpt-6-2-astra-low",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "claude-4-1-opus-thinking",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -15124,6 +16667,25 @@
             "coding",
             "agentic-tool-work",
             "knowledge-science"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gpt-6-2-sol-high",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -15306,6 +16868,46 @@
             "agentic-tool-work",
             "hard-reasoning",
             "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "amazon-ergo",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "tencent-hy4",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
             "instruction-context"
           ],
           "reason": [
@@ -15527,6 +17129,25 @@
           ]
         },
         {
+          "slug": "inkling-2-mini",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "qwen3-coder-30b-a3b-instruct",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -15539,6 +17160,44 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-hydrogen",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "gemini-4-hydrogen-high",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -15603,6 +17262,25 @@
           ]
         },
         {
+          "slug": "muse-ember",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "k2-v2-medium",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -15639,6 +17317,27 @@
             "agentic-tool-work",
             "hard-reasoning",
             "knowledge-science",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "qwen4-35b-a3b",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
             "instruction-context"
           ],
           "reason": [
@@ -15905,6 +17604,20 @@
           ]
         },
         {
+          "slug": "inkling-2-small",
+          "missing_core_items": [
+            "CritPt",
+            "AA-Omniscience Accuracy"
+          ],
+          "missing_core_count": 2,
+          "empty_boards": [
+            "hard-reasoning"
+          ],
+          "reason": [
+            "board_missing_all"
+          ]
+        },
+        {
           "slug": "gpt-5-5-pro",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -16148,6 +17861,21 @@
           ]
         },
         {
+          "slug": "mistral-large-4",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 3,
+          "empty_boards": [
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all"
+          ]
+        },
+        {
           "slug": "cogito-v2-1-reasoning",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -16333,6 +18061,25 @@
           ]
         },
         {
+          "slug": "gemini-4-hydrogen-medium",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "glm-5-non-reasoning",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -16364,6 +18111,46 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "ling-3-2-air",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "glm-5-4-high",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -16451,6 +18238,23 @@
           ]
         },
         {
+          "slug": "agnes-2-5-pro-beta",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "AutomationBench-AA",
+            "AA-Omniscience Accuracy",
+            "GDP.pdf"
+          ],
+          "missing_core_count": 4,
+          "empty_boards": [
+            "knowledge-science"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
           "slug": "nova-2-0-pro-reasoning-low",
           "missing_core_items": [
             "Terminal-Bench v4.0",
@@ -16482,6 +18286,25 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "inkling-small-high",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -16625,6 +18448,27 @@
           "empty_boards": [
             "coding",
             "agentic-tool-work"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "glm-5-4",
+          "missing_core_items": [
+            "Terminal-Bench v4.0",
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 6,
+          "empty_boards": [
+            "coding",
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -16794,18 +18638,37 @@
           ]
         },
         {
-          "slug": "gemma-4-12b",
+          "slug": "gpt-6-2-astra-high",
           "missing_core_items": [
-            "Terminal-Bench v4.0",
             "SciCode",
-            "AutomationBench-AA",
             "τ³-Banking",
-            "GDP.pdf"
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
           ],
           "missing_core_count": 5,
           "empty_boards": [
-            "coding",
-            "agentic-tool-work"
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "reason": [
+            "board_missing_all",
+            "missing_at_least_four"
+          ]
+        },
+        {
+          "slug": "qwen4-max",
+          "missing_core_items": [
+            "SciCode",
+            "τ³-Banking",
+            "CritPt",
+            "AA-Omniscience Accuracy",
+            "AA-LCR v1.1"
+          ],
+          "missing_core_count": 5,
+          "empty_boards": [
+            "hard-reasoning",
+            "instruction-context"
           ],
           "reason": [
             "board_missing_all",
@@ -16867,10 +18730,10 @@
     "extension_aggregator": "logsumexp_residual_t1",
     "extension_pool": "independent_audit",
     "cap_rule": "mean_plus_sqrt2_sd",
-    "bonus_cap_per_board": 16.75730793041933,
+    "bonus_cap_per_board": 16.167698193988862,
     "pooled_positive_residual_count": 252,
-    "pooled_positive_residual_mean": 7.275742642182157,
-    "pooled_positive_residual_population_sd": 6.704479111575485,
+    "pooled_positive_residual_mean": 6.991939199233139,
+    "pooled_positive_residual_population_sd": 6.48824140772523,
     "board_order": [
       "coding",
       "agentic-tool-work",
@@ -16885,9 +18748,10 @@
       "knowledge-science": 16,
       "instruction-context": 9
     },
-    "population_size": 148,
+    "population_size": 161,
     "population_slugs": [
       "claude-fable-5-1",
+      "claude-fable-5-2",
       "claude-haiku-5-5",
       "claude-opus-4-8",
       "claude-opus-5",
@@ -16896,6 +18760,7 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5",
       "deepseek-v4-1-flash",
+      "deepseek-v4-1-flash-1017",
       "deepseek-v4-flash",
       "deepseek-v4-flash-0420",
       "deepseek-v4-flash-vision",
@@ -16903,15 +18768,19 @@
       "deepseek-v4-pro-0424",
       "glm-5-2",
       "glm-5-3",
+      "glm-5-3-flash",
       "gpt-5-6-luna",
       "gpt-5-6-sol",
       "gpt-5-6-terra",
       "gpt-6-1-sol",
+      "gpt-6-1-terra",
       "gpt-6-astra",
       "gpt-6-luna",
       "gpt-6-sol",
       "kimi-k3",
       "muse-spark-1-3",
+      "muse-wonder",
+      "muse-wonder-full",
       "quasar-438b",
       "qwen3-7-max",
       "gpt-5-4-mini",
@@ -16922,6 +18791,7 @@
       "inkling",
       "muse-spark-1-1",
       "muse-spark-1-2",
+      "muse-spark-open",
       "qwen3-8-27b",
       "gemini-3-5-flash",
       "gemini-3-6-flash",
@@ -16937,6 +18807,7 @@
       "muse-glimmer",
       "o3-mini-high",
       "a-x-k2",
+      "agnes-2-5-pro-theta",
       "apodex-1-1",
       "celeris-1",
       "claude-4-5-haiku-reasoning",
@@ -16955,19 +18826,18 @@
       "gemini-3-5-flash-lite",
       "gemma-3-12b",
       "gemma-3-27b",
+      "gemma-4-12b",
       "gemma-4-26b-a4b",
       "gemma-4-31b",
       "gemma-4-e4b",
       "glm-5-1",
-      "glm-5-3-flash",
       "gpt-5-5-instant-06-26",
       "granite-4-2-30b",
       "granite-4-2-3b",
       "granite-4-2-8b",
       "hy3",
-      "inkling-small",
-      "jt-4-1-flash-236b-a21b",
-      "k-exaone-2-0-0803",
+      "jt-4-1-flash-236b-a21b-0709",
+      "k-exaone-2-0",
       "k2-horizon-0-9b",
       "k2-horizon-3-7b",
       "k2-horizon-375b-a23b",
@@ -16975,12 +18845,14 @@
       "k2-horizon-mova-36b-a4b",
       "kimi-k2-6",
       "kimi-k2-7-code",
+      "kimi-k3-1-pro",
       "lfm2-5-2-6b",
       "ling-3-0-flash",
       "ling-3-0-flash-fin",
       "ling-3-0-flash-vl",
       "ling-3-0-tiny",
       "ling-3-1-flash",
+      "ling-3-1-flash-1001",
       "llama-4-maverick",
       "llama-4-scout",
       "longcat-2-0",
@@ -16993,18 +18865,21 @@
       "minicpm5-2b",
       "minimax-m2-7",
       "minimax-m3",
+      "minimax-m3-1-flash",
       "ministral-3-14b",
       "ministral-3-3b",
       "ministral-3-8b",
       "mistral-large-3",
-      "mistral-large-4",
+      "mistral-large-4-preview",
       "mistral-medium-3-1",
       "mistral-medium-3-5",
       "mistral-small-3-1",
       "mistral-small-3-2",
       "mistral-small-4",
       "motif-3",
+      "nemotron-3-5-bolt-74b-a9b",
       "nemotron-3-5-lightning",
+      "nemotron-3-5-super-vl",
       "nex-n2-pro",
       "north-mini-code",
       "nvidia-nemotron-3-nano-30b-a3b-reasoning",
@@ -17027,25 +18902,28 @@
       "qwen3-8-max-0803",
       "qwen3-8b-instruct-reasoning",
       "qwen3-coder-next",
+      "reflection-beam",
       "ring-2-6-1t",
       "solar-mini4",
       "solar-open2-250b",
       "solar-pro-3",
       "solar-pro4",
       "step-3-7-flash",
-      "step-5",
+      "step-5-preview",
       "trinity-large-thinking"
     ],
     "population_variant_groups": [
-      "claude fable 5 1 with fallback",
+      "claude fable 5 1",
+      "claude fable 5 2",
       "claude haiku 5 5",
       "claude opus 4 8",
       "claude opus 5",
-      "claude opus 5 5 with fallback",
+      "claude opus 5 5",
       "claude sonnet 4 6",
       "claude sonnet 5",
-      "claude sonnet 5 5 with fallback",
+      "claude sonnet 5 5",
       "deepseek v4 1 flash",
+      "deepseek v4 1 flash 1017",
       "deepseek v4 flash 0731",
       "deepseek v4 flash",
       "deepseek v4 flash vision",
@@ -17053,15 +18931,19 @@
       "deepseek v4 pro",
       "glm 5 2",
       "glm 5 3",
+      "glm 5 3 flash",
       "gpt 5 6 luna",
       "gpt 5 6 sol",
       "gpt 5 6 terra",
       "gpt 6 1 sol",
+      "gpt 6 1 terra",
       "gpt 6 astra",
       "gpt 6 luna",
       "gpt 6 sol",
       "kimi k3",
       "muse spark 1 3",
+      "muse wonder",
+      "muse wonder full",
       "quasar 438b",
       "qwen3 7 max",
       "gpt 5 4 mini",
@@ -17072,6 +18954,7 @@
       "inkling",
       "muse spark 1 1",
       "muse spark 1 2",
+      "muse spark open",
       "qwen3 8 27b",
       "gemini 3 5 flash",
       "gemini 3 6 flash",
@@ -17087,11 +18970,12 @@
       "muse glimmer",
       "o3 mini",
       "a x k2",
+      "agnes 2 5 pro theta",
       "apodex 1 1",
       "celeris 1",
       "claude 4 5 haiku",
       "claude 4 5 sonnet",
-      "claude fable 5 with fallback",
+      "claude fable 5",
       "deepseek r1 jan",
       "deepseek v3 dec",
       "deepseek v3 0324",
@@ -17105,18 +18989,17 @@
       "gemini 3 5 flash lite",
       "gemma 3 12b",
       "gemma 3 27b",
+      "gemma 4 12b",
       "gemma 4 26b a4b",
       "gemma 4 31b",
       "gemma 4 e4b",
       "glm 5 1",
-      "glm 5 3 flash",
       "gpt 5 5 instant june 2026",
       "granite 4 2 30b",
       "granite 4 2 3b",
       "granite 4 2 8b",
       "hy3",
-      "inkling small",
-      "jt 4 1 flash 236b a21b",
+      "jt 4 1 flash 236b a21b 0709",
       "k exaone 2 0",
       "k2 horizon 0 9b",
       "k2 horizon 3 7b",
@@ -17125,11 +19008,13 @@
       "k2 horizon mova 36b a4b",
       "kimi k2 6",
       "kimi k2 7 code",
+      "kimi k3 1 pro",
       "lfm2 5 2 6b",
       "ling 3 0 flash",
       "ling 3 0 flash fin",
       "ling 3 0 flash vl",
       "ling 3 0 tiny",
+      "ling 3 1 flash 1019",
       "ling 3 1 flash",
       "llama 4 maverick",
       "llama 4 scout",
@@ -17143,6 +19028,7 @@
       "minicpm5 2b",
       "minimax m2 7",
       "minimax m3",
+      "minimax m3 1 flash",
       "ministral 3 14b",
       "ministral 3 3b",
       "ministral 3 8b",
@@ -17154,7 +19040,9 @@
       "mistral small 3 2",
       "mistral small 4",
       "motif 3",
+      "nemotron 3 5 bolt 74b a9b",
       "nemotron 3 5 lightning",
+      "nemotron 3 5 super vl",
       "nex n2 pro",
       "north mini code",
       "nemotron 3 nano",
@@ -17177,6 +19065,7 @@
       "qwen3 8 max",
       "qwen3 8b",
       "qwen3 coder next",
+      "beam 1 0",
       "ring 2 6 1t",
       "solar mini 4",
       "solar open2 250b",
@@ -17235,7 +19124,7 @@
         ],
         "core_item_count": 2,
         "extension_item_count": 3,
-        "complete_core_models": 139,
+        "complete_core_models": 153,
         "weight": 24
       },
       "agentic-tool-work": {
@@ -17248,7 +19137,7 @@
           {
             "item_id": "τ³-Banking",
             "score_key": "τ³-Banking",
-            "canonical_family": "tau3-banking"
+            "canonical_family": "τ³-Banking"
           }
         ],
         "extension_items": [
@@ -17266,36 +19155,36 @@
             "score_key": "benchmark:aa-analyst-agent-pass5",
             "canonical_family": "aa-analyst-agent",
             "enabled": true,
-            "observed_count": 13,
-            "slope": 1.0409744889768315,
-            "intercept": -0.4954580715481356
+            "observed_count": 11,
+            "slope": 1.023897520163302,
+            "intercept": -0.19565964750515974
           },
           {
             "item_id": "terminal-bench-science-aa",
             "score_key": "benchmark:terminal-bench-science-aa",
             "canonical_family": "terminal-bench-science",
             "enabled": true,
-            "observed_count": 13,
-            "slope": 0.6868999410425022,
-            "intercept": -15.982228188190916
+            "observed_count": 11,
+            "slope": 0.6628316676523255,
+            "intercept": -15.479778339326241
           },
           {
             "item_id": "aa-briefcase-rubric-pass-rate",
             "score_key": "benchmark:aa-briefcase-rubric-pass-rate",
             "canonical_family": "aa-briefcase",
             "enabled": true,
-            "observed_count": 18,
-            "slope": 0.8559002249581257,
-            "intercept": 6.361311597728367
+            "observed_count": 16,
+            "slope": 0.8458646941826825,
+            "intercept": 6.5330628894589395
           },
           {
             "item_id": "harvey-lab-aa-all-pass-rate",
             "score_key": "benchmark:harvey-lab-aa-all-pass-rate",
             "canonical_family": "harvey-lab",
             "enabled": true,
-            "observed_count": 9,
-            "slope": 0.25317092140047703,
-            "intercept": -0.05915643005917559
+            "observed_count": 7,
+            "slope": 0.23295177625181493,
+            "intercept": 0.141202640065897
           },
           {
             "item_id": "toolathlon-verified-owner",
@@ -17389,14 +19278,14 @@
             "score_key": "Humanity's Last Exam",
             "canonical_family": "hle",
             "enabled": true,
-            "observed_count": 148,
-            "slope": 1.4502640029853207,
-            "intercept": 15.206957132213958
+            "observed_count": 161,
+            "slope": 1.4203439604557637,
+            "intercept": 15.312449429061434
           }
         ],
         "core_item_count": 1,
         "extension_item_count": 5,
-        "complete_core_models": 148,
+        "complete_core_models": 161,
         "weight": 27
       },
       "knowledge-science": {
@@ -17418,14 +19307,14 @@
             "score_key": "benchmark:mlcr-aa-overall",
             "canonical_family": "mlcr-aa",
             "enabled": true,
-            "observed_count": 26,
-            "slope": 1.0049137931123018,
-            "intercept": -0.010758864163761928
+            "observed_count": 21,
+            "slope": 0.5898047559330951,
+            "intercept": 8.132355827591617
           }
         ],
         "core_item_count": 2,
         "extension_item_count": 1,
-        "complete_core_models": 141,
+        "complete_core_models": 139,
         "weight": 16
       },
       "instruction-context": {
@@ -17442,14 +19331,14 @@
             "score_key": "IFBench",
             "canonical_family": "ifbench",
             "enabled": true,
-            "observed_count": 76,
-            "slope": 0.5282062089490951,
-            "intercept": 29.643719443736586
+            "observed_count": 77,
+            "slope": 0.5298031212852498,
+            "intercept": 29.68671935143354
           }
         ],
         "core_item_count": 1,
         "extension_item_count": 1,
-        "complete_core_models": 148,
+        "complete_core_models": 161,
         "weight": 9
       }
     }
@@ -17458,9 +19347,9 @@
     "method_id": "aindex_mixed_core",
     "candidate_id": "mixed_core_mc07",
     "independent_of_production_scoring_module": true,
-    "variant_group_count": 148,
-    "exact_config_count": 227,
-    "cap": 16.75730793041933,
+    "variant_group_count": 161,
+    "exact_config_count": 253,
+    "cap": 16.167698193988862,
     "profiles_checked": true,
     "passed": true,
     "failures": []

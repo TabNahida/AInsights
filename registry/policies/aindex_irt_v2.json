@@ -1,0 +1,391 @@
+{
+  "method_id": "aindex_irt_v2",
+  "candidate_id": "irt_v2_2pl_fresh60",
+  "policy_version": "aindex-irt-v2-2pl-fresh60-2026-12-09",
+  "display_name": "AIndex v2 (Continuous 2PL-IRT)",
+  "display_name_zh": "AIndex v2（连续 2PL-IRT）",
+  "model_family": "multi_pillar_continuous_2pl_irt",
+  "score_projection": "active_anchor_tcc_0_100",
+  "freshness_window_days": 60,
+  "active_anchor_min_ratio": 0.5,
+  "active_specialist_min_recent": 5,
+  "bridge_min_total": 10,
+  "min_item_observations": 5,
+  "n_eff": 10.0,
+  "prior_theta_sd": 2.5,
+  "prior_d_sd": 4.0,
+  "prior_log_a_sd": 0.35,
+  "log_a_bound": 0.55,
+  "score_eps": 0.005,
+  "lcb_lambda": 0.0,
+  "specialist_budget_per_board": 0.45,
+  "specialist_max_per_item": 0.30,
+  "bridge_weight_when_anchors_complete": 0.25,
+  "bridge_weight_when_anchors_incomplete": 0.90,
+  "calibration_tier_weights": {
+    "active_anchor": 1.0,
+    "bridge": 0.90,
+    "active_specialist": 0.45
+  },
+  "min_boards_observed": 5,
+  "min_families_observed": 5,
+  "board_order": [
+    "coding",
+    "agentic-tool-work",
+    "hard-reasoning",
+    "knowledge-science",
+    "instruction-context"
+  ],
+  "boards": {
+    "coding": {
+      "label": "Coding",
+      "label_zh": "代码编程",
+      "weight": 24,
+      "items": [
+        {
+          "score_key": "Terminal-Bench v4.1",
+          "family": "terminal-bench",
+          "role": "core_family",
+          "title": "Terminal-Bench v4.1",
+          "scope": "AA common-protocol CLI & software engineering evaluation (v4.1 hardened verifiers)."
+        },
+        {
+          "score_key": "Terminal-Bench v4.0",
+          "family": "terminal-bench",
+          "role": "core_family",
+          "title": "Terminal-Bench v4.0",
+          "scope": "Prior Terminal-Bench generation used as a calibrated bridge for earlier models."
+        },
+        {
+          "score_key": "Terminal-Bench v2.1",
+          "family": "terminal-bench",
+          "role": "core_family",
+          "title": "Terminal-Bench v2.1",
+          "scope": "Earlier Terminal-Bench generation used for cross-era bridge linking."
+        },
+        {
+          "score_key": "Terminal-Bench Hard",
+          "family": "terminal-bench",
+          "role": "core_family",
+          "title": "Terminal-Bench Hard",
+          "scope": "Legacy Terminal-Bench Hard suite used for cross-era bridge linking."
+        },
+        {
+          "score_key": "FrontierCode-AA 2.0",
+          "family": "frontiercode-aa",
+          "role": "core_family",
+          "title": "FrontierCode-AA 2.0",
+          "scope": "AA private 132-task real open-source repository agentic coding evaluation."
+        },
+        {
+          "score_key": "FrontierCode",
+          "family": "frontiercode-aa",
+          "role": "core_family",
+          "title": "FrontierCode (v1)",
+          "scope": "Prior FrontierCode generation used for bridge linking."
+        },
+        {
+          "score_key": "LiveCodeBench",
+          "family": "livecodebench",
+          "role": "core_family",
+          "title": "LiveCodeBench",
+          "scope": "Legacy competitive programming suite used for historical bridge linking."
+        },
+        {
+          "score_key": "benchmark:frontiercode-v1-1-main-cognition",
+          "family": "frontiercode-cognition",
+          "role": "specialist",
+          "title": "FrontierCode v1.1 Main",
+          "scope": "Cognition official Main leaderboard (auto-activates when refreshed within 60 days)."
+        },
+        {
+          "score_key": "benchmark:deepswe-v1-1-owner-mini-swe-agent",
+          "family": "deepswe",
+          "role": "specialist",
+          "title": "DeepSWE v1.1 owner run",
+          "scope": "DataCurve 113-task mini-swe-agent pass@1 (auto-activates when refreshed within 60 days)."
+        },
+        {
+          "score_key": "benchmark:swe-marathon-v1-1-owner",
+          "family": "swe-marathon",
+          "role": "specialist",
+          "title": "SWE-Marathon v1.1 owner run",
+          "scope": "Owner-run 20 long software tasks (auto-activates when refreshed within 60 days)."
+        }
+      ]
+    },
+    "agentic-tool-work": {
+      "label": "Agentic/tool work",
+      "label_zh": "智能体与办公",
+      "weight": 24,
+      "items": [
+        {
+          "score_key": "AutomationBench-AA",
+          "family": "automationbench",
+          "role": "core_family",
+          "title": "AutomationBench-AA",
+          "scope": "AA common-protocol end-to-end workflow and automation agent evaluation."
+        },
+        {
+          "score_key": "AA-Briefcase",
+          "family": "briefcase",
+          "role": "core_family",
+          "title": "AA-Briefcase",
+          "scope": "AA knowledge-work and multi-artifact agentic evaluation (bounded Elo scale)."
+        },
+        {
+          "score_key": "GDPval-AA v2",
+          "family": "gdpval",
+          "role": "core_family",
+          "title": "GDPval-AA v2",
+          "scope": "Prior AA real-world knowledge-work Elo evaluation used for bridge linking."
+        },
+        {
+          "score_key": "τ³-Banking",
+          "family": "tau-banking",
+          "role": "core_family",
+          "title": "τ³-Banking",
+          "scope": "Retired AA multi-turn tool-use banking evaluation used for historical bridge linking."
+        },
+        {
+          "score_key": "τ²-Bench Telecom",
+          "family": "tau-telecom",
+          "role": "core_family",
+          "title": "τ²-Bench Telecom",
+          "scope": "Legacy AA telecom tool-use benchmark used for historical bridge linking."
+        },
+        {
+          "score_key": "AA-AnalystAgent (pass^5)",
+          "family": "analyst-agent",
+          "role": "specialist",
+          "title": "AA-AnalystAgent (pass^5)",
+          "scope": "AA private 80-task data-analyst agent evaluation requiring all five repeats to pass."
+        },
+        {
+          "score_key": "EnterpriseOps-Gym",
+          "family": "enterprise-ops",
+          "role": "specialist",
+          "title": "EnterpriseOps-Gym",
+          "scope": "AA enterprise operations tool-use and multi-step workflow benchmark."
+        },
+        {
+          "score_key": "Harvey LAB-AA",
+          "family": "harvey-lab",
+          "role": "specialist",
+          "title": "Harvey LAB-AA",
+          "scope": "AA private 120-task legal agentic rubric all-pass evaluation."
+        },
+        {
+          "score_key": "ITBench-AA",
+          "family": "itbench",
+          "role": "specialist",
+          "title": "ITBench-AA",
+          "scope": "AA site-reliability and IT operations agent evaluation."
+        },
+        {
+          "score_key": "APEX-Agents-AA",
+          "family": "apex-agents",
+          "role": "specialist",
+          "title": "APEX-Agents-AA",
+          "scope": "AA Mercor 452-task Stirrup agent strict pass@1 evaluation."
+        },
+        {
+          "score_key": "benchmark:osworld-v2-v2026-06-24-standard-500",
+          "family": "osworld-v2",
+          "role": "specialist",
+          "title": "OSWorld 2.0",
+          "scope": "Official 108-task desktop OS agent benchmark (auto-activates when refreshed within 60 days)."
+        },
+        {
+          "score_key": "benchmark:toolathlon-verified-owner",
+          "family": "toolathlon",
+          "role": "specialist",
+          "title": "Toolathlon-Verified",
+          "scope": "HKUST owner leaderboard Pass@1 (auto-activates when refreshed within 60 days)."
+        },
+        {
+          "score_key": "benchmark:agents-last-exam-v1-overall-pass-rate",
+          "family": "agents-last-exam",
+          "role": "specialist",
+          "title": "Agents' Last Exam V1",
+          "scope": "Berkeley RDI owner-run pass rate (auto-activates when refreshed within 60 days)."
+        }
+      ]
+    },
+    "hard-reasoning": {
+      "label": "Hard reasoning",
+      "label_zh": "高难推理",
+      "weight": 25,
+      "items": [
+        {
+          "score_key": "CritPt v2 Agentic Hard",
+          "family": "critpt",
+          "role": "core_family",
+          "title": "CritPt v2 Agentic Hard",
+          "scope": "AA private 40-problem research-level physics reasoning hard subset with code execution."
+        },
+        {
+          "score_key": "CritPt",
+          "family": "critpt",
+          "role": "core_family",
+          "title": "CritPt (v1)",
+          "scope": "Prior CritPt generation used as a calibrated cross-era bridge."
+        },
+        {
+          "score_key": "HLE-Diamond",
+          "family": "hle",
+          "role": "core_family",
+          "title": "HLE-Diamond",
+          "scope": "Curated 1,000-question evolution of Humanity's Last Exam under AA common protocol."
+        },
+        {
+          "score_key": "Humanity's Last Exam",
+          "family": "hle",
+          "role": "core_family",
+          "title": "Humanity's Last Exam (v1)",
+          "scope": "Prior HLE no-tools AA evaluation used as a calibrated cross-era bridge."
+        },
+        {
+          "score_key": "FrontierPhysics",
+          "family": "frontierphysics",
+          "role": "specialist",
+          "title": "FrontierPhysics",
+          "scope": "AA frontier theoretical & computational physics reasoning evaluation."
+        },
+        {
+          "score_key": "VIALS",
+          "family": "vials",
+          "role": "specialist",
+          "title": "VIALS",
+          "scope": "AA active hard analytical & structured reasoning benchmark."
+        },
+        {
+          "score_key": "benchmark:frontiermath-tier-4-v2-epoch",
+          "family": "frontiermath",
+          "role": "specialist",
+          "title": "FrontierMath Tier 4 v2",
+          "scope": "Epoch-run Tier 4 v2 math evaluation (auto-activates when refreshed within 60 days)."
+        },
+        {
+          "score_key": "benchmark:epoch-chess-puzzles-v1-1-6",
+          "family": "epoch-chess",
+          "role": "specialist",
+          "title": "Chess Puzzles v1.1.6",
+          "scope": "Epoch unpublished FEN chess puzzles (auto-activates when refreshed within 60 days)."
+        },
+        {
+          "score_key": "benchmark:epoch-mystery-game-puzzles-v1-0-4",
+          "family": "epoch-mystery",
+          "role": "specialist",
+          "title": "Mystery Game Puzzles v1.0.4",
+          "scope": "Epoch hidden-identity deduction games (auto-activates when refreshed within 60 days)."
+        },
+        {
+          "score_key": "benchmark:epoch-ebr-bench-card-ban-v4",
+          "family": "epoch-ebr",
+          "role": "specialist",
+          "title": "EBR-bench v4 Card-ban",
+          "scope": "Epoch single-agent strategic card-ban evaluation (auto-activates when refreshed within 60 days)."
+        },
+        {
+          "score_key": "benchmark:arc-agi-3-standard",
+          "family": "arc-agi-3",
+          "role": "specialist",
+          "title": "ARC-AGI-3 Standard",
+          "scope": "ARC Prize Standard harness evaluation (auto-activates when refreshed within 60 days)."
+        }
+      ]
+    },
+    "knowledge-science": {
+      "label": "Knowledge/science",
+      "label_zh": "知识与科学",
+      "weight": 17,
+      "items": [
+        {
+          "score_key": "Terminal-Bench-Science",
+          "family": "terminal-bench-science",
+          "role": "core_family",
+          "title": "Terminal-Bench-Science",
+          "scope": "AA 70-task scientific research terminal agent evaluation across scientific domains."
+        },
+        {
+          "score_key": "SciCode",
+          "family": "scicode",
+          "role": "core_family",
+          "title": "SciCode",
+          "scope": "Prior scientific computing benchmark used for cross-era bridge linking."
+        },
+        {
+          "score_key": "AA-Omniscience v1.1 Accuracy",
+          "family": "omniscience-acc",
+          "role": "core_family",
+          "title": "AA-Omniscience v1.1 Accuracy",
+          "scope": "AA v1.1 3,000-question private domain-knowledge factual accuracy evaluation."
+        },
+        {
+          "score_key": "AA-Omniscience Accuracy",
+          "family": "omniscience-acc",
+          "role": "core_family",
+          "title": "AA-Omniscience v1.0 Accuracy",
+          "scope": "Prior AA-Omniscience v1.0 accuracy used as a calibrated bridge for earlier models."
+        },
+        {
+          "score_key": "GPQA Diamond",
+          "family": "gpqa",
+          "role": "core_family",
+          "title": "GPQA Diamond",
+          "scope": "Legacy graduate-level science QA benchmark used for historical bridge linking."
+        },
+        {
+          "score_key": "HealthBench Professional",
+          "family": "healthbench",
+          "role": "specialist",
+          "title": "HealthBench Professional",
+          "scope": "AA clinical medical reasoning benchmark evaluated on professional rubric criteria."
+        },
+        {
+          "score_key": "MKA-Climb",
+          "family": "mka-climb",
+          "role": "specialist",
+          "title": "MKA-Climb",
+          "scope": "AA domain-knowledge and multi-step scientific mastery benchmark."
+        }
+      ]
+    },
+    "instruction-context": {
+      "label": "Instruction/context",
+      "label_zh": "文档与长上下文",
+      "weight": 10,
+      "items": [
+        {
+          "score_key": "GDP.pdf",
+          "family": "gdp-pdf",
+          "role": "core_family",
+          "title": "GDP.pdf",
+          "scope": "AA complex multi-page PDF document comprehension and all-pass extraction evaluation."
+        },
+        {
+          "score_key": "MLCR-AA Overall",
+          "family": "mlcr",
+          "role": "core_family",
+          "title": "MLCR-AA Overall",
+          "scope": "AA private medical long-context reasoning overall score (accuracy, completeness, conciseness)."
+        },
+        {
+          "score_key": "AA-LCR v1.1",
+          "family": "aa-lcr",
+          "role": "core_family",
+          "title": "AA-LCR v1.1",
+          "scope": "Prior AA long-context reasoning benchmark used as a calibrated bridge for earlier models."
+        },
+        {
+          "score_key": "IFBench",
+          "family": "ifbench",
+          "role": "core_family",
+          "title": "IFBench (AA)",
+          "scope": "Prior AA 294-question instruction-following benchmark used for historical bridge linking."
+        }
+      ]
+    }
+  }
+}

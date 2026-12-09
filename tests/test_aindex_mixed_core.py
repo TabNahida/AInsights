@@ -160,15 +160,22 @@ class MixedCoreProductionTests(unittest.TestCase):
             "benchmark:mcp-atlas",
         })
 
-    def test_methodology_registry_matches_scoring_registry(self):
-        html = (Path(__file__).resolve().parents[1] / "docs/methodology.html").read_text(
-            encoding="utf-8"
-        )
-        listed = re.findall(r'data-extension-key="([^"]+)" data-boards="([^"]+)"', html)
-        expected = [(key, board) for board, keys in scoring.EXTENSION_ITEMS.items()
-                    for key in keys]
-        self.assertCountEqual(listed, expected)
-        self.assertEqual(len(listed), len(expected))
+    def test_policy_registry_matches_scoring_registry(self):
+        validator_pairs = [
+            (key, board)
+            for board, keys in validator.EXTENSIONS.items()
+            for key in keys
+        ]
+        expected = [
+            (key, board)
+            for board, keys in scoring.EXTENSION_ITEMS.items()
+            for key in keys
+        ]
+        self.assertCountEqual(validator_pairs, expected)
+        self.assertEqual(len(validator_pairs), len(expected))
+        for policy in CURRENT_EXTENSION_POLICIES:
+            for board in policy.boards:
+                self.assertIn((policy.score_key, board), expected)
 
     def test_ifbench_uses_the_independent_aa_score_protocol(self):
         policy = next(p for p in CURRENT_EXTENSION_POLICIES if p.score_key == "IFBench")

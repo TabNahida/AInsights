@@ -17,40 +17,15 @@ GENERATED_HTML = (
     "provider.html",
     "benchmark.html",
     "model.html",
+    "methodology.html",
 )
 
-ANALYSIS_OUTPUTS = (
-    "full_rankings_aindex_scheme18.csv",
-    "top50_aindex_scheme18.csv",
-    "full_rankings_exact_config_aindex_scheme18.csv",
-    "top50_exact_config_aindex_scheme18.csv",
-    "aindex_scheme18_validation_summary.json",
-    "full_rankings_aindex_mixed_core.csv",
-    "top50_aindex_mixed_core.csv",
-    "full_rankings_exact_config_aindex_mixed_core.csv",
-    "top50_exact_config_aindex_mixed_core.csv",
-    "aindex_mixed_core_validation_summary.json",
-    "exact_config_multi_method_full_rankings.csv",
-    "exact_config_score_visibility_audit.csv",
-    "full_rankings_exact_config_twopl_sparse_80_20_score.csv",
-    "full_rankings_twopl_sparse_80_20_score.csv",
-    "key_pair_overlap_audit.csv",
-    "method_stability.csv",
-    "multi_method_full_rankings.csv",
-    "multi_method_top50.csv",
-    "multi_method_validation_summary.json",
-    "score_order_validation_summary.json",
-    "target_exact_config_comparison.csv",
-    "target_source_coverage_audit.csv",
-    "top50_exact_config_twopl_sparse_80_20_score.csv",
-    "top50_global_family_percentile.csv",
-    "top50_percentile_mean_equal_board.csv",
-    "top50_percentile_median_equal_board.csv",
-    "top50_rasch_dense_item_sensitivity.csv",
-    "top50_rasch_equal_board.csv",
-    "top50_rasch_sparse_item_sensitivity.csv",
-    "top50_twopl_equal_board.csv",
-    "top50_twopl_sparse_80_20_score.csv",
+PRODUCTION_ANALYSIS_OUTPUTS = (
+    "full_rankings_aindex_irt_v2.csv",
+    "top50_aindex_irt_v2.csv",
+    "full_rankings_exact_config_aindex_irt_v2.csv",
+    "top50_exact_config_aindex_irt_v2.csv",
+    "aindex_irt_v2_validation_summary.json",
 )
 
 
@@ -76,10 +51,16 @@ class UpdateWorkflowTests(unittest.TestCase):
         )
 
     def assert_generated_site_paths_are_staged(self, workflow: str) -> None:
-        self.assertIn("git add -- docs/data/models.json docs/data/models.js", workflow)
+        self.assertIn("git add -- data/facts/observations.jsonl", workflow)
+        self.assertIn(
+            "docs/data/models.json docs/data/manifest.json docs/data/index.json "
+            "docs/data/benchmarks.json docs/data/pricing.json docs/data/models",
+            workflow,
+        )
+        self.assertNotRegex(workflow, r"docs/data/models\.js(?:\s|$)")
         for filename in GENERATED_HTML:
             self.assertRegex(workflow, rf"git add -- [^\n]*docs/{filename}(?:\s|$)")
-        for filename in ANALYSIS_OUTPUTS:
+        for filename in PRODUCTION_ANALYSIS_OUTPUTS:
             self.assertIn(
                 f"git add -- analysis/irt_leaderboard_exploration/outputs/{filename}",
                 workflow,
@@ -96,7 +77,7 @@ class UpdateWorkflowTests(unittest.TestCase):
         )
         self.assertIn("python scripts/build_docs_site.py", workflow)
         self.assertIn(
-            "python -B analysis/irt_leaderboard_exploration/validate_mixed_core_production.py --input docs/data/models.json",
+            "python -B ainsights/ranking/validate_irt_v2.py --input docs/data/models.json",
             workflow,
         )
         self.assertEqual(workflow.count("python -B -m unittest discover -s tests"), 1)
@@ -114,7 +95,7 @@ class UpdateWorkflowTests(unittest.TestCase):
 
         scrape_position = workflow.index("python ArtificialAnalysis/scrape_artificial_analysis.py")
         build_position = workflow.index("python scripts/build_docs_site.py")
-        validate_position = workflow.index("validate_mixed_core_production.py")
+        validate_position = workflow.index("ainsights/ranking/validate_irt_v2.py")
         tests_position = workflow.index("python -B -m unittest discover -s tests")
         commit_position = workflow.index('git commit -m "Update Artificial Analysis model data"')
         self.assertLess(scrape_position, build_position)
@@ -134,7 +115,7 @@ class UpdateWorkflowTests(unittest.TestCase):
         self.assertIn("python benchmarks/validate_official_sources.py", workflow)
         self.assertIn("python scripts/build_docs_site.py", workflow)
         self.assertIn(
-            "python -B analysis/irt_leaderboard_exploration/validate_mixed_core_production.py --input docs/data/models.json",
+            "python -B ainsights/ranking/validate_irt_v2.py --input docs/data/models.json",
             workflow,
         )
         self.assertIn("python -B -m unittest discover -s tests", workflow)
@@ -150,7 +131,7 @@ class UpdateWorkflowTests(unittest.TestCase):
         collector_position = workflow.index("collect_benchmark_scores.py")
         policy_position = workflow.index("validate_official_sources.py")
         build_position = workflow.index("python scripts/build_docs_site.py")
-        validate_position = workflow.index("validate_mixed_core_production.py")
+        validate_position = workflow.index("ainsights/ranking/validate_irt_v2.py")
         tests_position = workflow.index("python -B -m unittest discover -s tests")
         commit_position = workflow.index('git commit -m "Refresh external benchmark data"')
         self.assertLess(discovery_position, collector_position)

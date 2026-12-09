@@ -320,6 +320,7 @@ def build_raw_scores_rows(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]
             "Input Price Per 1M Tokens (USD)": _format_number(row.get("price_1m_input_tokens")),
             "Output Price Per 1M Tokens (USD)": _format_number(row.get("price_1m_output_tokens")),
             "AA Intelligence Index": _format_number(row.get("intelligence_index")),
+            "AA Progress Index": _format_number(row.get("progress_index")),
             "AA Coding Index": _format_number(row.get("coding_index")),
             "AA Agentic Index": _format_number(row.get("agentic_index")),
             "AA Intelligence Index Cost (USD)": _format_number(cost.get("total_cost")),
@@ -498,6 +499,29 @@ def _http_headers() -> dict[str, str]:
 
 
 SCORE_SPECS = [
+    ScoreSpec("Terminal-Bench v4.1", lambda row: _percent(row, "terminalbench_v4_1")),
+    ScoreSpec("FrontierCode-AA 2.0", lambda row: _percent(row, "frontier_code_2_0")),
+    ScoreSpec("CritPt v2 Agentic Hard", lambda row: _percent(row, "critpt_agentic_hard")),
+    ScoreSpec("HLE-Diamond", lambda row: _percent(row, "hle_diamond")),
+    ScoreSpec("Terminal-Bench-Science", lambda row: _percent(row, "terminalbench_science")),
+    ScoreSpec(
+        "AA-Omniscience v1.1 Accuracy",
+        lambda row: _percent(row, "omniscience_v1_1_accuracy"),
+    ),
+    ScoreSpec(
+        "AA-Omniscience v1.1 Non-Hallucination Rate",
+        lambda row: _percent(row, "omniscience_v1_1_non_hallucination_rate"),
+    ),
+    ScoreSpec("MLCR-AA Overall", lambda row: _percent(row, "mlcr_overall")),
+    ScoreSpec("AA-AnalystAgent (pass^5)", lambda row: _percent(row, "analyst_agent")),
+    ScoreSpec("Harvey LAB-AA", lambda row: _percent(row, "harvey_lab")),
+    ScoreSpec("FrontierPhysics", lambda row: _percent(row, "frontierphysics")),
+    ScoreSpec("EnterpriseOps-Gym", lambda row: _percent(row, "enterprise_ops_gym")),
+    ScoreSpec("HealthBench", lambda row: _percent(row, "healthbench")),
+    ScoreSpec("HealthBench Professional", lambda row: _percent(row, "healthbench_professional")),
+    ScoreSpec("FrontierCode", lambda row: _percent(row, "frontier_code")),
+    ScoreSpec("MKA-Climb", lambda row: _percent(row, "mka_climb_wsr")),
+    ScoreSpec("VIALS", lambda row: _percent(row, "vials")),
     ScoreSpec("AA-Briefcase", lambda row: _bounded_elo_score(row, "briefcase_elo")),
     ScoreSpec("AutomationBench-AA", lambda row: _percent(row, "automation_bench_partial_score")),
     ScoreSpec("Terminal-Bench v4.0", lambda row: _percent(row, "terminalbench_v4_0")),
@@ -569,6 +593,7 @@ MODALITY_COLUMNS = [
 
 AA_PRESET_COLUMNS = [
     "AA Intelligence Index",
+    "AA Progress Index",
     "AA Coding Index",
     "AA Agentic Index",
     "AA Intelligence Index Cost (USD)",
@@ -579,15 +604,37 @@ AA_PRESET_COLUMNS = [
 ]
 
 
-# Only this exact prior schema may be migrated; arbitrary missing columns must
+# Only exact prior schemas may be migrated; arbitrary missing columns must
 # still fail validation. New observations stay blank in a stale prior snapshot.
 V43_ADDED_SCORE_COLUMNS = frozenset({
     "AA-Briefcase", "AutomationBench-AA", "Terminal-Bench v4.0", "GDP.pdf", "AA-LCR v1.1",
+})
+V50_ADDED_PRESET_COLUMNS = frozenset({"AA Progress Index"})
+V50_ADDED_SCORE_COLUMNS = frozenset({
+    "Terminal-Bench v4.1",
+    "FrontierCode-AA 2.0",
+    "CritPt v2 Agentic Hard",
+    "HLE-Diamond",
+    "Terminal-Bench-Science",
+    "AA-Omniscience v1.1 Accuracy",
+    "AA-Omniscience v1.1 Non-Hallucination Rate",
+    "MLCR-AA Overall",
+    "AA-AnalystAgent (pass^5)",
+    "Harvey LAB-AA",
+    "FrontierPhysics",
+    "EnterpriseOps-Gym",
+    "HealthBench",
+    "HealthBench Professional",
+    "FrontierCode",
+    "MKA-Climb",
+    "VIALS",
 })
 
 
 MINIMUM_MODEL_ROWS = 50
 MINIMUM_INTELLIGENCE_INDEX_COVERAGE = 0.5
+MINIMUM_PROGRESS_INDEX_COVERAGE = 0.5
+MINIMUM_V5_INTELLIGENCE_INDEX_COVERAGE = 0.15
 MINIMUM_CANDIDATE_ROW_RATIO = 0.8
 MINIMUM_PRIOR_SLUG_OVERLAP = 0.7
 MINIMUM_GUARDED_COLUMN_COVERAGE_RATIO = 0.8
@@ -597,10 +644,27 @@ MINIMUM_GUARDED_COLUMN_COVERAGE_RATIO = 0.8
 # explicit: unknown schema changes still fail the ordinary coverage guard.
 SCORE_WITHDRAWAL_SOURCES = {
     "scicode": ("SciCode", f"{AA_BASE_URL}/evaluations/scicode"),
+    "intelligenceIndex": ("AA Intelligence Index", SOURCE_URL),
 }
 
 
 MANIFEST_SCORE_KEYS = {
+    # AA Intelligence Index v5 / live manifest evaluations.
+    "terminalBench41": "Terminal-Bench v4.1",
+    "frontierCode20": "FrontierCode-AA 2.0",
+    "critptAgenticHard": "CritPt v2 Agentic Hard",
+    "hleDiamond": "HLE-Diamond",
+    "terminalBenchScience": "Terminal-Bench-Science",
+    "mlcrOverall": "MLCR-AA Overall",
+    "analystAgent": "AA-AnalystAgent (pass^5)",
+    "harveyLab": "Harvey LAB-AA",
+    "frontierphysics": "FrontierPhysics",
+    "enterpriseOpsGym": "EnterpriseOps-Gym",
+    "healthbench": "HealthBench",
+    "healthbenchProfessional": "HealthBench Professional",
+    "frontierCode": "FrontierCode",
+    "mkaClimbWsr": "MKA-Climb",
+    "vials": "VIALS",
     # The current manifest's unversioned GDPval keys mean v2 (human Elo anchor).
     "gdpval": "GDPval-AA v2",
     "gdpvalNormalized": "GDPval-AA v2",
@@ -613,8 +677,6 @@ MANIFEST_SCORE_KEYS = {
     "tauBanking": "τ³-Banking",
     "terminalbenchV21": "Terminal-Bench v2.1",
     "terminalBench21": "Terminal-Bench v2.1",
-    "omniscienceAccuracy": "AA-Omniscience Accuracy",
-    "omniscienceHallucinationRate": "AA-Omniscience Non-Hallucination Rate",
     "terminalbenchHard": "Terminal-Bench Hard",
     "tau2": "τ²-Bench Telecom",
     "lcr": "AA-LCR",
@@ -651,6 +713,19 @@ PRESERVE_EXPLICIT_NULL_COLUMNS = {
 }
 
 
+V5_MANIFEST_MARKER_KEYS = frozenset({
+    "progressIndex",
+    "terminalBench41",
+    "frontierCode20",
+    "critptAgenticHard",
+    "hleDiamond",
+})
+
+
+def _is_v5_manifest_row(row: dict[str, Any]) -> bool:
+    return any(key in row for key in V5_MANIFEST_MARKER_KEYS)
+
+
 def normalize_manifest_model_row(row: dict[str, Any]) -> dict[str, Any]:
     """Translate one rich camelCase manifest row to the legacy scraper schema."""
 
@@ -667,7 +742,23 @@ def normalize_manifest_model_row(row: dict[str, Any]) -> dict[str, Any]:
         "price1mInputTokens": "price_1m_input_tokens",
         "price1mOutputTokens": "price_1m_output_tokens",
         "intelligenceIndex": "intelligence_index",
+        "progressIndex": "progress_index",
         "agenticIndex": "agentic_index",
+        "terminalBench41": "terminalbench_v4_1",
+        "frontierCode20": "frontier_code_2_0",
+        "critptAgenticHard": "critpt_agentic_hard",
+        "hleDiamond": "hle_diamond",
+        "terminalBenchScience": "terminalbench_science",
+        "mlcrOverall": "mlcr_overall",
+        "analystAgent": "analyst_agent",
+        "harveyLab": "harvey_lab",
+        "frontierphysics": "frontierphysics",
+        "enterpriseOpsGym": "enterprise_ops_gym",
+        "healthbench": "healthbench",
+        "healthbenchProfessional": "healthbench_professional",
+        "frontierCode": "frontier_code",
+        "mkaClimbWsr": "mka_climb_wsr",
+        "vials": "vials",
         "tauBanking": "tau_banking",
         "terminalbenchV21": "terminalbench_v2_1",
         "terminalbenchV40": "terminalbench_v4_0",
@@ -768,13 +859,25 @@ def normalize_manifest_model_row(row: dict[str, Any]) -> dict[str, Any]:
         if "hallucinationRate" in omniscience:
             rate = _as_float(omniscience["hallucinationRate"])
             total["non_hallucination_rate"] = None if rate is None else 1 - rate
-    # Models-page manifests flatten these values, while evaluation pages still
-    # use the breakdown. Never use the composite `omniscience` as accuracy.
-    if "omniscienceAccuracy" in row:
-        total["accuracy"] = row["omniscienceAccuracy"]
-    if "omniscienceHallucinationRate" in row:
-        rate = _as_float(row["omniscienceHallucinationRate"])
-        total["non_hallucination_rate"] = None if rate is None else 1 - rate
+    # In AA Intelligence Index v5 manifests, flat omniscienceAccuracy /
+    # omniscienceHallucinationRate report AA-Omniscience v1.1 (3,000 cleaned
+    # questions); keep them distinct from historical v1.0 columns.
+    if _is_v5_manifest_row(row):
+        if "omniscienceAccuracy" in row:
+            normalized["omniscience_v1_1_accuracy"] = row["omniscienceAccuracy"]
+        if "omniscienceHallucinationRate" in row:
+            rate = _as_float(row["omniscienceHallucinationRate"])
+            normalized["omniscience_v1_1_non_hallucination_rate"] = (
+                None if rate is None else 1 - rate
+            )
+    else:
+        # Legacy v4.3 models-page manifests flatten v1.0 values. Never use the
+        # composite `omniscience` as accuracy.
+        if "omniscienceAccuracy" in row:
+            total["accuracy"] = row["omniscienceAccuracy"]
+        if "omniscienceHallucinationRate" in row:
+            rate = _as_float(row["omniscienceHallucinationRate"])
+            total["non_hallucination_rate"] = None if rate is None else 1 - rate
     if total:
         normalized["omniscience_breakdown"] = {"total": total}
 
@@ -814,6 +917,7 @@ def _manifest_explicit_raw_columns(row: dict[str, Any]) -> set[str]:
         "price1mInputTokens": {"Input Price Per 1M Tokens (USD)"},
         "price1mOutputTokens": {"Output Price Per 1M Tokens (USD)"},
         "intelligenceIndex": {"AA Intelligence Index"},
+        "progressIndex": {"AA Progress Index"},
         "agenticIndex": {"AA Agentic Index"},
         "inputModalityText": {"input_modality_text"},
         "inputModalityImage": {"input_modality_image"},
@@ -853,6 +957,31 @@ def _manifest_explicit_raw_columns(row: dict[str, Any]) -> set[str]:
 
     if "lcr" in row:
         columns.update({"AA-LCR v1.1", "AA-LCR v1.1_rank"})
+
+    if _is_v5_manifest_row(row):
+        if "omniscienceAccuracy" in row:
+            columns.update(
+                {"AA-Omniscience v1.1 Accuracy", "AA-Omniscience v1.1 Accuracy_rank"}
+            )
+        if "omniscienceHallucinationRate" in row:
+            columns.update(
+                {
+                    "AA-Omniscience v1.1 Non-Hallucination Rate",
+                    "AA-Omniscience v1.1 Non-Hallucination Rate_rank",
+                }
+            )
+    else:
+        if "omniscienceAccuracy" in row:
+            columns.update(
+                {"AA-Omniscience Accuracy", "AA-Omniscience Accuracy_rank"}
+            )
+        if "omniscienceHallucinationRate" in row:
+            columns.update(
+                {
+                    "AA-Omniscience Non-Hallucination Rate",
+                    "AA-Omniscience Non-Hallucination Rate_rank",
+                }
+            )
 
     breakdown = row.get("omniscienceBreakdown")
     if isinstance(breakdown, dict):
@@ -922,20 +1051,38 @@ def validate_raw_scores_csv(
     with path.open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         expected = raw_scores_fieldnames()
-        added_columns = V43_ADDED_SCORE_COLUMNS | {
+        v43_added = V43_ADDED_SCORE_COLUMNS | {
             f"{column}_rank" for column in V43_ADDED_SCORE_COLUMNS
         }
-        prior_schema = [column for column in expected if column not in added_columns]
-        is_prior_schema = allow_prior_schema and reader.fieldnames == prior_schema
-        if reader.fieldnames != expected and not is_prior_schema:
+        v50_added = (
+            V50_ADDED_PRESET_COLUMNS
+            | V50_ADDED_SCORE_COLUMNS
+            | {f"{column}_rank" for column in V50_ADDED_SCORE_COLUMNS}
+        )
+        v43_and_v50_added = v50_added | v43_added
+        prior_v43_schema = [column for column in expected if column not in v50_added]
+        prior_v42_schema = [
+            column for column in expected if column not in v43_and_v50_added
+        ]
+        prior_v43_only_schema = [column for column in expected if column not in v43_added]
+        matched_added_columns: set[str] = set()
+        if reader.fieldnames == expected:
+            pass
+        elif allow_prior_schema and reader.fieldnames == prior_v43_schema:
+            matched_added_columns = set(v50_added)
+        elif allow_prior_schema and reader.fieldnames == prior_v42_schema:
+            matched_added_columns = set(v43_and_v50_added)
+        elif allow_prior_schema and reader.fieldnames == prior_v43_only_schema:
+            matched_added_columns = set(v43_added)
+        else:
             raise ValueError(
                 "Artificial Analysis snapshot has an unexpected CSV schema "
                 f"({len(reader.fieldnames or [])} columns; expected {len(expected)})."
             )
         rows = list(reader)
-        if is_prior_schema:
+        if matched_added_columns:
             for row in rows:
-                row.update({column: "" for column in added_columns})
+                row.update({column: "" for column in matched_added_columns})
 
     if len(rows) < MINIMUM_MODEL_ROWS:
         raise ValueError(
@@ -955,6 +1102,7 @@ def validate_raw_scores_csv(
     }
     seen_slugs: set[str] = set()
     intelligence_index_count = 0
+    progress_index_count = 0
     for row_number, row in enumerate(rows, start=2):
         if None in row:
             raise ValueError(f"Artificial Analysis row {row_number} has extra CSV fields.")
@@ -986,9 +1134,17 @@ def validate_raw_scores_csv(
 
         if str(row.get("AA Intelligence Index") or "").strip():
             intelligence_index_count += 1
+        if str(row.get("AA Progress Index") or "").strip():
+            progress_index_count += 1
 
     minimum_index_rows = math.ceil(len(rows) * MINIMUM_INTELLIGENCE_INDEX_COVERAGE)
-    if intelligence_index_count < minimum_index_rows:
+    minimum_progress_rows = math.ceil(len(rows) * MINIMUM_PROGRESS_INDEX_COVERAGE)
+    minimum_v5_index_rows = math.ceil(len(rows) * MINIMUM_V5_INTELLIGENCE_INDEX_COVERAGE)
+    has_v5_index_coverage = (
+        progress_index_count >= minimum_progress_rows
+        and intelligence_index_count >= minimum_v5_index_rows
+    )
+    if intelligence_index_count < minimum_index_rows and not has_v5_index_coverage:
         raise ValueError(
             "Artificial Analysis snapshot has insufficient Intelligence Index coverage "
             f"({intelligence_index_count}/{len(rows)} rows; expected at least "

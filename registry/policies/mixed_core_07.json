@@ -1,0 +1,138 @@
+{
+  "method_id": "aindex_mixed_core",
+  "candidate_id": "mixed_core_mc07",
+  "policy_version": "mixed-core-mc07-extra-weights24-2026-09-25",
+  "display_name": "AIndex Mixed Core 07",
+  "core_fit": "fixed_share_arithmetic",
+  "cap_rule": "mean_plus_sqrt2_sd",
+  "extension_aggregator": "logsumexp_residual_t1",
+  "minimum_extension_observed": 3,
+  "max_missing_core_exclusive": 4,
+  "board_order": [
+    "coding",
+    "agentic-tool-work",
+    "hard-reasoning",
+    "knowledge-science",
+    "instruction-context"
+  ],
+  "boards": {
+    "coding": {
+      "label": "Coding",
+      "label_zh": "代码编程",
+      "weight": 24,
+      "core_items": ["Terminal-Bench v4.0", "SciCode"]
+    },
+    "agentic-tool-work": {
+      "label": "Agentic/tool work",
+      "label_zh": "智能体与工具工作",
+      "weight": 24,
+      "core_items": ["AutomationBench-AA", "τ³-Banking"]
+    },
+    "hard-reasoning": {
+      "label": "Hard reasoning",
+      "label_zh": "高难推理",
+      "weight": 27,
+      "core_items": ["CritPt"]
+    },
+    "knowledge-science": {
+      "label": "Knowledge/science",
+      "label_zh": "知识与科学",
+      "weight": 16,
+      "core_items": ["AA-Omniscience Accuracy", "GDP.pdf"]
+    },
+    "instruction-context": {
+      "label": "Instruction/context",
+      "label_zh": "指令与上下文",
+      "weight": 9,
+      "core_items": ["AA-LCR v1.1"]
+    }
+  },
+  "excluded_extension_keys": [
+    "benchmark:swe-bench-pro",
+    "benchmark:livecodebench",
+    "τ²-Bench Telecom",
+    "benchmark:osworld-verified",
+    "MMMU-Pro",
+    "benchmark:mmlu-pro",
+    "benchmark:charxiv-no-tools",
+    "benchmark:mcp-atlas"
+  ],
+  "extension_registry_notes": {
+    "benchmark:frontiercode-v1-1-main-cognition": {
+      "title": "FrontierCode v1.1 Main",
+      "scope": "Cognition official Main leaderboard; model-specific agent harnesses are disclosed. Cognition also builds agents."
+    },
+    "benchmark:deepswe-v1-1-owner-mini-swe-agent": {
+      "title": "DeepSWE v1.1 owner run",
+      "scope": "DataCurve 113-task set, mini-swe-agent, four runs per task; scored-attempt pass@1."
+    },
+    "benchmark:swe-marathon-v1-1-owner": {
+      "title": "SWE-Marathon v1.1 owner run",
+      "scope": "Owner-run set of 20 long software tasks with eight binary trials each; agent harnesses vary by model."
+    },
+    "APEX-Agents-AA": {
+      "title": "APEX-Agents-AA",
+      "scope": "AA runs 452 Mercor tasks with one Stirrup agent, Archipelago MCP environment, three repeats and strict pass@1. Task and agent commits are not publicly pinned."
+    },
+    "benchmark:aa-analyst-agent-pass5": {
+      "title": "AA-AnalystAgent pass^5",
+      "scope": "AA private 80-task analyst evaluation; all five independent attempts must pass."
+    },
+    "benchmark:terminal-bench-science-aa": {
+      "title": "Terminal-Bench-Science v0.1.0",
+      "scope": "AA mini-swe-agent, mean pass@1 over three runs on 70 scientific tasks."
+    },
+    "benchmark:aa-briefcase-rubric-pass-rate": {
+      "title": "AA-Briefcase v1.1 Rubric Pass Rate",
+      "scope": "AA private 91-task document and artifact evaluation; native rubric pass fraction."
+    },
+    "benchmark:harvey-lab-aa-all-pass-rate": {
+      "title": "Harvey LAB-AA All-pass Rate",
+      "scope": "AA private 120-task legal evaluation; all rubric criteria must pass. A single LLM judge grades the rubric."
+    },
+    "benchmark:toolathlon-verified-owner": {
+      "title": "Toolathlon-Verified official Pass@1",
+      "scope": "HKUST owner leaderboard with the Default agent and Pass@1 scoring."
+    },
+    "benchmark:osworld-v2-v2026-06-24-standard-500": {
+      "title": "OSWorld 2.0 v2026.06.24",
+      "scope": "Official full 108-task release, standard tools, 500 steps, binary completion."
+    },
+    "benchmark:arc-agi-3-standard": {
+      "title": "ARC-AGI-3 Standard",
+      "scope": "ARC Prize evaluation with the Standard harness."
+    },
+    "benchmark:agents-last-exam-v1-overall-pass-rate": {
+      "title": "Agents' Last Exam V1 Overall pass rate",
+      "scope": "Berkeley RDI owner-run pass rate; model-specific agent harnesses are disclosed."
+    },
+    "benchmark:frontiermath-tier-4-v2-epoch": {
+      "title": "FrontierMath Tier 4 v2",
+      "scope": "Epoch-run official Tier 4 v2 export. OpenAI commissioned the benchmark and had problem access."
+    },
+    "benchmark:epoch-chess-puzzles-v1-1-6": {
+      "title": "Chess Puzzles v1.1.6",
+      "scope": "Epoch runs on 100 unpublished generated positions, given as FEN text with one best next move."
+    },
+    "benchmark:epoch-mystery-game-puzzles-v1-0-4": {
+      "title": "Mystery Game Puzzles v1.0.4",
+      "scope": "Epoch runs on 100 hidden-identity games, text state and minimal agent scaffold; one best next move."
+    },
+    "benchmark:epoch-ebr-bench-card-ban-v4": {
+      "title": "EBR-bench v4 Card-ban",
+      "scope": "Epoch single-agent runs with the v4 Card-ban scoring rule."
+    },
+    "Humanity's Last Exam": {
+      "title": "Humanity's Last Exam",
+      "scope": "AA common-protocol evaluation of the no-tools test."
+    },
+    "benchmark:mlcr-aa-overall": {
+      "title": "MLCR-AA Overall",
+      "scope": "AA private medical long-context tasks; Overall score combines accuracy, completeness, and conciseness."
+    },
+    "IFBench": {
+      "title": "IFBench (AA)",
+      "scope": "AA evaluates 294 questions over five repeats with the official loose mode; its Score is prompt-level accuracy."
+    }
+  }
+}

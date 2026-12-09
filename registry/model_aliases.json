@@ -1,0 +1,652 @@
+{
+  "GPT-6 Astra": [
+    "GPT-6 Astra",
+    "gpt-6-astra"
+  ],
+  "GPT-6 Sol (max)": [
+    "GPT-6 Sol (max)",
+    "GPT-6 Sol (max) [R]",
+    "gpt-6-sol"
+  ],
+  "GPT-6 Sol (xhigh)": [
+    "GPT-6 Sol (xhigh)",
+    "GPT-6 Sol (xhigh) [R]",
+    "gpt-6-sol-xhigh"
+  ],
+  "GPT-6 Luna (max)": [
+    "GPT-6 Luna (max)",
+    "GPT-6 Luna (max) [R]",
+    "gpt-6-luna"
+  ],
+  "Qwen3.8 Flash-Next": [
+    "Qwen3.8 Flash-Next",
+    "Qwen3.8-Flash-Next",
+    "Qwen3.8 Flash-Next (xhigh)",
+    "Qwen/Qwen3.8-Flash-Next",
+    "qwen3-8-flash-next"
+  ],
+  "GLM-5.3-Flash": [
+    "GLM-5.3-Flash",
+    "GLM-5.3-Flash (max)",
+    "GLM 5.3 Flash",
+    "zai-org/GLM-5.3-Flash",
+    "glm-5-3-flash"
+  ],
+  "DeepSeek V4 Flash Vision Exp (max)": [
+    "DeepSeek V4 Flash Vision Exp (max)",
+    "DeepSeek-V4-Flash-Vision-Exp",
+    "DeepSeek V4 Flash Vision (max)",
+    "DeepSeek V4 Flash Vision (Reasoning, Max Effort)",
+    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+    "deepseek-v4-flash-vision",
+    "deepseek-v4-flash-vision-exp"
+  ],
+  "GPT-5.6 Sol": [
+    "GPT-5.6 Sol",
+    "GPT-5.6 Sol (max)",
+    "GPT-5.6 Sol (xhigh)",
+    "GPT-5.6 Sol (high)",
+    "GPT-5.6 Sol (medium)",
+    "GPT-5.6 Sol (low)",
+    "GPT-5.6 Sol (Non-reasoning)",
+    "gpt-5-6-sol",
+    "gpt-5-6-sol-xhigh",
+    "gpt-5-6-sol-high",
+    "gpt-5-6-sol-medium",
+    "gpt-5-6-sol-low",
+    "gpt-5-6-sol-non-reasoning"
+  ],
+  "GPT-5.6 Terra": [
+    "GPT-5.6 Terra",
+    "GPT-5.6 Terra (max)",
+    "GPT-5.6 Terra (xhigh)",
+    "GPT-5.6 Terra (high)",
+    "GPT-5.6 Terra (medium)",
+    "GPT-5.6 Terra (low)",
+    "GPT-5.6 Terra (Non-reasoning)",
+    "gpt-5-6-terra",
+    "gpt-5-6-terra-xhigh",
+    "gpt-5-6-terra-high",
+    "gpt-5-6-terra-medium",
+    "gpt-5-6-terra-low",
+    "gpt-5-6-terra-non-reasoning"
+  ],
+  "GPT-5.6 Luna": [
+    "GPT-5.6 Luna",
+    "GPT-5.6 Luna (max)",
+    "GPT-5.6 Luna (xhigh)",
+    "GPT-5.6 Luna (high)",
+    "GPT-5.6 Luna (medium)",
+    "GPT-5.6 Luna (low)",
+    "GPT-5.6 Luna (Non-reasoning)",
+    "gpt-5-6-luna",
+    "gpt-5-6-luna-xhigh",
+    "gpt-5-6-luna-high",
+    "gpt-5-6-luna-medium",
+    "gpt-5-6-luna-low",
+    "gpt-5-6-luna-non-reasoning"
+  ],
+  "GPT-5.5": [
+    "GPT-5.5",
+    "GPT-5.5 (xhigh)",
+    "gpt-5-5",
+    "gpt-5-5-xhigh"
+  ],
+  "GPT-5.4": [
+    "GPT-5.4",
+    "GPT-5.4 (xhigh)",
+    "gpt-5-4",
+    "gpt-5-4-xhigh"
+  ],
+  "GPT-5.5 Pro": [
+    "GPT-5.5 Pro",
+    "GPT-5.5 Pro (xhigh)",
+    "gpt-5-5-pro"
+  ],
+  "GPT-5.4 Pro": [
+    "GPT-5.4 Pro",
+    "GPT-5.4 Pro (xhigh)",
+    "gpt-5-4-pro"
+  ],
+  "Kimi K3": [
+    "Kimi K3",
+    "Kimi K3 (max)",
+    "Kimi-K3",
+    "kimi-k3"
+  ],
+  "Claude Opus 5": [
+    "Claude Opus 5",
+    "Claude Opus 5 (max)",
+    "Claude Opus 5 (xhigh)",
+    "Claude Opus 5 (high)",
+    "Claude Opus 5 (medium)",
+    "Claude Opus 5 (low)",
+    "claude-opus-5",
+    "claude-opus-5-xhigh",
+    "claude-opus-5-high",
+    "claude-opus-5-medium",
+    "claude-opus-5-low"
+  ],
+  "Claude Opus 5.5 (max with fallback)": [
+    "Claude Opus 5.5 (max with fallback)",
+    "Claude Opus 5.5 (max with fallback) [R]",
+    "Claude Opus 5.5 (max)",
+    "claude-opus-5-5"
+  ],
+  "Claude Opus 5.5 (xhigh with fallback)": [
+    "Claude Opus 5.5 (xhigh with fallback)",
+    "Claude Opus 5.5 (xhigh with fallback) [R]",
+    "Claude Opus 5.5 (xhigh)",
+    "claude-opus-5-5-xhigh"
+  ],
+  "Claude Opus 5 (max)": [
+    "Claude Opus 5 (max)",
+    "Claude Opus 5 (max) [R]",
+    "claude-opus-5-max"
+  ],
+  "Claude Opus 5 (high)": [
+    "Claude Opus 5 (high)",
+    "Claude Opus 5 (high) [R]",
+    "claude-opus-5-high"
+  ],
+  "Gemini 3.6 Flash": [
+    "Gemini 3.6 Flash",
+    "Gemini 3.6 Flash [R]",
+    "gemini-3-6-flash"
+  ],
+  "Gemini 3.5 Flash-Lite": [
+    "Gemini 3.5 Flash-Lite",
+    "Gemini 3.5 Flash-Lite [R]",
+    "gemini-3-5-flash-lite"
+  ],
+  "Agnes 2.5 Pro Alpha": [
+    "Agnes 2.5 Pro Alpha",
+    "Agnes 2.5 Pro Alpha [R]",
+    "agnes-2-5-pro-alpha"
+  ],
+  "G9v3-3B": [
+    "G9v3-3B",
+    "G9v3-3B [R]",
+    "g9v3-3b"
+  ],
+  "Motif 3 (Beta)": [
+    "Motif 3 (Beta)",
+    "Motif 3 (Beta) [R]",
+    "Motif 3 Beta",
+    "Motif-3 Beta",
+    "motif-0714"
+  ],
+  "Inkling": [
+    "Inkling",
+    "Inkling [R]",
+    "inkling"
+  ],
+  "Inkling Small": [
+    "Inkling Small",
+    "Inkling Small [R]",
+    "Inkling-Small",
+    "inkling-small"
+  ],
+  "Celeris-1": [
+    "Celeris-1",
+    "celeris-1"
+  ],
+  "Grok 4.5": [
+    "Grok 4.5",
+    "Grok 4.5 (high)",
+    "Grok 4.5 (high) [R]",
+    "grok-4.5",
+    "grok-4-5"
+  ],
+  "Claude Opus 4.8": [
+    "Claude Opus 4.8",
+    "Claude Opus 4.8 (max)",
+    "claude-opus-4-8"
+  ],
+  "Claude Opus 4.7": [
+    "Claude Opus 4.7",
+    "Claude Opus 4.7 (max)",
+    "Claude Opus 4.7 (Non-reasoning, high)",
+    "Claude Opus 4.7 (Adaptive Reasoning)",
+    "claude-opus-4-7"
+  ],
+  "Claude Opus 4.6": [
+    "claude-opus-4-6-adaptive",
+    "Claude Opus 4.6",
+    "Claude Opus 4.6 (max)",
+    "Claude Opus 4.6 (high)",
+    "claude-opus-4-6"
+  ],
+  "Claude Sonnet 5": [
+    "Claude Sonnet 5",
+    "Claude Sonnet 5 (max)",
+    "Claude Sonnet 5 (Non-reasoning)",
+    "claude-sonnet-5",
+    "claude-sonnet-5-non-reasoning"
+  ],
+  "Claude Fable 5": [
+    "Claude Fable 5",
+    "Claude Fable 5 (with fallback)",
+    "Claude Fable 5 (with fallback) [R]",
+    "claude-fable-5"
+  ],
+  "Claude Fable 5 (with fallback)": [
+    "Claude Fable 5 (with fallback)",
+    "Claude Fable 5 (with fallback) [R]",
+    "Claude Fable 5",
+    "claude-fable-5"
+  ],
+  "Gemini 3.1 Pro": [
+    "Gemini 3.1 Pro",
+    "Gemini 3.1 Pro Preview",
+    "Gemini 3.1 Pro (high)",
+    "gemini-3-1-pro-preview",
+    "gemini-3-1-pro-high"
+  ],
+  "Gemma 4 31B": [
+    "Gemma 4 31B",
+    "Gemma-4-31B",
+    "gemma-4-31b-it"
+  ],
+  "Gemma 4 26B A4B": [
+    "Gemma 4 26B A4B",
+    "Gemma-4-26B-A4B",
+    "gemma-4-26b-a4b-it"
+  ],
+  "Gemma 4 E4B": [
+    "Gemma 4 E4B",
+    "Gemma-4-E4B",
+    "gemma-4-e4b-it"
+  ],
+  "Gemma 4 E2B": [
+    "Gemma 4 E2B",
+    "Gemma-4-E2B",
+    "gemma-4-e2b-it"
+  ],
+  "Qwen3.6 27B": [
+    "Qwen3.6 27B",
+    "Qwen3.6-27B",
+    "Qwen/Qwen3.6-27B",
+    "qwen3-6-27b"
+  ],
+  "Qwen3.6 35B A3B": [
+    "Qwen3.6 35B A3B",
+    "Qwen3.6-35B-A3B",
+    "qwen3-6-35b-a3b"
+  ],
+  "Qwen3.6 Plus": [
+    "Qwen3.6 Plus",
+    "Qwen3.6-Plus",
+    "qwen3.6-plus",
+    "qwen3-6-plus"
+  ],
+  "Qwen3.6 Max Preview": [
+    "Qwen3.6 Max Preview",
+    "Qwen3.6-Max-Preview",
+    "qwen3.6-max-preview",
+    "qwen3-6-max-preview"
+  ],
+  "Qwen3.8 Max": [
+    "qwen3-8-max-0803",
+    "Qwen3.8 Max (0803)",
+    "Qwen3.8-Max-0803"
+  ],
+  "Qwen3.8 27B": [
+    "Qwen3.8 27B",
+    "Qwen3.8 27B (xhigh)",
+    "Qwen3.8-27B",
+    "Qwen/Qwen3.8-27B",
+    "qwen3-8-27b",
+    "qwen3-8-27b-xhigh"
+  ],
+  "Qwen3 235B [R]": [
+    "Qwen3 235B [R]",
+    "Qwen3-235B-A22B",
+    "Qwen3-235B-A22B-Instruct",
+    "Qwen/Qwen3-235B-A22B",
+    "qwen3-235b-a22b-instruct-reasoning",
+    "qwen3-235b-a22b"
+  ],
+  "Qwen3 32B [R]": [
+    "Qwen3 32B [R]",
+    "Qwen3-32B",
+    "Qwen3-32B-Instruct",
+    "Qwen/Qwen3-32B",
+    "qwen3-32b-instruct-reasoning"
+  ],
+  "Qwen3 30B [R]": [
+    "Qwen3 30B [R]",
+    "Qwen3-30B-A3B",
+    "Qwen3-30B-A3B-Instruct",
+    "Qwen/Qwen3-30B-A3B",
+    "qwen3-30b-a3b-instruct-reasoning",
+    "qwen3-30b-a3b"
+  ],
+  "Qwen3 4B [R]": [
+    "Qwen3 4B [R]",
+    "Qwen3-4B",
+    "Qwen3-4B-Instruct",
+    "Qwen/Qwen3-4B",
+    "qwen3-4b-instruct-reasoning"
+  ],
+  "Qwen3.5 397B A17B": [
+    "Qwen3.5 397B A17B",
+    "Qwen3.5-397B-A17B",
+    "qwen3-5-397b-a17b"
+  ],
+  "Qwen3.5 27B": [
+    "Qwen3.5 27B",
+    "Qwen3.5-27B",
+    "qwen3-5-27b"
+  ],
+  "Qwen2.5 Max": [
+    "Qwen2.5 Max",
+    "Qwen2.5-Max",
+    "qwen-2-5-max",
+    "qwen-max-2025-01-25"
+  ],
+  "Qwen2.5 72B": [
+    "Qwen2.5 72B",
+    "Qwen2.5-72B-Instruct",
+    "Qwen/Qwen2.5-72B-Instruct",
+    "qwen2-5-72b-instruct"
+  ],
+  "Qwen2.5 Instruct 32B": [
+    "Qwen2.5 Instruct 32B",
+    "Qwen2.5-32B-Instruct",
+    "Qwen/Qwen2.5-32B-Instruct",
+    "qwen2.5-32b-instruct",
+    "qwen2-5-32b-instruct"
+  ],
+  "Qwen2.5 Turbo": [
+    "Qwen2.5 Turbo",
+    "Qwen-Turbo",
+    "qwen-turbo"
+  ],
+  "Qwen2.5 Coder 7B": [
+    "Qwen2.5 Coder 7B",
+    "Qwen2.5 Coder 7B ",
+    "Qwen2.5-Coder-7B-Instruct",
+    "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "qwen2-5-coder-7b-instruct"
+  ],
+  "Qwen2 72B": [
+    "Qwen2 72B",
+    "Qwen2-72B-Instruct",
+    "Qwen/Qwen2-72B-Instruct",
+    "qwen2-72b-instruct"
+  ],
+  "DeepSeek V4 Pro (Max)": [
+    "DeepSeek V4 Pro (Max)",
+    "DeepSeek-V4-Pro Max",
+    "DS-V4-Pro Max",
+    "deepseek-v4-pro"
+  ],
+  "DeepSeek V4 Pro 0813 (Max)": [
+    "DeepSeek V4 Pro 0813 (Max)",
+    "DeepSeek V4 Pro 0813 (max) [R]",
+    "DeepSeek-V4-Pro-0813",
+    "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "deepseek-v4-pro-0813",
+    "deepseek-v4-pro-0813-max"
+  ],
+  "DeepSeek V4 Pro (High)": [
+    "DeepSeek V4 Pro (High)",
+    "DeepSeek-V4-Pro High",
+    "deepseek-v4-pro-high"
+  ],
+  "DeepSeek V4 Pro": [
+    "DeepSeek V4 Pro",
+    "DeepSeek-V4-Pro Non-Think",
+    "deepseek-v4-pro-non-reasoning"
+  ],
+  "DeepSeek V4 Flash (Max)": [
+    "DeepSeek V4 Flash (Max)",
+    "DeepSeek-V4-Flash Max",
+    "deepseek-v4-flash-0420"
+  ],
+  "DeepSeek V4 Flash (High)": [
+    "DeepSeek V4 Flash (High)",
+    "DeepSeek-V4-Flash High",
+    "deepseek-v4-flash-high"
+  ],
+  "DeepSeek V4 Flash": [
+    "DeepSeek V4 Flash",
+    "DeepSeek-V4-Flash Non-Think",
+    "deepseek-v4-flash-non-reasoning",
+    "deepseek-v4-flash-0420-non-reasoning"
+  ],
+  "DeepSeek V4.1 Flash (max)": [
+    "DeepSeek V4.1 Flash (max)",
+    "DeepSeek-V4.1-Flash (max)",
+    "deepseek-v4-1-flash"
+  ],
+  "DeepSeek V4 Flash 0731 (max)": [
+    "DeepSeek V4 Flash 0731 (max)",
+    "DeepSeek V4 Flash 0731 (max) [R]",
+    "DeepSeek-V4-Flash-0731",
+    "deepseek-v4-flash-0731"
+  ],
+  "Hy3": [
+    "Hy3",
+    "Hy3 [R]",
+    "hy3"
+  ],
+  "Kimi K2.6": [
+    "Kimi K2.6",
+    "Kimi-K2.6",
+    "K2.6 Thinking",
+    "moonshotai/Kimi-K2.6",
+    "kimi-k2-6"
+  ],
+  "Kimi K2.7 Code": [
+    "Kimi K2.7 Code",
+    "Kimi-K2.7-Code",
+    "moonshotai/Kimi-K2.7-Code",
+    "kimi-k2-7-code"
+  ],
+  "Kimi K2 Thinking": [
+    "Kimi K2 Thinking",
+    "Kimi-K2-Thinking",
+    "K2 Thinking",
+    "moonshotai/Kimi-K2-Thinking"
+  ],
+  "Kimi K2.5": [
+    "Kimi K2.5",
+    "Kimi-K2.5",
+    "moonshotai/Kimi-K2.5"
+  ],
+  "Kimi K2 0905": [
+    "Kimi K2 0905",
+    "Kimi-K2-Instruct-0905",
+    "moonshotai/Kimi-K2-Instruct-0905"
+  ],
+  "Kimi K2": [
+    "Kimi K2",
+    "Kimi-K2",
+    "Kimi-K2-Instruct"
+  ],
+  "GLM-5.1": [
+    "GLM-5.1",
+    "GLM 5.1",
+    "zai-org/GLM-5.1",
+    "glm-5-1"
+  ],
+  "GLM-5.3": [
+    "GLM-5.3",
+    "GLM-5.3 (max)",
+    "GLM-5.3 (max) [R]",
+    "GLM 5.3",
+    "glm-5-3",
+    "glm-5-3-max"
+  ],
+  "GLM-5.2": [
+    "GLM-5.2",
+    "GLM 5.2",
+    "GLM-5.2 (max)",
+    "GLM-5.2 (max) [R]",
+    "zai-org/GLM-5.2",
+    "glm-5-2",
+    "glm-5-2-non-reasoning"
+  ],
+  "GLM-5.2 (max)": [
+    "GLM-5.2 (max)",
+    "GLM-5.2 (max) [R]",
+    "glm-5-2"
+  ],
+  "GLM-5": [
+    "GLM-5",
+    "GLM 5",
+    "zai-org/GLM-5"
+  ],
+  "GLM-4.7": [
+    "GLM-4.7",
+    "GLM 4.7",
+    "zai-org/GLM-4.7"
+  ],
+  "GLM-4.6": [
+    "GLM-4.6",
+    "GLM 4.6",
+    "zai-org/GLM-4.6"
+  ],
+  "GLM-4.5": [
+    "GLM-4.5",
+    "GLM 4.5",
+    "zai-org/GLM-4.5"
+  ],
+  "GLM-4.5-Air": [
+    "GLM-4.5-Air",
+    "GLM 4.5 Air",
+    "zai-org/GLM-4.5-Air"
+  ],
+  "MiniMax-M3": [
+    "MiniMax-M3",
+    "MiniMax M3",
+    "MiniMaxAI/MiniMax-M3",
+    "minimax-m3"
+  ],
+  "MiniMax-M2.7": [
+    "MiniMax-M2.7",
+    "MiniMax M2.7",
+    "MiniMaxAI/MiniMax-M2.7",
+    "minimax-m2-7"
+  ],
+  "MiniMax-M2.5": [
+    "MiniMax-M2.5",
+    "MiniMax M2.5",
+    "minimax-m2.5",
+    "minimax-m25"
+  ],
+  "MiniMax-M2.1": [
+    "MiniMax-M2.1",
+    "MiniMax M2.1",
+    "minimax-m2.1"
+  ],
+  "MiniMax-M2": [
+    "MiniMax-M2",
+    "MiniMax M2",
+    "minimax-m2"
+  ],
+  "MiniMax M1 80k": [
+    "MiniMax M1 80k",
+    "MiniMax-M1-80K",
+    "MiniMax-M1-80k",
+    "minimax-m1-80k"
+  ],
+  "MiniMax M1 40k": [
+    "MiniMax M1 40k",
+    "MiniMax-M1-40K",
+    "MiniMax-M1-40k",
+    "minimax-m1-40k"
+  ],
+  "MiMo-V2.5-Pro": [
+    "MiMo-V2.5-Pro",
+    "mimo-v2.5-pro",
+    "XiaomiMiMo/MiMo-V2.5-Pro"
+  ],
+  "North Mini Code": [
+    "North Mini Code",
+    "North Mini Code [R]",
+    "north-mini-code",
+    "north-mini-code-1-0"
+  ],
+  "Grok 4.1 Fast": [
+    "Grok 4.1 Fast",
+    "Grok-4.1-Fast",
+    "grok-4-1-fast",
+    "grok-4-1-fast-reasoning",
+    "grok-4-1-fast-non-reasoning"
+  ],
+  "Nemotron 3 Ultra": [
+    "Nemotron 3 Ultra",
+    "NVIDIA Nemotron 3 Ultra",
+    "N-3-Ultra",
+    "nemotron-3-ultra"
+  ],
+  "NVIDIA Nemotron 3 Super [R]": [
+    "NVIDIA Nemotron 3 Super [R]",
+    "NVIDIA Nemotron 3 Super",
+    "Nemotron 3 Super",
+    "N-3-Super",
+    "Nemotron-3-Super-120B-A12B",
+    "nvidia-nemotron-3-super-120b-a12b"
+  ],
+  "NVIDIA Nemotron 3 Nano [R]": [
+    "NVIDIA Nemotron 3 Nano [R]",
+    "NVIDIA Nemotron 3 Nano",
+    "Nemotron 3 Nano",
+    "N-3-Nano",
+    "Nemotron-3-Nano-30B-A3B",
+    "nvidia-nemotron-3-nano-30b-a3b-reasoning",
+    "nvidia-nemotron-3-nano-30b-a3b"
+  ],
+  "Claude Fable 5.1 (max with fallback)": [
+    "Claude Fable 5.1 (max with fallback)",
+    "Claude Fable 5.1 (max)",
+    "claude-fable-5-1"
+  ],
+  "Gemini 3.8 Flash (high)": [
+    "Gemini 3.8 Flash (high)",
+    "gemini-3-8-flash"
+  ],
+  "K2-Horizon-0.9B": [
+    "k2-horizon-0-9b",
+    "K2-Horizon-0.9B"
+  ],
+  "K2-Horizon-3.7B": [
+    "k2-horizon-3-7b",
+    "K2-Horizon-3.7B"
+  ],
+  "K2-Horizon-7B": [
+    "k2-horizon-7b",
+    "K2-Horizon-7B"
+  ],
+  "K2-Horizon-MoVA-36B-A4B": [
+    "k2-horizon-mova-36b-a4b",
+    "K2-Horizon-MoVA-36B-A4B"
+  ],
+  "Ling-3.0-flash-Fin": [
+    "ling-3-0-flash-fin",
+    "Ling-3.0-flash-Fin"
+  ],
+  "MiMo-V2.6-Pro": [
+    "mimo-v2-6-pro",
+    "MiMo-V2.6-Pro",
+    "MiMo-V2.6 Pro",
+    "XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  ],
+  "MiMo-V2.6-Flash": [
+    "mimo-v2-6-flash",
+    "MiMo-V2.6-Flash",
+    "MiMo-V2.6 Flash",
+    "XiaomiMiMo/MiMo-V2.6-Flash-RL"
+  ],
+  "Grok 4.7 (xhigh)": [
+    "grok-4-7",
+    "Grok 4.7 (xhigh)"
+  ],
+  "Grok 4.7 (high)": [
+    "grok-4-7-high",
+    "Grok 4.7 (high)"
+  ]
+}

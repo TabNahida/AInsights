@@ -4,7 +4,10 @@ on:
   pull_request:
     paths:
       - "docs/**"
-      - "tests/frontend_interactions.test.cjs"
+      - "frontend/**"
+      - "ainsights/**"
+      - "registry/**"
+      - "tests/frontend_interactions.test.mjs"
       - "tests/test_docs_markup.py"
       - "tests/test_vision_evidence.py"
       - "benchmarks/vision_evidence.py"
@@ -15,7 +18,10 @@ on:
     branches: [main]
     paths:
       - "docs/**"
-      - "tests/frontend_interactions.test.cjs"
+      - "frontend/**"
+      - "ainsights/**"
+      - "registry/**"
+      - "tests/frontend_interactions.test.mjs"
       - "tests/test_docs_markup.py"
       - "tests/test_vision_evidence.py"
       - "benchmarks/vision_evidence.py"
@@ -43,9 +49,10 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Check frontend syntax and behavior
         run: |
-          node --check docs/app.js
-          node --check docs/app-utils.js
-          node --test tests/frontend_interactions.test.cjs
+          for file in docs/js/*.js docs/js/pages/*.js; do
+            node --check "$file"
+          done
+          node --test tests/frontend_interactions.test.mjs
       - name: Check page structure and data cache references
         run: python -B -m unittest discover -s tests -p test_docs_markup.py
       - name: Validate visual evidence and configuration matching

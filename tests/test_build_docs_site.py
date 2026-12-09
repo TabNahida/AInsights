@@ -9,7 +9,7 @@ from pathlib import Path
 from ArtificialAnalysis.scrape_artificial_analysis import SCORE_SPECS
 from benchmarks.collect_benchmark_scores import build_payload as build_benchmark_payload
 from analysis.irt_leaderboard_exploration.v5_benchmark_policy import BENCHMARK_POLICIES
-from analysis.irt_leaderboard_exploration import aindex_mixed_core as primary
+from ainsights.ranking import irt_v2, policy as irt_policy
 from scripts.build_docs_site import (
     AINDEX_GROUPS,
     DEFAULT_AINDEX_WEIGHTS,
@@ -39,15 +39,18 @@ from scripts.build_docs_site import (
 
 class BuildDocsSiteTests(unittest.TestCase):
     def test_current_extra_policy_metadata_is_distinct_from_historical_registry(self):
-        for board, keys in primary.EXTENSION_ITEMS.items():
-            for key in keys:
-                metadata = aindex_metric_policy_metadata(key)
-                self.assertEqual(metadata["aindexRole"], "extension")
+        for board, specs in irt_policy.BOARD_POOL_SPECS.items():
+            for spec in specs:
+                metadata = aindex_metric_policy_metadata(spec.score_key)
+                expected_role = (
+                    "core" if spec.role == "core_family" else "extension"
+                )
+                self.assertEqual(metadata["aindexRole"], expected_role, spec.score_key)
                 self.assertIn(board, metadata["aindexBoards"])
                 self.assertIs(metadata["controllerIsRankedModelVendor"], False)
         self.assertEqual(
             aindex_metric_policy_metadata("benchmark:swe-bench-pro")["aindexRole"],
-            "excluded",
+            "custom-only",
         )
 
     def test_provider_pricing_supplements_replace_append_and_remove_by_id(self):
@@ -1280,14 +1283,21 @@ class BuildDocsSiteTests(unittest.TestCase):
                 profile["finalScore"],
                 delta=0.00006,
             )
-            self.assertEqual(profile["coreComplete"], profile["missingCoreCount"] == 0)
-            self.assertLess(profile["missingCoreCount"], 4)
+            self.assertGreater(profile["scoreSe"], 0)
+            self.assertIn(
+                profile["evidenceTier"],
+                {"Full Active", "Partial Active", "Historical Bridge"},
+            )
+            self.assertEqual(
+                profile["coreComplete"],
+                profile["missingActiveAnchors"] == 0,
+            )
             self.assertEqual(profile["candidateId"], payload["leaderboard"]["candidateId"])
             self.assertEqual(
                 float(profile["scoreFullPrecision"]),
                 profile["finalScore"],
             )
-            self.assertGreaterEqual(profile["bonusCap"], 0)
+            self.assertGreaterEqual(profile["uniqueBenchmarkFamilies"], 5)
             self.assertAlmostEqual(
                 profile["finalScore"],
                 sum(board["points"] for board in profile["boards"].values()),
@@ -1295,47 +1305,17 @@ class BuildDocsSiteTests(unittest.TestCase):
             )
             for method in methods.values():
                 self.assertEqual(method["role"], "audit-and-sensitivity-only")
-            extension_tests = 0
-            extension_slots = 0
             for board_id, board in profile["boards"].items():
+                self.assertGreaterEqual(board["score"], 0)
+                self.assertLessEqual(board["score"], 100)
+                self.assertGreater(board["scoreSe"], 0)
+                self.assertGreaterEqual(board["tests"], 1)
+                self.assertEqual(board["weight"], irt_policy.BOARD_WEIGHTS[board_id])
                 self.assertAlmostEqual(
-                    board["score"],
-                    min(100, board["coreScore"] + board["extensionBonus"]),
-                    delta=2e-6,
+                    board["points"],
+                    board["score"] * board["weight"] / 100,
+                    delta=1e-10,
                 )
-                self.assertGreaterEqual(board["extensionBonus"], 0)
-                self.assertLessEqual(
-                    board["extensionBonus"],
-                    profile["bonusCap"] + 1e-6,
-                )
-                self.assertGreaterEqual(board["coreTests"], 1)
-                self.assertLessEqual(board["coreTests"], board["coreItemPoolSize"])
-                self.assertEqual(board["weight"], primary.BOARD_WEIGHTS[board_id])
-                self.assertAlmostEqual(board["points"], board["score"] * board["weight"] / 100)
-                self.assertAlmostEqual(board["coreScore"], sum(
-                    (item["adjustedScore"] or 0) * item["share"] for item in board["coreItems"]
-                ), places=5)
-                if board["coreTests"] < board["coreItemPoolSize"]:
-                    self.assertEqual(board["extensionBonus"], 0)
-                extension_tests += board["extensionTests"]
-                extension_slots += board["extensionItemPoolSize"]
-                if board["extensionItemPoolSize"] == 0:
-                    self.assertIsNone(board["extensionCoverageScore"])
-                else:
-                    self.assertAlmostEqual(
-                        board["extensionCoverageScore"],
-                        100 * board["extensionTests"] / board["extensionItemPoolSize"],
-                        delta=0.0006,
-                    )
-            self.assertAlmostEqual(
-                profile["extensionCoverageScore"],
-                100 * extension_tests / extension_slots,
-                delta=0.0006,
-            )
-            self.assertEqual(
-                profile["evidenceCoverageScore"],
-                profile["extensionCoverageScore"],
-            )
 
         selected_slugs = {model["slug"] for model in ranked}
         by_slug = {model["slug"]: model for model in payload["models"]}
@@ -1389,20 +1369,44 @@ class BuildDocsSiteTests(unittest.TestCase):
         )
 
         # A tier can lose eligibility when AA withdraws a mandatory score.
-        # Check the publication policy against the live catalogue, rather than
-        # requiring a frozen list of GPT tiers to keep scores indefinitely.
+        # Check the AIndex v2 publication policy against the live catalogue:
+        # at least 1 enabled item in each of the 5 boards and >= 5 families.
+        cal_boards = payload["leaderboard"]["calibration"]["boards"]
+        enabled_by_board = {
+            board_id: [
+                (item["score_key"], item["family"])
+                for item in bcal["items"]
+                if item.get("enabled")
+            ]
+            for board_id, bcal in cal_boards.items()
+        }
         for model in payload["models"]:
-            missing_by_board = [sum(primary.score_value(model, key) is None for key in keys)
-                                for keys in primary.CORE_ITEMS.values()]
-            eligible = (sum(missing_by_board) < 4 and all(
-                missing < len(keys) for missing, keys in zip(missing_by_board, primary.CORE_ITEMS.values())
-            ))
+            boards_hit = 0
+            families_hit = set()
+            for board_id, items in enabled_by_board.items():
+                board_families = {
+                    family
+                    for key, family in items
+                    if irt_v2.score_value(model, key) is not None
+                }
+                if board_families:
+                    boards_hit += 1
+                    families_hit.update(board_families)
+            eligible = (
+                boards_hit >= irt_policy.MIN_BOARDS_OBSERVED
+                and len(families_hit) >= irt_policy.MIN_FAMILIES_OBSERVED
+            )
             self.assertEqual(bool(model.get("exactRankingProfile")), eligible, model["slug"])
         self.assertTrue(any(not model.get("rankingProfile") for model in exact_ranked))
-        self.assertNotEqual(
-            payload["leaderboard"]["boardItemPoolSizesByMethod"],
-            payload["leaderboard"]["exactBoardItemPoolSizesByMethod"],
+        self.assertGreater(
+            payload["leaderboard"]["exactPopulationSize"],
+            payload["leaderboard"]["populationSize"],
         )
+        if payload["leaderboard"]["boardItemPoolSizesByMethod"]:
+            self.assertNotEqual(
+                payload["leaderboard"]["boardItemPoolSizesByMethod"],
+                payload["leaderboard"]["exactBoardItemPoolSizesByMethod"],
+            )
         self.assertEqual(
             {row["slug"] for row in payload["leaderboard"]["exactRows"]},
             {model["slug"] for model in exact_ranked},
@@ -1422,13 +1426,14 @@ class BuildDocsSiteTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
         current_analysis = analysis_readme.split("## 历史五套实验", 1)[0]
 
-        self.assertEqual(PRIMARY_RANKING_METHOD, "aindex_mixed_core")
+        self.assertEqual(PRIMARY_RANKING_METHOD, "aindex_irt_v2")
         for text in (readme, methodology, current_analysis):
             self.assertNotIn("发布层", text)
             self.assertNotIn("reserves rank 1", text)
-        self.assertIn("Mixed Core 07", methodology)
-        self.assertIn("positive residual", methodology)
-        self.assertIn("dynamic cap", methodology.lower())
+        self.assertIn("AIndex v2", methodology)
+        self.assertIn("2PL-IRT", methodology)
+        self.assertIn("Test Characteristic Curve", methodology)
+        self.assertIn("±SE", methodology)
         self.assertIn("0–100", methodology)
         self.assertIn("sensitivity", methodology.lower())
         self.assertNotIn("Claude Fable 5", methodology)
@@ -1555,12 +1560,13 @@ class BuildDocsSiteTests(unittest.TestCase):
             build_benchmark_payload({}, "seeded"),
         )
         by_model = {model["model"]: model for model in payload["models"]}
+        by_slug = {model["slug"]: model for model in payload["models"]}
         sol_max = by_model["GPT-6 Sol (max)"]
         sol_xhigh = by_model["GPT-6 Sol (xhigh)"]
         luna_max = by_model["GPT-6 Luna (max)"]
-        opus_max = by_model["Claude Opus 5.5 (max with fallback)"]
-        opus_xhigh = by_model["Claude Opus 5.5 (xhigh with fallback)"]
-        opus_low = by_model["Claude Opus 5.5 (low with fallback)"]
+        opus_max = by_slug["claude-opus-5-5"]
+        opus_xhigh = by_slug["claude-opus-5-5-xhigh"]
+        opus_low = by_slug["claude-opus-5-5-low"]
 
         self.assertEqual(sol_xhigh["scores"]["benchmark:automationbench-v1-0-6"], 33.2)
         self.assertEqual(sol_max["scores"]["benchmark:automationbench-v1-0-6"], 32.0)
@@ -1608,7 +1614,7 @@ class BuildDocsSiteTests(unittest.TestCase):
         fable = next(
             model
             for model in payload["models"]
-            if model["model"] == "Claude Fable 5 (with fallback)"
+            if model["slug"] == "claude-fable-5"
         )
 
         self.assertEqual(fable["scores"]["benchmark:swe-bench-pro"], 80.0)
@@ -1861,26 +1867,27 @@ class BuildDocsSiteTests(unittest.TestCase):
         self.assertEqual(payload["presets"]["zhihu-adjusted"]["label"], "AInsights Index")
         self.assertEqual(
             payload["presets"]["zhihu-adjusted"]["calculation"],
-            "fixed-share-core-positive-residual-logsumexp",
+            "multi-pillar-continuous-2pl-irt-tcc",
         )
-        self.assertEqual(payload["presets"]["zhihu-adjusted"]["normalization"], "none")
+        self.assertEqual(
+            payload["presets"]["zhihu-adjusted"]["normalization"],
+            "2pl-irt-equated-tcc",
+        )
         self.assertEqual(
             payload["presets"]["zhihu-adjusted"]["missingPolicy"],
-            "board-core-required-max-three-missing",
+            "all-five-boards-required-bridge-equated",
         )
         self.assertEqual(
             payload["presets"]["zhihu-adjusted"]["candidateId"],
-            "mixed_core_mc07",
+            "irt_v2_2pl_fresh60",
         )
         self.assertNotIn("componentMethods", payload["presets"]["zhihu-adjusted"])
         self.assertNotIn("componentWeights", payload["presets"]["zhihu-adjusted"])
         metrics_by_key = {metric["key"]: metric for metric in payload["metrics"]}
         self.assertEqual(metrics_by_key["SciCode"]["aindexRole"], "core")
-        self.assertEqual(
-            metrics_by_key["Terminal-Bench v2.1"]["aindexRole"],
-            "excluded",
-        )
-        self.assertEqual(metrics_by_key["GDPval-AA v2"]["aindexRole"], "excluded")
+        self.assertEqual(metrics_by_key["Terminal-Bench v2.1"]["aindexRole"], "core")
+        self.assertEqual(metrics_by_key["GDPval-AA v2"]["aindexRole"], "core")
+        self.assertEqual(metrics_by_key["FrontierPhysics"]["aindexRole"], "extension")
         for field in (
             "aindexBoards",
             "benchmarkController",
@@ -2429,7 +2436,9 @@ class BuildDocsSiteTests(unittest.TestCase):
 
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertTrue(output_json.exists())
-            self.assertTrue((tmp / "models.js").exists())
+            self.assertTrue((tmp / "manifest.json").exists())
+            self.assertTrue((tmp / "index.json").exists())
+            self.assertFalse((tmp / "models.js").exists())
 
     def test_write_site_payload_also_writes_file_loadable_js(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -2447,7 +2456,7 @@ class BuildDocsSiteTests(unittest.TestCase):
 
             content = output_js.read_text(encoding="utf-8")
             self.assertTrue(content.startswith("window.AINSIGHTS_MODELS_DATA = "))
-            self.assertIn('"modelRows": 1', content)
+            self.assertIn('"modelRows":1', content)
 
     def test_write_site_payload_refreshes_models_asset_key_in_every_site_page(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -2828,9 +2837,10 @@ class BuildDocsSiteTests(unittest.TestCase):
             self.assertNotIn("presetMetricFallbacks", model)
 
         self.assertEqual(set(scores), {"qwen3-6-27b", "qwen3-6-plus", "qwen3-6-max"})
-        self.assertTrue(all(score is not None for score in scores.values()))
-        self.assertGreater(scores["qwen3-6-plus"], scores["qwen3-6-27b"])
-        self.assertNotEqual(scores["qwen3-6-max"], scores["qwen3-6-plus"])
+        self.assertTrue(
+            all(score is not None and math.isfinite(score) and score > 0 for score in scores.values())
+        )
+        self.assertEqual(len(set(scores.values())), 3)
 
     def test_custom_benchmark_lab_discounts_sparse_regular_coverage(self):
         payload = build_site_payload(

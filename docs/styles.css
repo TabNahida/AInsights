@@ -573,6 +573,490 @@ main {
   color: var(--ink);
 }
 
+/* ===== Interactive Methodology Visualizations & Animations ===== */
+
+.mviz-box {
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fafcfe 0%, #f4f7fb 100%);
+  display: grid;
+  gap: 12px;
+}
+
+.mviz-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.mviz-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent-3);
+}
+
+.mviz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mviz-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.mviz-btn:hover {
+  border-color: var(--accent-3);
+  color: var(--accent-3);
+}
+
+.mviz-btn.is-active,
+.mviz-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.mviz-btn-secondary.is-active,
+.mviz-btn-secondary[aria-pressed="true"] {
+  background: var(--accent-3);
+  border-color: var(--accent-3);
+  color: #ffffff;
+}
+
+/* 1. Animated 5-Stage Pipeline */
+.mviz-pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  position: relative;
+}
+
+.mviz-stage {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 11px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.mviz-stage:hover {
+  border-color: rgba(15, 118, 110, 0.45);
+  transform: translateY(-2px);
+}
+
+.mviz-stage.is-active {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #ffffff 0%, #effaf8 100%);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.14);
+  transform: translateY(-2px);
+}
+
+.mviz-stage-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mviz-stage.is-active .mviz-stage-num {
+  background: var(--accent);
+  color: #ffffff;
+  animation: mviz-pulse 1.8s ease-in-out infinite;
+}
+
+.mviz-stage-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.mviz-stage-sub {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.mviz-stage-detail {
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.mviz-stage-detail code {
+  font-size: 11.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--wash);
+  color: var(--accent-3);
+}
+
+.mviz-flow-svg {
+  width: 100%;
+  height: 16px;
+  display: block;
+}
+
+.mviz-flow-track {
+  stroke: var(--line);
+  stroke-width: 2;
+  fill: none;
+}
+
+.mviz-flow-dash {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 10;
+  fill: none;
+  animation: mviz-dash-flow 1.4s linear infinite;
+}
+
+.mviz-box.is-paused .mviz-flow-dash,
+.mviz-box.is-paused .mviz-stage.is-active .mviz-stage-num {
+  animation-play-state: paused;
+}
+
+/* 2. Freshness 60-Day Sliding Window Timeline */
+.mviz-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.mviz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mviz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.mviz-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mviz-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.mviz-dot-anchor { background: var(--accent); }
+.mviz-dot-specialist { background: var(--accent-3); }
+.mviz-dot-bridge { background: var(--accent-2); }
+.mviz-dot-frozen { background: #98a2b3; }
+
+.mviz-caption {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 11px;
+}
+
+.mviz-caption strong {
+  color: var(--ink);
+}
+
+/* 3. Interactive 2PL-IRT & TCC Simulator */
+.mviz-irt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.mviz-chart-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.mviz-slider-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--wash);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.mviz-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.mviz-theta-readout {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  min-width: 72px;
+  text-align: right;
+}
+
+.mviz-readout-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.mviz-tcc-hero {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mviz-tcc-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.mviz-tcc-value {
+  font-size: 26px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.mviz-pred-list {
+  display: grid;
+  gap: 7px;
+}
+
+.mviz-pred-row {
+  display: grid;
+  gap: 3px;
+}
+
+.mviz-pred-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.mviz-pred-name {
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mviz-pred-pct {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mviz-pred-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--wash);
+  overflow: hidden;
+}
+
+.mviz-pred-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+.mviz-pred-fill.is-active_anchor { background: var(--accent); }
+.mviz-pred-fill.is-active_specialist { background: var(--accent-3); }
+.mviz-pred-fill.is-bridge { background: var(--accent-2); }
+
+/* 4. Empirical ±SE & Symmetric Specialist Visualizer */
+.mviz-se-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mviz-mini-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.mviz-mini-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.mviz-se-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mviz-se-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 11.5px;
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--accent);
+}
+
+.mviz-se-pill.is-partial {
+  background: rgba(49, 92, 150, 0.12);
+  color: var(--accent-3);
+}
+
+.mviz-se-pill.is-bridge {
+  background: rgba(185, 91, 28, 0.12);
+  color: var(--accent-2);
+}
+
+.mviz-sym-meter {
+  position: relative;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.mviz-sym-zero {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.35;
+}
+
+.mviz-sym-bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 999px;
+  transition: left 0.22s ease, width 0.22s ease, background 0.22s ease;
+}
+
+.mviz-sym-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes mviz-dash-flow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes mviz-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(15, 118, 110, 0); }
+}
+
+@media (max-width: 900px) {
+  .mviz-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mviz-irt-layout,
+  .mviz-se-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .mviz-pipeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mviz-flow-dash,
+  .mviz-stage.is-active .mviz-stage-num {
+    animation: none;
+  }
+  .mviz-btn,
+  .mviz-stage,
+  .mviz-pred-fill,
+  .mviz-sym-bar {
+    transition: none;
+  }
+}
+
+
 .metric-weight-controls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));

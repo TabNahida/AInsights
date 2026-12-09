@@ -4,17 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Full AInsights Index Ranking - AI Insights Analysis</title>
-    <meta name="description" content="Explore the full AIndex Scheme 18 ranking: five equal capability boards built from complete geometric Core scores plus capped positive-residual extension evidence, with 2PL and Dense Rasch sensitivity comparisons." />
-    <meta name="keywords" content="AInsights Index, AIndex, Scheme 18, geometric Core, positive residual, AI model benchmark, LLM leaderboard" />
+    <meta name="description" content="Explore the full AIndex v2 (Continuous 2PL-IRT) ranking across five weighted capability boards (24/24/25/17/10) with automatic 60-day freshness tiering and empirical ±SE." />
+    <meta name="keywords" content="AInsights Index, AIndex v2, 2PL-IRT, AI model benchmark, LLM leaderboard" />
+    <meta name="ainsights-manifest" content="./data/manifest.json?v=20ffd22b29e0" />
     <link rel="canonical" href="https://ainsights.tab.homes/full-rank.html" />
     <meta property="og:title" content="Full AInsights Index Ranking - AI Insights Analysis" />
-    <meta property="og:description" content="Compare AI models using AIndex Scheme 18, with five equal Core-plus-extension capability boards and transparent sensitivity, coverage, cost, and speed diagnostics." />
+    <meta property="og:description" content="Compare AI models using AIndex v2 (Continuous 2PL-IRT) across five weighted capability boards with ±SE uncertainty, cost, and speed diagnostics." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ainsights.tab.homes/full-rank.html" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Full AInsights Index Ranking - AI Insights Analysis","alternateName":["AInsights Index","AIndex","AIndex Scheme 18"],"url":"https://ainsights.tab.homes/full-rank.html","description":"Explore the full AIndex Scheme 18 ranking calculated from complete geometric Core scores and capped positive-residual extension evidence across five equal capability boards."}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Full AInsights Index Ranking - AI Insights Analysis","alternateName":["AInsights Index","AIndex","AIndex v2","AIndex v2 (Continuous 2PL-IRT)"],"url":"https://ainsights.tab.homes/full-rank.html","description":"Explore the full AIndex v2 (Continuous 2PL-IRT) ranking across five weighted capability boards (24/24/25/17/10) with automatic 60-day freshness tiering and empirical ±SE."}</script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20260919-fable-radar" />
+    <link rel="stylesheet" href="./styles.css?v=909e68f52125" />
   </head>
   <body data-page="ranking">
     <header class="topbar">
@@ -34,63 +35,6 @@
     </header>
 
     <main>
-      <section class="home-view" id="homeView" hidden>
-        <section class="home-metrics" id="homeMetrics" aria-label="首页摘要"></section>
-
-        <section class="chart-shell" aria-labelledby="top20Title">
-          <div class="chart-head">
-            <div>
-              <h2 id="top20Title">AInsights Index Top</h2>
-              <p id="top20Subtitle">固定使用 AInsights Index，按宽度最多展示 30 个去重模型</p>
-            </div>
-            <a id="viewFullRankingLink" href="full-rank.html">完整排名</a>
-          </div>
-          <div class="bar-chart" id="top20Chart"></div>
-        </section>
-
-        <section class="chart-shell" aria-labelledby="costScatterTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="costScatterTitle">智能 vs 运行成本</h2>
-              <p id="costScatterSubtitle">分数与 AA Intelligence Index 运行成本</p>
-            </div>
-          </div>
-          <div class="scatter-chart" id="costScatter"></div>
-        </section>
-
-        <section class="insight-grid" aria-label="数据分布">
-          <section class="chart-shell" aria-labelledby="scoreBandsTitle">
-            <div class="chart-head">
-              <div>
-                <h2 id="scoreBandsTitle">分数带分布</h2>
-                <p id="scoreBandsSubtitle">去重模型在 AInsights Index 上的集中区间</p>
-              </div>
-            </div>
-            <div class="score-bands" id="scoreBands"></div>
-          </section>
-
-          <section class="chart-shell" aria-labelledby="providerChartTitle">
-            <div class="chart-head">
-              <div>
-                <h2 id="providerChartTitle">机构覆盖</h2>
-                <p id="providerChartSubtitle">按可评分去重模型数量和最高分展示</p>
-              </div>
-            </div>
-            <div class="provider-chart" id="providerChart"></div>
-          </section>
-        </section>
-
-        <section class="chart-shell source-explorer" aria-labelledby="sourceExplorerTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="sourceExplorerTitle">测评源地图</h2>
-              <p id="sourceExplorerSubtitle">AA 主数据之外的常用公开测评，用来交叉理解模型强弱项</p>
-            </div>
-          </div>
-          <div class="source-grid" id="sourceExplorer"></div>
-        </section>
-      </section>
-
       <section class="ranking-view" id="rankingView">
         <section class="controls" aria-label="排名控制">
           <div class="preset-row" id="presetButtons" role="tablist" aria-label="排名预设"></div>
@@ -130,8 +74,8 @@
                   <th class="rank-col">#</th>
                   <th id="modelHeader">模型</th>
                   <th id="scoreHeader">综合分</th>
-                  <th id="twoplRankHeader" class="method-rank-col" title="敏感性对照，不参与 AIndex 主分">2PL 对照</th>
-                  <th id="denseRaschRankHeader" class="method-rank-col" title="敏感性对照，不参与 AIndex 主分">密集 Rasch 对照</th>
+                  <th id="twoplRankHeader" class="method-rank-col" hidden>2PL</th>
+                  <th id="denseRaschRankHeader" class="method-rank-col" hidden>密集 Rasch</th>
                   <th id="speedHeader">速度</th>
                   <th id="contextHeader">上下文</th>
                   <th id="priceHeader">价格</th>
@@ -145,40 +89,10 @@
           <div class="text-ranking" id="textRanking" hidden></div>
         </section>
       </section>
-
-      <section class="benchmark-view" id="benchmarkView" hidden>
-        <div class="benchmark-detail" id="benchmarkDetail"></div>
-      </section>
-
-      <section class="model-view" id="modelView" hidden>
-        <div class="model-detail" id="modelDetail"></div>
-      </section>
-
-      <section class="sources-view" id="sourcesView" hidden>
-        <section class="chart-shell sources-shell" aria-labelledby="sourcesPageTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="sourcesPageTitle">全部数据源</h2>
-              <p id="sourcesPageSubtitle">主数据、公开榜单、官方发布和模型卡来源</p>
-            </div>
-          </div>
-          <div class="source-overview-grid" id="sourceOverview"></div>
-        </section>
-
-        <section class="chart-shell source-map-shell" aria-labelledby="sourceMetricMapTitle">
-          <div class="chart-head">
-            <div>
-              <h2 id="sourceMetricMapTitle">数据源与测试项映射</h2>
-              <p id="sourceMetricMapSubtitle">每个来源对应的 benchmark、覆盖模型数和分数记录</p>
-            </div>
-          </div>
-          <div class="source-metric-map" id="sourceMetricMap"></div>
-        </section>
-      </section>
     </main>
 
     <footer class="site-footer" id="siteFooter">
-      数据来源：<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank" rel="noreferrer">Artificial Analysis</a> 与已链接的独立 benchmark 来源。AIndex 方案 18 基于观测成绩重新计算；2PL 与密集 Rasch 仅作敏感性对照。
+      数据来源：<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank" rel="noreferrer">Artificial Analysis</a> 活跃基准与历史桥梁评测源。AIndex v2（连续 2PL-IRT）基于这些观测成绩重新计算。
       · <a href="https://github.com/TabNahida/AInsights" target="_blank" rel="noreferrer">TabNahida/AInsights</a>
     </footer>
 
@@ -189,10 +103,6 @@
         <output></output>
       </label>
     </template>
-
-    <script src="./data/models.js?v=25d3d2b82ff0"></script>
-    <script src="./app-utils.js?v=20260812-pricing3"></script>
-    <script src="./app.js?v=20260922-aa-fields"></script>
+    <script type="module" src="./js/main.js?v=04637728a469"></script>
   </body>
 </html>
-

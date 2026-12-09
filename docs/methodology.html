@@ -4,20 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AInsights Index Methodology - AI Insights Analysis</title>
-    <meta name="description" content="Learn how AIndex Mixed Core 07 combines three dual-Core boards and two single-Core boards with fixed weights and capped positive-residual extensions." />
-    <meta name="keywords" content="AInsights Index, AIndex, Mixed Core 07, fixed Core shares, positive residual, benchmark, LLM leaderboard" />
+    <meta name="description" content="Learn how AIndex v2 (Freshness-Aware Continuous 2PL-IRT) scores models across five weighted boards (24/24/25/17/10) with automatic 60-day freshness tiering, symmetric specialist evidence, historical bridge linking, and empirical ±SE." />
+    <meta name="keywords" content="AInsights Index, AIndex v2, Continuous 2PL-IRT, TCC, freshness tiering, benchmark equating, LLM leaderboard" />
     <link rel="canonical" href="https://ainsights.tab.homes/methodology.html" />
     <meta property="og:title" content="AInsights Index Methodology - AI Insights Analysis" />
-    <meta property="og:description" content="A source-backed leaderboard using eight distinct Core tests, fixed board weights, anonymous OLS residual evidence, and a capped log-sum-exp bonus." />
+    <meta property="og:description" content="Freshness-aware multi-pillar continuous 2PL-IRT leaderboard with five weighted boards (24/24/25/17/10), symmetric specialist scoring, historical bridge equating, and ±SE confidence intervals." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ainsights.tab.homes/methodology.html" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AInsights Index Methodology - AI Insights Analysis","alternateName":["AInsights Index","AIndex","AIndex Mixed Core 07"],"url":"https://ainsights.tab.homes/methodology.html","description":"AIndex Mixed Core 07 calculates five board scores from fixed-share Core evidence, weights of 24/24/27/16/9, and capped positive-residual extensions."}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AInsights Index Methodology - AI Insights Analysis","alternateName":["AInsights Index","AIndex","AIndex v2","AIndex v2 (Continuous 2PL-IRT)"],"url":"https://ainsights.tab.homes/methodology.html","description":"AIndex v2 (Continuous 2PL-IRT) estimates latent capability across five weighted boards (24/24/25/17/10) using freshness-aware continuous 2PL-IRT, active-anchor TCC 0-100 projection, and empirically calibrated ±SE."}</script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20260919-fable-radar" />
+    <link rel="stylesheet" href="./styles.css?v=909e68f52125" />
     <style>
-      #extension-registry { scroll-margin-top: 150px; }
-      #extension-registry td:nth-child(2) { width: 220px; }
+      #benchmark-registry { scroll-margin-top: 150px; }
+      #benchmark-registry td:nth-child(2) { width: 220px; }
     </style>
   </head>
   <body data-page="methodology">
@@ -27,6 +27,7 @@
         <h1>AI Insights Analysis</h1>
       </div>
       <div class="source-block">
+        <a class="source-badge" href="index.html">Home</a>
         <a class="source-badge" href="full-rank.html">Full Ranking</a>
         <a class="source-badge" href="sources.html">Sources</a>
       </div>
@@ -35,183 +36,270 @@
     <main>
       <section class="methodology-view" id="methodologyView">
         <section class="methodology-hero">
-          <p class="eyebrow">Methodology · Mixed Core 07</p>
+          <p class="eyebrow">Methodology · AIndex v2 (Continuous 2PL-IRT)</p>
           <h2>AInsights Index Methodology</h2>
-          <p>AIndex Mixed Core 07 uses three boards with two Core items each and two boards with a single Core item. A dual-Core item supplies one half of its board base; a single Core supplies the full base. Reviewed Extra Tests can add capped positive-residual evidence. The final score uses fixed board weights of 24%, 24%, 27%, 16%, and 9%.</p>
+          <p>AIndex v2 estimates each model's latent capability independently across five boards (24%, 24%, 25%, 17%, and 10%) using regularized continuous 2PL Item Response Theory (2PL-IRT). Automatic 60-day freshness tiering selects the current Active Anchors and Active Specialists, equates retired Historical Bridges across generations without missing-as-zero cliffs, projects each board to an intuitive 0–100 expected score on the active anchor suite (TCC), and publishes empirically calibrated ±SE uncertainty.</p>
         </section>
 
         <section class="methodology-grid">
           <article class="methodology-card methodology-card-wide">
             <h3>Default Ranking at a Glance</h3>
+            <div class="mviz-box" id="mvizPipeline">
+              <div class="mviz-header">
+                <span class="mviz-title">Interactive Pipeline · Click any stage to inspect</span>
+                <div class="mviz-controls">
+                  <button type="button" class="mviz-btn is-active" data-action="toggle-play" aria-pressed="true">Pause Tour</button>
+                </div>
+              </div>
+              <svg class="mviz-flow-svg" viewBox="0 0 800 16" aria-hidden="true">
+                <line class="mviz-flow-track" x1="20" y1="8" x2="780" y2="8" />
+                <line class="mviz-flow-dash" x1="20" y1="8" x2="780" y2="8" />
+              </svg>
+              <div class="mviz-pipeline" role="group" aria-label="AIndex v2 five-stage scoring pipeline"></div>
+              <div class="mviz-stage-detail" aria-live="polite"></div>
+            </div>
             <ol class="methodology-steps">
-              <li>Canonicalize source-backed, direct 0–100 results and select the default deduplicated model population before fitting.</li>
-              <li>Exclude a model when any board has no observed Core, or at least four of the eight configured Core items are missing. Sum the fixed Core shares without renormalizing missing items.</li>
-              <li>On each board, use only models with all its configured Core observed to fit anonymous extension OLS trends and award extension bonuses.</li>
-              <li>Keep only positive residuals, combine them with a zero-neutral monotone log-sum-exp function, and cap the increment using the pooled positive-residual <code>mean + sqrt(2) × SD</code>.</li>
-              <li>Calculate <code>board_score = min(100, core_score + capped_bonus)</code>, then combine the five board scores with their fixed weights and sort the unrounded final score descending.</li>
+              <li>Retain exact-configuration 0–100 direct benchmark observations and select one fixed representative per <code>variantGroup</code> (by descending <code>variantPriority</code>, then ascending slug) before calibration.</li>
+              <li>Classify every benchmark in each capability pool deterministically using a rolling 60-day window (current reference window: <code>2026-10-09</code> to <code>2026-12-08</code>) into <strong>Active Anchors</strong>, <strong>Active Specialists</strong>, <strong>Historical Bridges</strong>, or <strong>Frozen Snapshots</strong> (isolated until refreshed).</li>
+              <li>Fit bounded continuous 2PL-IRT item difficulty (<code>d_j</code>) and discrimination (<code>a_j ∈ [0.58, 1.73]</code>) per board once on deduplicated representatives with family-normalized weights, then freeze item parameters for all exact configurations.</li>
+              <li>Solve each model's exact MAP board ability <code>θ_ib</code> with strict family deduplication (only the freshest observed version in a versioned family scores; active specialists share a symmetric cap of 0.45 per board) and project onto the active anchor suite via the Test Characteristic Curve (TCC, 0–100).</li>
+              <li>Combine the five board TCC scores with fixed weights (24/24/25/17/10) to produce the final 0–100 AIndex v2 score, empirically dispersion-calibrated <code>±SE</code>, and evidence tier (<code>Full Active</code> / <code>Partial Active</code> / <code>Historical Bridge</code>).</li>
             </ol>
           </article>
 
           <article class="methodology-card methodology-card-wide">
-            <h3>Capability Boards</h3>
-            <p>The published weights remain fixed between data refreshes. All eight Core tests belong to distinct benchmark families.</p>
+            <h3>Five Capability Boards (24/24/25/17/10)</h3>
+            <p>Each board aggregates independent benchmarks from its capability domain. Weights remain fixed between refreshes while the active anchor suite evolves automatically as benchmarks refresh or retire.</p>
             <div class="methodology-table-wrap">
               <table class="methodology-weight-table methodology-matrix-table">
                 <thead>
                   <tr>
                     <th>Board</th>
-                    <th>Share</th>
-                    <th>Configured Core</th>
-                    <th>Published score</th>
+                    <th>Weight</th>
+                    <th>Active Anchors (60-day)</th>
+                    <th>Active Specialists</th>
+                    <th>Bridges</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>Coding</td>
                     <td>24%</td>
-                    <td>Terminal-Bench v4.0 + SciCode</td>
-                    <td><code>coding_score</code></td>
+                    <td>Terminal-Bench v4.1 + FrontierCode-AA 2.0</td>
+                    <td>—</td>
+                    <td>5 bridge</td>
                   </tr>
                   <tr>
                     <td>Agentic/tool work</td>
                     <td>24%</td>
-                    <td>AutomationBench-AA + τ³-Banking</td>
-                    <td><code>agentic-tool-work_score</code></td>
+                    <td>AutomationBench-AA + AA-Briefcase</td>
+                    <td>AA-AnalystAgent (pass^5), EnterpriseOps-Gym, Harvey LAB-AA</td>
+                    <td>3 bridge</td>
                   </tr>
                   <tr>
                     <td>Hard reasoning</td>
-                    <td>27%</td>
-                    <td>CritPt (single Core)</td>
-                    <td><code>hard-reasoning_score</code></td>
+                    <td>25%</td>
+                    <td>CritPt v2 Agentic Hard + HLE-Diamond</td>
+                    <td>FrontierPhysics, VIALS</td>
+                    <td>2 bridge</td>
                   </tr>
                   <tr>
                     <td>Knowledge/science</td>
-                    <td>16%</td>
-                    <td>AA-Omniscience Accuracy + GDP.pdf</td>
-                    <td><code>knowledge-science_score</code></td>
+                    <td>17%</td>
+                    <td>Terminal-Bench-Science + AA-Omniscience v1.1 Accuracy</td>
+                    <td>HealthBench Professional, MKA-Climb</td>
+                    <td>3 bridge</td>
                   </tr>
                   <tr>
                     <td>Instruction/context</td>
-                    <td>9%</td>
-                    <td>AA-LCR v1.1 (single Core)</td>
-                    <td><code>instruction-context_score</code></td>
+                    <td>10%</td>
+                    <td>GDP.pdf + MLCR-AA Overall</td>
+                    <td>—</td>
+                    <td>2 bridge</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p>The Core slots cover five capabilities with distinct task families and direct bounded scores. Each canonical family occupies one Core slot across the scheme and cannot also supply Extra Test evidence. The Terminal-Bench Core slot uses the v4.0 release and its matching score protocol.</p>
           </article>
 
           <article class="methodology-card methodology-card-wide">
-            <h3>Core Score</h3>
-            <p>Each configured Core item retains a fixed share of its board base:</p>
-            <p><code>single_core_score = adjusted_score; dual_core_score = adjusted_1 / 2 + adjusted_2 / 2</code></p>
-            <p>Core uses direct bounded 0–100 values. A missing Core share contributes zero points but remains missing evidence; an observed numerical zero is valid evidence. The available half of a dual-Core board is never increased to compensate for a missing half. Unconfigured second slots do not count as missing.</p>
-            <p>A model is not scored when any board has no observed Core, or when at least four configured Core items are missing. A single-Core board therefore requires its one observation; a dual-Core board requires at least one. Core data is never borrowed from a sibling model or another effort configuration.</p>
+            <h3>Automatic 60-Day Freshness Tiering</h3>
+            <p>Benchmarks saturate and retire every few months. Rather than hardcoding static tests that punish newly released models when older tests stop updating, AIndex v2 evaluates each benchmark's recent coverage relative to the latest model release date in the dataset:</p>
+            <ul class="methodology-steps">
+              <li><strong>Active Anchor</strong>: Core-family benchmark observed on ≥ 50% of models released in the last 60 days (at most one active version per family). Defines the 0–100 TCC reference scale.</li>
+              <li><strong>Active Specialist</strong>: Targeted independent evaluation with ≥ 5 observations in the last 60 days. Contributes <strong>symmetrically</strong> (above expectation raises ability, below expectation lowers ability), capped at a combined weight of 0.45 per board.</li>
+              <li><strong>Historical Bridge</strong>: Older or retired core-family benchmark with ≥ 10 total observations. Linked onto the active scale via overlapping bridge models so 2025–2026 earlier releases remain fairly comparable without missing-as-zero penalties.</li>
+              <li><strong>Frozen Snapshot</strong>: Static snapshots with fewer than 5 observations in the last 60 days are automatically isolated from live scoring (remaining visible in the Benchmark Explorer) and re-activate automatically once refreshed.</li>
+            </ul>
+            <div class="mviz-box" id="mvizFreshness">
+              <div class="mviz-header">
+                <span class="mviz-title">Animated 60-Day Sliding Window &amp; Cross-Era Bridge</span>
+                <div class="mviz-controls">
+                  <button type="button" class="mviz-btn is-active" data-action="toggle-play" aria-pressed="true">Pause Timeline</button>
+                </div>
+              </div>
+              <div class="mviz-svg-wrap"></div>
+              <div class="mviz-slider-row">
+                <span>Timeline</span>
+                <input type="range" min="36" max="100" step="1" value="100" aria-label="Scrub freshness timeline" />
+                <span class="mviz-theta-readout" style="min-width:auto">Rolling 60d</span>
+              </div>
+              <div class="mviz-legend">
+                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-anchor"></span>Active Anchor</span>
+                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-specialist"></span>Active Specialist</span>
+                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-bridge"></span>Historical Bridge</span>
+                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-frozen"></span>Frozen (Isolated)</span>
+              </div>
+              <div class="mviz-caption" aria-live="polite"></div>
+            </div>
           </article>
 
           <article class="methodology-card methodology-card-wide">
-            <h3>Selecting Extra Tests</h3>
-            <p>Extra Tests target demanding tasks that still distinguish frontier models. We review the score distribution for ceiling concentration, the challenge of the tasks, and whether the metric measures a capability that the board is intended to represent.</p>
-            <p>The benchmark controller must be independent of ranked model vendors. A public owner or evaluator source must document the task set, scoring rule, and result protocol. We pin the benchmark release, metric, tool setting, and agent harness where applicable, and disclose material protocol limits with the result. Different versions or scoring protocols receive separate identities. Equivalent representations of one canonical family cannot create duplicate bonus opportunities inside a board.</p>
-            <p>A test needs at least three exact-configuration default representatives with complete Core evidence on its board to fit a trend. Smaller cohorts can qualify under this rule; their observation counts and fitted parameters remain visible so readers can judge how sensitive the estimate is to new results.</p>
-            <p>Extension evidence is only-add. Missing extension results remain absent, contribute no residual, receive no imputed zero or neutral score, and never reduce Core. A board receives no extension bonus while any of its configured Core items are missing; broader extensions cannot repair a missing Core share.</p>
+            <h3>Continuous 2PL-IRT Calibration &amp; TCC 0–100 Score</h3>
+            <p>For each observed benchmark fraction <code>y_ij ∈ (0, 1)</code> (clipped at <code>[0.005, 0.995]</code>), continuous fractional-logit 2PL-IRT models expected accuracy as:</p>
+            <p><code>p_ij = σ(a_j × (θ_ib − d_j))</code>, with bounded discrimination <code>a_j ∈ [0.58, 1.73]</code> and effective precision <code>N_eff = 10</code>.</p>
+            <p>Item parameters <code>(a_j, d_j)</code> are fitted once by regularized L-BFGS-B MAP on the deduplicated representative cohort using family-normalized calibration weights so multi-version overlap calibrates cross-era difficulty shifts without double-counting families. Individual model scoring uses safeguarded 1D Newton-Raphson with frozen item parameters and strict family deduplication (latest observed version per family).</p>
+            <p>Latent ability <code>θ_ib</code> is projected onto the 0–100 scale via the <strong>Test Characteristic Curve (TCC)</strong> over the board's Active Anchor suite <code>R_b</code>:</p>
+            <p><code>board_score_ib = (100 / |R_b|) × Σ_(j ∈ R_b) σ(a_j × (θ_ib − d_j))</code></p>
+            <p><code>AIndex = 0.24 × coding + 0.24 × agentic + 0.25 × reasoning + 0.17 × knowledge + 0.10 × context</code></p>
+            <div class="mviz-box" id="mvizIrtTcc">
+              <div class="mviz-header">
+                <span class="mviz-title">Live 2PL-IRT &amp; TCC Simulator (Real Fitted Parameters)</span>
+                <div class="mviz-controls">
+                  <button type="button" class="mviz-btn" data-action="sweep" aria-pressed="false">Animate θ</button>
+                  <button type="button" class="mviz-btn mviz-btn-secondary" data-theta="0.4">2025 Bridge</button>
+                  <button type="button" class="mviz-btn mviz-btn-secondary" data-theta="1.8">Mid-Tier</button>
+                  <button type="button" class="mviz-btn mviz-btn-secondary" data-theta="3.1">Frontier</button>
+                </div>
+              </div>
+              <div class="mviz-controls" data-role="board-tabs" role="tablist" aria-label="Select capability board"></div>
+              <div class="mviz-irt-layout">
+                <div class="mviz-chart-card">
+                  <div class="mviz-svg-wrap"></div>
+                  <div class="mviz-slider-row">
+                    <span>Ability θ</span>
+                    <input type="range" min="-1.5" max="4.5" step="0.05" value="2.4" aria-label="Adjust latent board ability theta" />
+                    <span class="mviz-theta-readout">θ = +2.40</span>
+                  </div>
+                  <div class="mviz-legend">
+                    <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-anchor"></span>Active Anchor &amp; Bold TCC</span>
+                    <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-specialist"></span>Active Specialist</span>
+                    <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-bridge"></span>Historical Bridge (dashed)</span>
+                  </div>
+                </div>
+                <div class="mviz-readout-panel">
+                  <div class="mviz-tcc-hero">
+                    <span class="mviz-tcc-label">Projected Board TCC</span>
+                    <span class="mviz-tcc-value">0.0</span>
+                  </div>
+                  <div class="mviz-pred-list"></div>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="methodology-card methodology-card-wide" id="extension-registry">
-            <h3>Which Extra Tests Can Add Points?</h3>
-            <p>The registry lists each eligible Extra Test with its board, release, score metric, and result protocol. Open a test to inspect its scores and source details.</p>
+          <article class="methodology-card methodology-card-wide">
+            <h3>Empirical ±SE Uncertainty &amp; Evidence Tiers</h3>
+            <p>Every board computes a quasi-binomial empirical dispersion factor <code>φ_b</code> from observed calibration residuals, yielding a truthful latent standard error <code>SE(θ_ib) = sqrt(φ_b / I_unit(θ_ib))</code>. Propagating through the TCC derivative via the delta method produces each board's 0–100 uncertainty <code>SE(board_score_ib)</code>, and combining across the five boards yields the published <code>±SE</code>:</p>
+            <p><code>SE(AIndex_i) = sqrt(Σ_b (w_b / 100)² × SE(board_score_ib)²)</code></p>
+            <p>Eligibility requires at least one enabled benchmark in all five boards and at least five distinct families overall. Each ranked model carries an explicit evidence tier: <strong>Full Active</strong> (all 10 active anchors observed), <strong>Partial Active</strong> (at least one active anchor observed), or <strong>Historical Bridge</strong> (linked solely through historical bridge benchmarks).</p>
+            <div class="mviz-box" id="mvizSeSpec">
+              <div class="mviz-se-grid">
+                <div class="mviz-mini-card">
+                  <div class="mviz-header">
+                    <span class="mviz-mini-title">Evidence Coverage → Empirical ±SE</span>
+                    <div class="mviz-controls">
+                      <button type="button" class="mviz-btn is-active" data-se-tier="full" aria-pressed="true">Full (10/10)</button>
+                      <button type="button" class="mviz-btn mviz-btn-secondary" data-se-tier="partial" aria-pressed="false">Partial (5/10)</button>
+                      <button type="button" class="mviz-btn mviz-btn-secondary" data-se-tier="bridge" aria-pressed="false">Bridge (0/10)</button>
+                    </div>
+                  </div>
+                  <div data-role="se-svg"></div>
+                  <div class="mviz-se-stats" data-role="se-stats" aria-live="polite"></div>
+                </div>
+                <div class="mviz-mini-card">
+                  <span class="mviz-mini-title">Symmetric Active Specialist Effect (Cap 0.45)</span>
+                  <div class="mviz-slider-row">
+                    <span>Observed</span>
+                    <input type="range" data-role="spec-slider" min="5" max="95" step="1" value="65" aria-label="Observed active specialist accuracy" />
+                    <span class="mviz-theta-readout" style="min-width:auto">vs 50%</span>
+                  </div>
+                  <div class="mviz-sym-meter" aria-hidden="true">
+                    <div class="mviz-sym-zero"></div>
+                    <div class="mviz-sym-bar"></div>
+                  </div>
+                  <div class="mviz-sym-labels">
+                    <span>−1.9 pts (below exp.)</span>
+                    <span>0 (neutral)</span>
+                    <span>+1.9 pts (above exp.)</span>
+                  </div>
+                  <div class="mviz-se-stats" data-role="spec-out" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="methodology-card methodology-card-wide" id="benchmark-registry">
+            <h3>Benchmark Pool &amp; Fitted Parameters</h3>
+            <p>Every benchmark in the five capability pools is listed below with its current automatic freshness tier and fitted 2PL-IRT parameters (<code>a</code> = discrimination, <code>d</code> = difficulty).</p>
             <div class="methodology-table-wrap">
               <table class="methodology-weight-table methodology-matrix-table">
-                <thead><tr><th>Board</th><th>Extension test</th><th>Result source and scope</th></tr></thead>
+                <thead><tr><th>Board</th><th>Benchmark</th><th>Tier</th><th>Parameters</th><th>Scope</th></tr></thead>
                 <tbody>
-                  <tr data-extension-key="benchmark:frontiercode-v1-1-main-cognition" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=benchmark%3Afrontiercode-v1-1-main-cognition">FrontierCode v1.1 Main</a></td><td>Cognition official Main leaderboard; model-specific agent harnesses are disclosed. Cognition also builds agents.</td></tr>
-                  <tr data-extension-key="benchmark:deepswe-v1-1-owner-mini-swe-agent" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=benchmark%3Adeepswe-v1-1-owner-mini-swe-agent">DeepSWE v1.1 owner run</a></td><td>DataCurve 113-task set, mini-swe-agent, four runs per task; scored-attempt pass@1.</td></tr>
-                  <tr data-extension-key="benchmark:swe-marathon-v1-1-owner" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=benchmark%3Aswe-marathon-v1-1-owner">SWE-Marathon v1.1 owner run</a></td><td>Owner-run set of 20 long software tasks with eight binary trials each; agent harnesses vary by model.</td></tr>
-                  <tr data-extension-key="APEX-Agents-AA" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=APEX-Agents-AA">APEX-Agents-AA</a></td><td>AA runs 452 Mercor tasks with one Stirrup agent, Archipelago MCP environment, three repeats and strict pass@1. Task and agent commits are not publicly pinned.</td></tr>
-                  <tr data-extension-key="benchmark:aa-analyst-agent-pass5" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Aaa-analyst-agent-pass5">AA-AnalystAgent pass^5</a></td><td>AA private 80-task analyst evaluation; all five independent attempts must pass.</td></tr>
-                  <tr data-extension-key="benchmark:terminal-bench-science-aa" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Aterminal-bench-science-aa">Terminal-Bench-Science v0.1.0</a></td><td>AA mini-swe-agent, mean pass@1 over three runs on 70 scientific tasks.</td></tr>
-                  <tr data-extension-key="benchmark:aa-briefcase-rubric-pass-rate" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Aaa-briefcase-rubric-pass-rate">AA-Briefcase v1.1 Rubric Pass Rate</a></td><td>AA private 91-task document and artifact evaluation; native rubric pass fraction.</td></tr>
-                  <tr data-extension-key="benchmark:harvey-lab-aa-all-pass-rate" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Aharvey-lab-aa-all-pass-rate">Harvey LAB-AA All-pass Rate</a></td><td>AA private 120-task legal evaluation; all rubric criteria must pass. A single LLM judge grades the rubric.</td></tr>
-                  <tr data-extension-key="benchmark:toolathlon-verified-owner" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Atoolathlon-verified-owner">Toolathlon-Verified official Pass@1</a></td><td>HKUST owner leaderboard with the Default agent and Pass@1 scoring.</td></tr>
-                  <tr data-extension-key="benchmark:osworld-v2-v2026-06-24-standard-500" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Aosworld-v2-v2026-06-24-standard-500">OSWorld 2.0 v2026.06.24</a></td><td>Official full 108-task release, standard tools, 500 steps, binary completion.</td></tr>
-                  <tr data-extension-key="benchmark:arc-agi-3-standard" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Aarc-agi-3-standard">ARC-AGI-3 Standard</a></td><td>ARC Prize evaluation with the Standard harness.</td></tr>
-                  <tr data-extension-key="benchmark:agents-last-exam-v1-overall-pass-rate" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Aagents-last-exam-v1-overall-pass-rate">Agents' Last Exam V1 Overall pass rate</a></td><td>Berkeley RDI owner-run pass rate; model-specific agent harnesses are disclosed.</td></tr>
-                  <tr data-extension-key="benchmark:frontiermath-tier-4-v2-epoch" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=benchmark%3Afrontiermath-tier-4-v2-epoch">FrontierMath Tier 4 v2</a></td><td>Epoch-run official Tier 4 v2 export. OpenAI commissioned the benchmark and had problem access.</td></tr>
-                  <tr data-extension-key="benchmark:epoch-chess-puzzles-v1-1-6" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=benchmark%3Aepoch-chess-puzzles-v1-1-6">Chess Puzzles v1.1.6</a></td><td>Epoch runs on 100 unpublished generated positions, given as FEN text with one best next move.</td></tr>
-                  <tr data-extension-key="benchmark:epoch-mystery-game-puzzles-v1-0-4" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=benchmark%3Aepoch-mystery-game-puzzles-v1-0-4">Mystery Game Puzzles v1.0.4</a></td><td>Epoch runs on 100 hidden-identity games, text state and minimal agent scaffold; one best next move.</td></tr>
-                  <tr data-extension-key="benchmark:epoch-ebr-bench-card-ban-v4" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=benchmark%3Aepoch-ebr-bench-card-ban-v4">EBR-bench v4 Card-ban</a></td><td>Epoch single-agent runs with the v4 Card-ban scoring rule.</td></tr>
-                  <tr data-extension-key="Humanity's Last Exam" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=Humanity%27s+Last+Exam">Humanity's Last Exam</a></td><td>AA common-protocol evaluation of the no-tools test.</td></tr>
-                  <tr data-extension-key="benchmark:mlcr-aa-overall" data-boards="knowledge-science"><td>Knowledge/science</td><td><a href="benchmark.html?id=benchmark%3Amlcr-aa-overall">MLCR-AA Overall</a></td><td>AA private medical long-context tasks; Overall score combines accuracy, completeness, and conciseness.</td></tr>
-                  <tr data-extension-key="IFBench" data-boards="instruction-context"><td>Instruction/context</td><td><a href="benchmark.html?id=IFBench">IFBench (AA)</a></td><td>AA evaluates 294 questions over five repeats with the official loose mode; its Score is prompt-level accuracy.</td></tr>
+                  <tr data-benchmark-key="Terminal-Bench v4.1" data-tier="active_anchor" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=Terminal-Bench%20v4.1">Terminal-Bench v4.1</a></td><td>Active Anchor</td><td><code>a=1.35, d=+2.73</code></td><td>AA common-protocol CLI &amp; software engineering evaluation (v4.1 hardened verifiers).</td></tr>
+                  <tr data-benchmark-key="Terminal-Bench v4.0" data-tier="bridge" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=Terminal-Bench%20v4.0">Terminal-Bench v4.0</a></td><td>Historical Bridge</td><td><code>a=1.33, d=+2.79</code></td><td>Prior Terminal-Bench generation used as a calibrated bridge for earlier models.</td></tr>
+                  <tr data-benchmark-key="Terminal-Bench v2.1" data-tier="bridge" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=Terminal-Bench%20v2.1">Terminal-Bench v2.1</a></td><td>Historical Bridge</td><td><code>a=1.32, d=+0.66</code></td><td>Earlier Terminal-Bench generation used for cross-era bridge linking.</td></tr>
+                  <tr data-benchmark-key="Terminal-Bench Hard" data-tier="bridge" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=Terminal-Bench%20Hard">Terminal-Bench Hard</a></td><td>Historical Bridge</td><td><code>a=1.36, d=+1.34</code></td><td>Legacy Terminal-Bench Hard suite used for cross-era bridge linking.</td></tr>
+                  <tr data-benchmark-key="FrontierCode-AA 2.0" data-tier="active_anchor" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=FrontierCode-AA%202.0">FrontierCode-AA 2.0</a></td><td>Active Anchor</td><td><code>a=1.06, d=+3.30</code></td><td>AA private 132-task real open-source repository agentic coding evaluation.</td></tr>
+                  <tr data-benchmark-key="FrontierCode" data-tier="bridge" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=FrontierCode">FrontierCode (v1)</a></td><td>Historical Bridge</td><td><code>a=0.93, d=+2.53</code></td><td>Prior FrontierCode generation used for bridge linking.</td></tr>
+                  <tr data-benchmark-key="LiveCodeBench" data-tier="bridge" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=LiveCodeBench">LiveCodeBench</a></td><td>Historical Bridge</td><td><code>a=1.53, d=-0.43</code></td><td>Legacy competitive programming suite used for historical bridge linking.</td></tr>
+                  <tr data-benchmark-key="benchmark:frontiercode-v1-1-main-cognition" data-tier="frozen_specialist" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=benchmark%3Afrontiercode-v1-1-main-cognition">FrontierCode v1.1 Main</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>Cognition official Main leaderboard (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="benchmark:deepswe-v1-1-owner-mini-swe-agent" data-tier="frozen_specialist" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=benchmark%3Adeepswe-v1-1-owner-mini-swe-agent">DeepSWE v1.1 owner run</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>DataCurve 113-task mini-swe-agent pass@1 (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="benchmark:swe-marathon-v1-1-owner" data-tier="frozen_specialist" data-boards="coding"><td>Coding</td><td><a href="benchmark.html?id=benchmark%3Aswe-marathon-v1-1-owner">SWE-Marathon v1.1 owner run</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>Owner-run 20 long software tasks (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="AutomationBench-AA" data-tier="active_anchor" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=AutomationBench-AA">AutomationBench-AA</a></td><td>Active Anchor</td><td><code>a=1.65, d=+1.69</code></td><td>AA common-protocol end-to-end workflow and automation agent evaluation.</td></tr>
+                  <tr data-benchmark-key="AA-Briefcase" data-tier="active_anchor" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=AA-Briefcase">AA-Briefcase</a></td><td>Active Anchor</td><td><code>a=1.41, d=+1.98</code></td><td>AA knowledge-work and multi-artifact agentic evaluation (bounded Elo scale).</td></tr>
+                  <tr data-benchmark-key="GDPval-AA v2" data-tier="bridge" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=GDPval-AA%20v2">GDPval-AA v2</a></td><td>Historical Bridge</td><td><code>a=1.35, d=+1.75</code></td><td>Prior AA real-world knowledge-work Elo evaluation used for bridge linking.</td></tr>
+                  <tr data-benchmark-key="τ³-Banking" data-tier="bridge" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=%CF%84%C2%B3-Banking">τ³-Banking</a></td><td>Historical Bridge</td><td><code>a=0.93, d=+2.16</code></td><td>Retired AA multi-turn tool-use banking evaluation used for historical bridge linking.</td></tr>
+                  <tr data-benchmark-key="τ²-Bench Telecom" data-tier="bridge" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=%CF%84%C2%B2-Bench%20Telecom">τ²-Bench Telecom</a></td><td>Historical Bridge</td><td><code>a=1.73, d=-0.52</code></td><td>Legacy AA telecom tool-use benchmark used for historical bridge linking.</td></tr>
+                  <tr data-benchmark-key="AA-AnalystAgent (pass^5)" data-tier="active_specialist" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=AA-AnalystAgent%20%28pass%5E5%29">AA-AnalystAgent (pass^5)</a></td><td>Active Specialist</td><td><code>a=1.01, d=+2.09</code></td><td>AA private 80-task data-analyst agent evaluation requiring all five repeats to pass.</td></tr>
+                  <tr data-benchmark-key="EnterpriseOps-Gym" data-tier="active_specialist" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=EnterpriseOps-Gym">EnterpriseOps-Gym</a></td><td>Active Specialist</td><td><code>a=0.87, d=+1.75</code></td><td>AA enterprise operations tool-use and multi-step workflow benchmark.</td></tr>
+                  <tr data-benchmark-key="Harvey LAB-AA" data-tier="active_specialist" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=Harvey%20LAB-AA">Harvey LAB-AA</a></td><td>Active Specialist</td><td><code>a=1.02, d=+4.75</code></td><td>AA private 120-task legal agentic rubric all-pass evaluation.</td></tr>
+                  <tr data-benchmark-key="ITBench-AA" data-tier="frozen_specialist" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=ITBench-AA">ITBench-AA</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>AA site-reliability and IT operations agent evaluation.</td></tr>
+                  <tr data-benchmark-key="APEX-Agents-AA" data-tier="frozen_specialist" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=APEX-Agents-AA">APEX-Agents-AA</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>AA Mercor 452-task Stirrup agent strict pass@1 evaluation.</td></tr>
+                  <tr data-benchmark-key="benchmark:osworld-v2-v2026-06-24-standard-500" data-tier="frozen_specialist" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Aosworld-v2-v2026-06-24-standard-500">OSWorld 2.0</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>Official 108-task desktop OS agent benchmark (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="benchmark:toolathlon-verified-owner" data-tier="frozen_specialist" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Atoolathlon-verified-owner">Toolathlon-Verified</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>HKUST owner leaderboard Pass@1 (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="benchmark:agents-last-exam-v1-overall-pass-rate" data-tier="frozen_specialist" data-boards="agentic-tool-work"><td>Agentic/tool work</td><td><a href="benchmark.html?id=benchmark%3Aagents-last-exam-v1-overall-pass-rate">Agents&#x27; Last Exam V1</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>Berkeley RDI owner-run pass rate (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="CritPt v2 Agentic Hard" data-tier="active_anchor" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=CritPt%20v2%20Agentic%20Hard">CritPt v2 Agentic Hard</a></td><td>Active Anchor</td><td><code>a=1.20, d=+1.92</code></td><td>AA private 40-problem research-level physics reasoning hard subset with code execution.</td></tr>
+                  <tr data-benchmark-key="CritPt" data-tier="bridge" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=CritPt">CritPt (v1)</a></td><td>Historical Bridge</td><td><code>a=1.45, d=+2.68</code></td><td>Prior CritPt generation used as a calibrated cross-era bridge.</td></tr>
+                  <tr data-benchmark-key="HLE-Diamond" data-tier="active_anchor" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=HLE-Diamond">HLE-Diamond</a></td><td>Active Anchor</td><td><code>a=1.15, d=+2.23</code></td><td>Curated 1,000-question evolution of Humanity&#x27;s Last Exam under AA common protocol.</td></tr>
+                  <tr data-benchmark-key="Humanity's Last Exam" data-tier="bridge" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=Humanity%27s%20Last%20Exam">Humanity&#x27;s Last Exam (v1)</a></td><td>Historical Bridge</td><td><code>a=1.16, d=+1.60</code></td><td>Prior HLE no-tools AA evaluation used as a calibrated cross-era bridge.</td></tr>
+                  <tr data-benchmark-key="FrontierPhysics" data-tier="active_specialist" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=FrontierPhysics">FrontierPhysics</a></td><td>Active Specialist</td><td><code>a=1.03, d=+3.98</code></td><td>AA frontier theoretical &amp; computational physics reasoning evaluation.</td></tr>
+                  <tr data-benchmark-key="VIALS" data-tier="active_specialist" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=VIALS">VIALS</a></td><td>Active Specialist</td><td><code>a=1.00, d=+1.86</code></td><td>AA active hard analytical &amp; structured reasoning benchmark.</td></tr>
+                  <tr data-benchmark-key="benchmark:frontiermath-tier-4-v2-epoch" data-tier="frozen_specialist" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=benchmark%3Afrontiermath-tier-4-v2-epoch">FrontierMath Tier 4 v2</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>Epoch-run Tier 4 v2 math evaluation (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="benchmark:epoch-chess-puzzles-v1-1-6" data-tier="frozen_specialist" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=benchmark%3Aepoch-chess-puzzles-v1-1-6">Chess Puzzles v1.1.6</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>Epoch unpublished FEN chess puzzles (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="benchmark:epoch-mystery-game-puzzles-v1-0-4" data-tier="frozen_specialist" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=benchmark%3Aepoch-mystery-game-puzzles-v1-0-4">Mystery Game Puzzles v1.0.4</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>Epoch hidden-identity deduction games (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="benchmark:epoch-ebr-bench-card-ban-v4" data-tier="frozen_specialist" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=benchmark%3Aepoch-ebr-bench-card-ban-v4">EBR-bench v4 Card-ban</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>Epoch single-agent strategic card-ban evaluation (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="benchmark:arc-agi-3-standard" data-tier="frozen_specialist" data-boards="hard-reasoning"><td>Hard reasoning</td><td><a href="benchmark.html?id=benchmark%3Aarc-agi-3-standard">ARC-AGI-3 Standard</a></td><td>Frozen (Isolated)</td><td><code>isolated</code></td><td>ARC Prize Standard harness evaluation (auto-activates when refreshed within 60 days).</td></tr>
+                  <tr data-benchmark-key="Terminal-Bench-Science" data-tier="active_anchor" data-boards="knowledge-science"><td>Knowledge/science</td><td><a href="benchmark.html?id=Terminal-Bench-Science">Terminal-Bench-Science</a></td><td>Active Anchor</td><td><code>a=1.73, d=+2.11</code></td><td>AA 70-task scientific research terminal agent evaluation across scientific domains.</td></tr>
+                  <tr data-benchmark-key="SciCode" data-tier="bridge" data-boards="knowledge-science"><td>Knowledge/science</td><td><a href="benchmark.html?id=SciCode">SciCode</a></td><td>Historical Bridge</td><td><code>a=0.84, d=+0.77</code></td><td>Prior scientific computing benchmark used for cross-era bridge linking.</td></tr>
+                  <tr data-benchmark-key="AA-Omniscience v1.1 Accuracy" data-tier="active_anchor" data-boards="knowledge-science"><td>Knowledge/science</td><td><a href="benchmark.html?id=AA-Omniscience%20v1.1%20Accuracy">AA-Omniscience v1.1 Accuracy</a></td><td>Active Anchor</td><td><code>a=0.94, d=+1.62</code></td><td>AA v1.1 3,000-question private domain-knowledge factual accuracy evaluation.</td></tr>
+                  <tr data-benchmark-key="AA-Omniscience Accuracy" data-tier="bridge" data-boards="knowledge-science"><td>Knowledge/science</td><td><a href="benchmark.html?id=AA-Omniscience%20Accuracy">AA-Omniscience v1.0 Accuracy</a></td><td>Historical Bridge</td><td><code>a=1.03, d=+1.34</code></td><td>Prior AA-Omniscience v1.0 accuracy used as a calibrated bridge for earlier models.</td></tr>
+                  <tr data-benchmark-key="GPQA Diamond" data-tier="bridge" data-boards="knowledge-science"><td>Knowledge/science</td><td><a href="benchmark.html?id=GPQA%20Diamond">GPQA Diamond</a></td><td>Historical Bridge</td><td><code>a=1.49, d=-0.62</code></td><td>Legacy graduate-level science QA benchmark used for historical bridge linking.</td></tr>
+                  <tr data-benchmark-key="HealthBench Professional" data-tier="active_specialist" data-boards="knowledge-science"><td>Knowledge/science</td><td><a href="benchmark.html?id=HealthBench%20Professional">HealthBench Professional</a></td><td>Active Specialist</td><td><code>a=0.96, d=+1.26</code></td><td>AA clinical medical reasoning benchmark evaluated on professional rubric criteria.</td></tr>
+                  <tr data-benchmark-key="MKA-Climb" data-tier="active_specialist" data-boards="knowledge-science"><td>Knowledge/science</td><td><a href="benchmark.html?id=MKA-Climb">MKA-Climb</a></td><td>Active Specialist</td><td><code>a=0.95, d=+1.79</code></td><td>AA domain-knowledge and multi-step scientific mastery benchmark.</td></tr>
+                  <tr data-benchmark-key="GDP.pdf" data-tier="active_anchor" data-boards="instruction-context"><td>Instruction/context</td><td><a href="benchmark.html?id=GDP.pdf">GDP.pdf</a></td><td>Active Anchor</td><td><code>a=1.30, d=+2.35</code></td><td>AA complex multi-page PDF document comprehension and all-pass extraction evaluation.</td></tr>
+                  <tr data-benchmark-key="MLCR-AA Overall" data-tier="active_anchor" data-boards="instruction-context"><td>Instruction/context</td><td><a href="benchmark.html?id=MLCR-AA%20Overall">MLCR-AA Overall</a></td><td>Active Anchor</td><td><code>a=1.24, d=+2.32</code></td><td>AA private medical long-context reasoning overall score (accuracy, completeness, conciseness).</td></tr>
+                  <tr data-benchmark-key="AA-LCR v1.1" data-tier="bridge" data-boards="instruction-context"><td>Instruction/context</td><td><a href="benchmark.html?id=AA-LCR%20v1.1">AA-LCR v1.1</a></td><td>Historical Bridge</td><td><code>a=1.71, d=+0.09</code></td><td>Prior AA long-context reasoning benchmark used as a calibrated bridge for earlier models.</td></tr>
+                  <tr data-benchmark-key="IFBench" data-tier="bridge" data-boards="instruction-context"><td>Instruction/context</td><td><a href="benchmark.html?id=IFBench">IFBench (AA)</a></td><td>Historical Bridge</td><td><code>a=0.81, d=-0.21</code></td><td>Prior AA 294-question instruction-following benchmark used for historical bridge linking.</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>Core task families cannot appear in the extension pool. Terminal-Bench-Science uses a distinct scientific task set, although its shared ecosystem and agent may correlate with Terminal-Bench v4 Core. New benchmark releases and scoring protocols undergo review before they can enter the registry. An Extra Test adds points only when an exact-configuration result has complete Core on its board and a positive residual above the fitted expectation.</p>
           </article>
 
           <article class="methodology-card methodology-card-wide">
-            <h3>Matching a Result to a Model</h3>
-            <p>Each result is matched to its reported model checkpoint and effort configuration, as well as the test release, task set, scoring metric, tool setting, and agent harness. A result reported for one effort tier supplies evidence for that tier only. We retain the original source and protocol details so readers can trace each match.</p>
-            <p>After matching, the model must have every configured Core item on the Extra Test's board. The fitted trend gives the expected test score at that Core level. Only the amount by which the observed result exceeds that expectation enters the board bonus.</p>
-          </article>
-
-          <article class="methodology-card methodology-card-wide">
-            <h3>Anonymous Positive Residuals</h3>
-            <p>For each extension item <code>j</code>, the current eligible deduplicated cohort supplies observed pairs from models with every Core item complete on the board: board Core score <code>c_i</code> and extension result <code>y_ij</code>. Mixed Core 07 fits:</p>
-            <p><code>predicted_ij = clip(alpha_j + max(0, beta_j) × c_i, 0, 100)</code></p>
-            <p><code>positive_residual_ij = max(y_ij - predicted_ij, 0)</code></p>
-            <p>The OLS intercept and non-negative slope are learned anonymously from the observed cohort with complete Core on the relevant board. A trend requires at least three observed representatives. Small cohorts make the fitted trend more sensitive to new results; counts and parameters are published for every test. They are benchmark-level calibration parameters, not corrections for a named model. An extension result at or below its cohort expectation contributes zero rather than a penalty.</p>
-          </article>
-
-          <article class="methodology-card methodology-card-wide">
-            <h3>Monotone Log-Sum-Exp Bonus and Dynamic Cap</h3>
-            <p>For a model's positive observed residuals in one board, the raw bonus is:</p>
-            <p><code>raw_bonus = log(1 + sum(expm1(positive_residual_j)))</code></p>
-            <p>At fixed calibration this form is zero-neutral and monotone: adding a zero residual changes nothing, while adding any positive residual cannot lower the bonus. It allows multiple independent frontier signals to corroborate one another.</p>
-            <p>One symmetric cap is recalculated from all pooled positive extension residuals in the current default cohort:</p>
-            <p><code>cap = mean(pooled_positive_residuals) + sqrt(2) × population_SD(pooled_positive_residuals)</code></p>
-            <p><code>bonus = min(cap, raw_bonus)</code></p>
-            <p>The cap is calculated from the observed cohort and can change after a data refresh. Capping limits repeated corroboration, but models with broader observed extension coverage still have more opportunities to produce a positive residual; extension counts are therefore published alongside scores.</p>
-          </article>
-
-          <article class="methodology-card methodology-card-wide">
-            <h3>Board and Final Score</h3>
-            <p><code>board_score_b = min(100, core_score_b + bonus_b)</code></p>
-            <p><code>board_points_b = board_score_b × board_weight_b / 100</code></p>
-            <p><code>AIndex = 0.24 × coding + 0.24 × agentic + 0.27 × reasoning + 0.16 × knowledge + 0.09 × context</code></p>
-            <p>The displayed score, bar length, and rank all use this same quantity. Ranking follows the unrounded AIndex value; stable model ID resolves an exact numerical tie.</p>
-          </article>
-
-          <article class="methodology-card methodology-card-wide">
-            <h3>Deduplication and Exact Configurations</h3>
-            <p>The default leaderboard first selects one representative exact configuration for each <code>variantGroup</code> by descending <code>variantPriority</code> and ascending slug, before checking eligibility. It never switches to a lower configuration to repair missing Core. Anonymous extension trends and the dynamic cap are then fitted on the eligible deduplicated cohort. This is also the calibration population used by the published ranking.</p>
-            <p>When Full Ranking shows every eligible tier, exact configurations use their own Core results and reuse the same serialized deduplicated trends and cap. Only external evidence explicitly scoped to that exact variant with <code>variantScoped</code> may contribute to its extension bonus; family-level evidence is not concentrated onto one effort tier. The production export records the ranking grain and selected exact slug so the join can be audited.</p>
-          </article>
-
-          <article class="methodology-card methodology-card-wide">
-            <h3>Radar and Evidence Coverage</h3>
-            <p>The first five radar axes read the five Mixed Core 07 board scores directly. The sixth shows the selected visual benchmark, with AA MMMU-Pro as the default. Other verified visual tests remain separate by version and protocol; missing results are not plotted as zero. Changing this visual selection does not change AIndex.</p>
-            <p>Core and extension coverage are disclosed alongside the board scores. Missing Core shares contribute no points and can prevent ranking or board extensions. Missing extension cells remain absent.</p>
-          </article>
-
-          <article class="methodology-card methodology-card-wide">
-            <h3>Sensitivity Views and Custom Tools</h3>
-            <p>Equal-board 2PL, Core Rasch, Sparse Rasch, and Dense Rasch remain available as sensitivity views. They do not contribute a fixed percentage to Mixed Core 07 and cannot override its score order. Full Ranking may display standalone 2PL and Dense Rasch ranks for comparison only.</p>
-            <p>Custom tools can separately explore method ranks, capability-board weights, and per-benchmark calculations. These user-defined views do not reproduce or modify the default AIndex unless they implement the complete Mixed Core 07 Core, residual, cap, and five-board pipeline.</p>
-          </article>
-
-          <article class="methodology-card methodology-card-wide">
-            <h3>AIndex Calculation</h3>
-            <ol class="methodology-steps">
-              <li>Load source-backed direct scores and canonical benchmark policy metadata.</li>
-              <li>Fix the deduplicated representatives before checking for any empty Core board or at least four missing configured items.</li>
-              <li>Sum the fixed Core shares: one full share for a single-Core board, two half shares for a dual-Core board.</li>
-              <li>On complete-Core boards only, fit non-negative-slope OLS trends and retain observed positive extension residuals.</li>
-              <li>Pool positive residuals to derive the dynamic <code>mean + sqrt(2) × SD</code> cap.</li>
-              <li>Apply the monotone log-sum-exp bonus, cap it, and add it to the matching Core without imputing missing extension results.</li>
-              <li>Apply fixed board weights 24/24/27/16/9, sort the unrounded AIndex score descending, and publish Core, bonus, coverage, and sensitivity diagnostics.</li>
-            </ol>
+            <h3>Deduplication, Radar, Sensitivity Audits &amp; Custom Tools</h3>
+            <p>The deduplicated default ranking selects one fixed representative per <code>variantGroup</code> by descending <code>variantPriority</code> and ascending slug. When Full Ranking displays all exact configurations, every effort tier is scored independently using the same frozen deduplicated item parameters.</p>
+            <p>The first five radar axes display the five AIndex v2 board TCC scores directly; the sixth axis displays the selected visual evaluation (default: AA MMMU-Pro) without altering AIndex. Legacy multi-method IRT sensitivity audits remain optional offline tools, and Custom tools on Full Ranking let readers test alternative board weights or per-benchmark recipes without changing published ranks.</p>
           </article>
         </section>
       </section>
@@ -219,7 +307,9 @@
 
     <footer class="site-footer">
       Source: <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank" rel="noreferrer">Artificial Analysis</a> and linked independently controlled public benchmark sources.
-      AInsights Index / AIndex recalculates Mixed Core 07 from observed results and publishes Core, extension, coverage, and sensitivity diagnostics alongside the score order.
+      AInsights Index / AIndex v2 recalculates continuous 2PL-IRT scores from observed results and publishes ±SE uncertainty and evidence-tier diagnostics alongside the score order.
     </footer>
+    <script id="methodologyCalibrationData" type="application/json">{"freshness":{"window_days":60,"reference_date":"2026-12-08","cutoff_date":"2026-10-09"},"boards":{"coding":{"label":"Coding","weight":24,"dispersion":0.0518,"items":[{"key":"Terminal-Bench v4.1","label":"Terminal-Bench v4.1","tier":"active_anchor","enabled":true,"a":1.3507,"d":2.732},{"key":"Terminal-Bench v4.0","label":"Terminal-Bench v4.0","tier":"bridge","enabled":true,"a":1.3253,"d":2.7884},{"key":"Terminal-Bench v2.1","label":"Terminal-Bench v2.1","tier":"bridge","enabled":true,"a":1.319,"d":0.6646},{"key":"Terminal-Bench Hard","label":"Terminal-Bench Hard","tier":"bridge","enabled":true,"a":1.3596,"d":1.3411},{"key":"FrontierCode-AA 2.0","label":"FrontierCode-AA 2.0","tier":"active_anchor","enabled":true,"a":1.0639,"d":3.2958},{"key":"FrontierCode","label":"FrontierCode (v1)","tier":"bridge","enabled":true,"a":0.9333,"d":2.528},{"key":"LiveCodeBench","label":"LiveCodeBench","tier":"bridge","enabled":true,"a":1.5338,"d":-0.4332}]},"agentic-tool-work":{"label":"Agentic/tool work","weight":24,"dispersion":0.0314,"items":[{"key":"AutomationBench-AA","label":"AutomationBench-AA","tier":"active_anchor","enabled":true,"a":1.6451,"d":1.6949},{"key":"AA-Briefcase","label":"AA-Briefcase","tier":"active_anchor","enabled":true,"a":1.4145,"d":1.9829},{"key":"GDPval-AA v2","label":"GDPval-AA v2","tier":"bridge","enabled":true,"a":1.3547,"d":1.7539},{"key":"τ³-Banking","label":"τ³-Banking","tier":"bridge","enabled":true,"a":0.9346,"d":2.1636},{"key":"τ²-Bench Telecom","label":"τ²-Bench Telecom","tier":"bridge","enabled":true,"a":1.7333,"d":-0.5238},{"key":"AA-AnalystAgent (pass^5)","label":"AA-AnalystAgent (pass^5)","tier":"active_specialist","enabled":true,"a":1.0098,"d":2.085},{"key":"EnterpriseOps-Gym","label":"EnterpriseOps-Gym","tier":"active_specialist","enabled":true,"a":0.8689,"d":1.7473},{"key":"Harvey LAB-AA","label":"Harvey LAB-AA","tier":"active_specialist","enabled":true,"a":1.0204,"d":4.7504}]},"hard-reasoning":{"label":"Hard reasoning","weight":25,"dispersion":0.0167,"items":[{"key":"CritPt v2 Agentic Hard","label":"CritPt v2 Agentic Hard","tier":"active_anchor","enabled":true,"a":1.1957,"d":1.9189},{"key":"CritPt","label":"CritPt (v1)","tier":"bridge","enabled":true,"a":1.4531,"d":2.6787},{"key":"HLE-Diamond","label":"HLE-Diamond","tier":"active_anchor","enabled":true,"a":1.1486,"d":2.2318},{"key":"Humanity's Last Exam","label":"Humanity's Last Exam (v1)","tier":"bridge","enabled":true,"a":1.1645,"d":1.598},{"key":"FrontierPhysics","label":"FrontierPhysics","tier":"active_specialist","enabled":true,"a":1.0342,"d":3.9846},{"key":"VIALS","label":"VIALS","tier":"active_specialist","enabled":true,"a":0.999,"d":1.8604}]},"knowledge-science":{"label":"Knowledge/science","weight":17,"dispersion":0.0227,"items":[{"key":"Terminal-Bench-Science","label":"Terminal-Bench-Science","tier":"active_anchor","enabled":true,"a":1.7319,"d":2.1128},{"key":"SciCode","label":"SciCode","tier":"bridge","enabled":true,"a":0.8376,"d":0.7733},{"key":"AA-Omniscience v1.1 Accuracy","label":"AA-Omniscience v1.1 Accuracy","tier":"active_anchor","enabled":true,"a":0.9397,"d":1.6218},{"key":"AA-Omniscience Accuracy","label":"AA-Omniscience v1.0 Accuracy","tier":"bridge","enabled":true,"a":1.0279,"d":1.3353},{"key":"GPQA Diamond","label":"GPQA Diamond","tier":"bridge","enabled":true,"a":1.4867,"d":-0.6184},{"key":"HealthBench Professional","label":"HealthBench Professional","tier":"active_specialist","enabled":true,"a":0.9577,"d":1.2639},{"key":"MKA-Climb","label":"MKA-Climb","tier":"active_specialist","enabled":true,"a":0.9533,"d":1.7858}]},"instruction-context":{"label":"Instruction/context","weight":10,"dispersion":0.0411,"items":[{"key":"GDP.pdf","label":"GDP.pdf","tier":"active_anchor","enabled":true,"a":1.2978,"d":2.3522},{"key":"MLCR-AA Overall","label":"MLCR-AA Overall","tier":"active_anchor","enabled":true,"a":1.2402,"d":2.3164},{"key":"AA-LCR v1.1","label":"AA-LCR v1.1","tier":"bridge","enabled":true,"a":1.712,"d":0.0941},{"key":"IFBench","label":"IFBench (AA)","tier":"bridge","enabled":true,"a":0.8145,"d":-0.214}]}}}</script>
+    <script type="module" src="./js/methodology-viz.js?v=04637728a469"></script>
   </body>
 </html>

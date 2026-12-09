@@ -1,0 +1,4621 @@
+[
+  {
+    "id": "deepseek-v4-1-flash-release",
+    "label": "DeepSeek V4.1 Flash official release evaluations",
+    "url": "https://api-docs.deepseek.com/news/news260910",
+    "rawUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md",
+    "modelId": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "organization": "deepseek-ai",
+    "category": "Official model release",
+    "modelAliases": [
+      "DeepSeek V4.1 Flash (max)",
+      "DeepSeek-V4.1-Flash (max)",
+      "deepseek-v4-1-flash"
+    ],
+    "variantScoped": true,
+    "effort": "max",
+    "configurationConfidence": "explicit",
+    "exactBenchmarkLabelsOnly": true,
+    "note": "DeepSeek's September 10, 2026 release card explicitly uses reasoning_effort=100 for all instruct evaluations, temperature=1.0 and top_p=0.95. Only its own instruct column is ingested; base-model and competitor columns are excluded. Code agents use DeepSeek Harness Minimal with 1M context, except DeepSWE v1.1 uses mini-SWE and SEC-Bench Pro uses Claude Code. Visual agents use Claude Code with 512k context; AutomationBench and Agent's Last Exam use official scaffolds. HLE full and text-only scores, Terminal 2.1/3.0/4.0, Pass@1 vs Score, and visual tool-assisted results remain separate observations.",
+    "columns": {
+      "DS-V4.1-Flash": "DeepSeek V4.1 Flash (max)"
+    },
+    "rowLabels": {
+      "GPQA Diamond (Pass@1)": "gpqa-diamond",
+      "HLE (Pass@1)": "hle",
+      "Codeforces (Rating)": "codeforces-elo",
+      "MathArena Apex (Pass@1)": "matharena-apex",
+      "Terminal-Bench 2.1 (Pass@1)": "terminal-bench-2-1",
+      "Terminal-Bench 3.0 (Pass@1)": "terminal-bench-3",
+      "Terminal-Bench 4.0 (Pass@1)": "terminal-bench-4",
+      "DeepSWE v1.1 (Resolved)": "deepswe-v1-1",
+      "ProgramBench (Almost@1)": "programbench-almost-solved",
+      "NL2Repo-Bench (Score)": "nl2repo",
+      "CyberGym (Pass@1)": "cybergym",
+      "SEC-Bench Pro (Pass@1)": "sec-bench-pro",
+      "ExploitGym (Pass@1)": "exploitgym",
+      "HLE w/ tools (Pass@1)": "hle-tools",
+      "AutomationBench (Pass@1)": "automationbench",
+      "Agent's Last Exam (Pass@1)": "agents-last-exam-pass1",
+      "Chartography w/ tools (Pass@1)": "chartography-tools",
+      "BabyVision w/ tools (Pass@1)": "babyvision-tools",
+      "ZeroBench-main w/ tools (Pass@5)": "zerobench-main-tools-pass5"
+    },
+    "compositeRows": {
+      "hle": [
+        {
+          "benchmarkId": "hle",
+          "component": 0
+        },
+        {
+          "benchmarkId": "hle-text-only",
+          "component": 1
+        }
+      ]
+    },
+    "scoreSelections": {
+      "hle": "full HLE without tools (first value)",
+      "hle-text-only": "text-only subset (parenthesized dagger-marked value)"
+    },
+    "scores": {
+      "DeepSeek V4.1 Flash (max)": {
+        "gpqa-diamond": 90.9,
+        "hle": 36.8,
+        "hle-text-only": 39.1,
+        "codeforces-elo": 3471,
+        "matharena-apex": 65.6,
+        "terminal-bench-2-1": 90.6,
+        "terminal-bench-3": 30.0,
+        "terminal-bench-4": 31.2,
+        "deepswe-v1-1": 74.2,
+        "programbench-almost-solved": 20.3,
+        "nl2repo": 64.0,
+        "cybergym": 88.1,
+        "sec-bench-pro": 62.8,
+        "exploitgym": 15.3,
+        "hle-tools": 63.9,
+        "automationbench": 54.8,
+        "agents-last-exam-pass1": 31.8,
+        "chartography-tools": 78.9,
+        "babyvision-tools": 89.6,
+        "zerobench-main-tools-pass5": 49.0
+      }
+    }
+  },
+  {
+    "id": "openai-gpt-6-astra-release",
+    "label": "OpenAI GPT-6 Astra official release evaluations",
+    "url": "https://openai.com/index/gpt-6-astra/",
+    "rawUrl": "https://openai.com/index/gpt-6-astra/",
+    "category": "Official model release",
+    "modelAliases": [
+      "GPT-6 Astra",
+      "gpt-6-astra"
+    ],
+    "modelMetadata": {
+      "model": "GPT-6 Astra (max)",
+      "displayName": "GPT-6 Astra",
+      "modelKey": "GPT-6 Astra (max)",
+      "slug": "gpt-6-astra",
+      "creator": "OpenAI",
+      "releaseDate": "2026-09-03",
+      "modelUrl": "https://openai.com/index/gpt-6-astra/",
+      "openSourceCategorization": "proprietary"
+    },
+    "variantScoped": true,
+    "displayReferenceScores": true,
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "configurationConfidence": "best-across-efforts",
+    "exactBenchmarkLabelsOnly": true,
+    "note": "OpenAI's September 3, 2026 release appendix explicitly reports the maximum score at any effort. These are source-library results, not evidence for a particular max, xhigh, or lower-effort variant. Only OpenAI's Astra column is ingested. OSWorld's offline subset, Terminal-Bench 4.0, and the new June-August ExploitBench set remain separate from earlier evaluations. BenchCAD uses tools; ExploitGym was run without the six-hour time limit.",
+    "columns": {
+      "GPT-6 Astra": "GPT-6 Astra"
+    },
+    "rowLabels": {
+      "Agents' Last Exam": "agents-last-exam",
+      "OSWorld 2.0 (v2026.08.08, offline set, partial score)": "osworld-2-offline-2026-08-08-partial",
+      "ScreenSpot-Pro (no tools)": "screenspot-pro-no-tools",
+      "AutomationBench": "automationbench",
+      "BenchCAD": "benchcad-python",
+      "BrowseComp": "browsecomp",
+      "Terminal-Bench 4.0": "terminal-bench-4",
+      "DeepSWE v1.1": "deepswe-v1-1",
+      "FrontierCode 1.1 Extended (score)": "frontiercode-v1-1-extended",
+      "FrontierCode 1.1 Main (score)": "frontiercode-v1-1-main",
+      "Terminal-Bench Science 0.1": "terminal-bench-science-0-1",
+      "FrontierMath Tier 4 (v2)": "frontiermath-tier-4-v2",
+      "GPQA Diamond": "gpqa-diamond",
+      "Humanity's Last Exam (w/ tools)": "hle-tools",
+      "HealthBench Professional (length-adjusted)": "healthbench-professional",
+      "ExploitBench": "exploitbench",
+      "ExploitGym": "exploitgym",
+      "ExploitBench (June-Aug 2026)": "exploitbench-2026-06-08",
+      "SRE-Bench": "sre-bench",
+      "SEC-Bench Pro": "sec-bench-pro",
+      "OpenAI MRCR v2 8-needle 256K-512K": "openai-mrcr-v2-256k-512k",
+      "OpenAI MRCR v2 8-needle 512K-1M": "openai-mrcr-v2-512k-1m",
+      "ARC-AGI-3": "arc-agi-3",
+      "ARC-AGI-2": "arc-agi-2",
+      "ARC-AGI-1": "arc-agi-1"
+    },
+    "scores": {
+      "GPT-6 Astra": {
+        "agents-last-exam": 59.3,
+        "osworld-2-offline-2026-08-08-partial": 72.6,
+        "screenspot-pro-no-tools": 92.7,
+        "automationbench": 41.4,
+        "benchcad-python": 95.9,
+        "browsecomp": 91.5,
+        "terminal-bench-4": 57.9,
+        "deepswe-v1-1": 74.1,
+        "frontiercode-v1-1-extended": 64.5,
+        "frontiercode-v1-1-main": 53.3,
+        "terminal-bench-science-0-1": 64.6,
+        "frontiermath-tier-4-v2": 97.6,
+        "gpqa-diamond": 96.0,
+        "hle-tools": 57.2,
+        "healthbench-professional": 63.4,
+        "exploitbench": 100.0,
+        "exploitgym": 42.4,
+        "exploitbench-2026-06-08": 39.0,
+        "sre-bench": 88.0,
+        "sec-bench-pro": 85.4,
+        "openai-mrcr-v2-256k-512k": 100.0,
+        "openai-mrcr-v2-512k-1m": 96.3,
+        "arc-agi-3": 99.9,
+        "arc-agi-2": 95.0,
+        "arc-agi-1": 98.5
+      }
+    }
+  },
+  {
+    "id": "openai-gpt-6-sol-release",
+    "label": "OpenAI GPT-6 Sol official release",
+    "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "rawUrl": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "category": "Official model release",
+    "modelAliases": [
+      "GPT-6 Sol (max)",
+      "GPT-6 Sol (max) [R]",
+      "gpt-6-sol"
+    ],
+    "verifiedSeedAt": "2026-09-23",
+    "modelMetadata": {
+      "model": "GPT-6 Sol (max)",
+      "modelKey": "GPT-6 Sol (max) [R]",
+      "slug": "gpt-6-sol",
+      "displayName": "GPT-6 Sol",
+      "creator": "OpenAI",
+      "releaseDate": "2026-09-22",
+      "modelUrl": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+      "openSourceCategorization": "proprietary"
+    },
+    "variantScoped": true,
+    "configurationConfidence": "explicit",
+    "note": "OpenAI's September 22, 2026 release, checked September 23. Exact values and efforts come from the rendered chart point aria-labels (Score, Effort), not positions estimated from the plots. Figure captions identify AutomationBench 1.0.6, Agents' Last Exam V1, FrontierCode 1.1 Main, DeepSWE v1.1, and OSWorld 2.0 offline v2026.08.08 partial reward. The chart DOM id frontiercode-extended is not the captioned benchmark variant. Vendor runs remain distinct from AA Core and from coding-agent harness scores.",
+    "scores": {
+      "GPT-6 Sol (low)": {
+        "automationbench-v1-0-6": 21.2,
+        "agents-last-exam": 48.7,
+        "frontiercode-v1-1-main": 37.3,
+        "deepswe-v1-1": 37.2,
+        "osworld-2-offline-2026-08-08-partial": 43.9
+      },
+      "GPT-6 Sol (medium)": {
+        "automationbench-v1-0-6": 26.9,
+        "agents-last-exam": 53.1,
+        "frontiercode-v1-1-main": 45.9,
+        "deepswe-v1-1": 56.6,
+        "osworld-2-offline-2026-08-08-partial": 54.0
+      },
+      "GPT-6 Sol (high)": {
+        "automationbench-v1-0-6": 31.2,
+        "agents-last-exam": 52.6,
+        "frontiercode-v1-1-main": 47.7,
+        "deepswe-v1-1": 65.3,
+        "osworld-2-offline-2026-08-08-partial": 58.3
+      },
+      "GPT-6 Sol (xhigh)": {
+        "automationbench-v1-0-6": 33.2,
+        "agents-last-exam": 55.4,
+        "frontiercode-v1-1-main": 48.4,
+        "deepswe-v1-1": 66.6,
+        "osworld-2-offline-2026-08-08-partial": 60.5
+      },
+      "GPT-6 Sol (max)": {
+        "automationbench-v1-0-6": 32.0,
+        "agents-last-exam": 56.4,
+        "frontiercode-v1-1-main": 49.3,
+        "deepswe-v1-1": 68.8,
+        "osworld-2-offline-2026-08-08-partial": 64.4
+      }
+    },
+    "modelResultOverrides": {
+      "GPT-6 Sol (low)": {
+        "effort": "low",
+        "modelAliases": [
+          "gpt-6-sol-low",
+          "GPT-6 Sol (low) [R]",
+          "GPT-6 Sol (low)"
+        ]
+      },
+      "GPT-6 Sol (medium)": {
+        "effort": "medium",
+        "modelAliases": [
+          "gpt-6-sol-medium",
+          "GPT-6 Sol (medium) [R]",
+          "GPT-6 Sol (medium)"
+        ]
+      },
+      "GPT-6 Sol (high)": {
+        "effort": "high",
+        "modelAliases": [
+          "gpt-6-sol-high",
+          "GPT-6 Sol (high) [R]",
+          "GPT-6 Sol (high)"
+        ]
+      },
+      "GPT-6 Sol (xhigh)": {
+        "effort": "xhigh",
+        "modelAliases": [
+          "gpt-6-sol-xhigh",
+          "GPT-6 Sol (xhigh) [R]",
+          "GPT-6 Sol (xhigh)"
+        ]
+      },
+      "GPT-6 Sol (max)": {
+        "effort": "max",
+        "modelAliases": [
+          "gpt-6-sol",
+          "GPT-6 Sol (max) [R]",
+          "GPT-6 Sol (max)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "openai-gpt-6-luna-release",
+    "label": "OpenAI GPT-6 Luna official release",
+    "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "rawUrl": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "category": "Official model release",
+    "modelAliases": [
+      "GPT-6 Luna (max)",
+      "GPT-6 Luna (max) [R]",
+      "gpt-6-luna"
+    ],
+    "verifiedSeedAt": "2026-09-23",
+    "modelMetadata": {
+      "model": "GPT-6 Luna (max)",
+      "modelKey": "GPT-6 Luna (max) [R]",
+      "slug": "gpt-6-luna",
+      "displayName": "GPT-6 Luna",
+      "creator": "OpenAI",
+      "releaseDate": "2026-09-22",
+      "modelUrl": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+      "openSourceCategorization": "proprietary"
+    },
+    "variantScoped": true,
+    "configurationConfidence": "explicit",
+    "note": "OpenAI's September 22, 2026 release, checked September 23. Exact values and efforts come from rendered chart point aria-labels. Figure captions identify AutomationBench 1.0.6, Agents' Last Exam V1, FrontierCode 1.1 Main, DeepSWE v1.1, and OSWorld 2.0 offline v2026.08.08 partial reward. The chart DOM id frontiercode-extended is not the captioned benchmark variant.",
+    "scores": {
+      "GPT-6 Luna (low)": {
+        "automationbench-v1-0-6": 1.2,
+        "agents-last-exam": 36.3,
+        "frontiercode-v1-1-main": 25.7,
+        "deepswe-v1-1": 2.4,
+        "osworld-2-offline-2026-08-08-partial": 8.3
+      },
+      "GPT-6 Luna (medium)": {
+        "automationbench-v1-0-6": 9.4,
+        "agents-last-exam": 46.8,
+        "frontiercode-v1-1-main": 35.5,
+        "deepswe-v1-1": 44.5,
+        "osworld-2-offline-2026-08-08-partial": 31.5
+      },
+      "GPT-6 Luna (high)": {
+        "automationbench-v1-0-6": 14.5,
+        "agents-last-exam": 43.6,
+        "frontiercode-v1-1-main": 37.3,
+        "deepswe-v1-1": 59.3,
+        "osworld-2-offline-2026-08-08-partial": 41.4
+      },
+      "GPT-6 Luna (xhigh)": {
+        "automationbench-v1-0-6": 12.6,
+        "agents-last-exam": 47.9,
+        "frontiercode-v1-1-main": 37.1,
+        "deepswe-v1-1": 61.3,
+        "osworld-2-offline-2026-08-08-partial": 46.7
+      },
+      "GPT-6 Luna (max)": {
+        "automationbench-v1-0-6": 20.7,
+        "agents-last-exam": 50.9,
+        "frontiercode-v1-1-main": 42.4,
+        "deepswe-v1-1": 66.6,
+        "osworld-2-offline-2026-08-08-partial": 52.7
+      }
+    },
+    "modelResultOverrides": {
+      "GPT-6 Luna (low)": {
+        "effort": "low",
+        "modelAliases": [
+          "gpt-6-luna-low",
+          "GPT-6 Luna (low) [R]",
+          "GPT-6 Luna (low)"
+        ]
+      },
+      "GPT-6 Luna (medium)": {
+        "effort": "medium",
+        "modelAliases": [
+          "gpt-6-luna-medium",
+          "GPT-6 Luna (medium) [R]",
+          "GPT-6 Luna (medium)"
+        ]
+      },
+      "GPT-6 Luna (high)": {
+        "effort": "high",
+        "modelAliases": [
+          "gpt-6-luna-high",
+          "GPT-6 Luna (high) [R]",
+          "GPT-6 Luna (high)"
+        ]
+      },
+      "GPT-6 Luna (xhigh)": {
+        "effort": "xhigh",
+        "modelAliases": [
+          "gpt-6-luna-xhigh",
+          "GPT-6 Luna (xhigh) [R]",
+          "GPT-6 Luna (xhigh)"
+        ]
+      },
+      "GPT-6 Luna (max)": {
+        "effort": "max",
+        "modelAliases": [
+          "gpt-6-luna",
+          "GPT-6 Luna (max) [R]",
+          "GPT-6 Luna (max)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen3-8-flash-next-card",
+    "label": "Qwen3.8-Flash-Next official model card",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+    "rawUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/raw/main/README.md",
+    "modelId": "Qwen/Qwen3.8-Flash-Next",
+    "organization": "Qwen",
+    "category": "Official model card",
+    "modelAliases": [
+      "Qwen3.8 Flash-Next",
+      "Qwen3.8-Flash-Next",
+      "Qwen3.8 Flash-Next (xhigh)",
+      "Qwen/Qwen3.8-Flash-Next",
+      "qwen3-8-flash-next"
+    ],
+    "variantScoped": true,
+    "effort": "xhigh",
+    "configurationConfidence": "model-card-default",
+    "addModelIfMissing": true,
+    "modelMetadata": {
+      "model": "Qwen3.8-Flash-Next",
+      "displayName": "Qwen3.8-Flash-Next",
+      "modelKey": "Qwen3.8-Flash-Next [R]",
+      "slug": "qwen3-8-flash-next",
+      "creator": "Alibaba",
+      "releaseDate": "2026-08-26",
+      "modelUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "contextWindowTokens": 262144,
+      "openSourceCategorization": "commercial-license",
+      "isReasoning": true,
+      "inputModalities": [
+        "Text",
+        "Image",
+        "Video"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "parameters": "125B plus 51B n-gram embedding and 4B MTP; 6B active",
+        "license": "Qwen Community License 1.0",
+        "contextNote": "262,144 native context; extendable to 1,000,000 tokens."
+      }
+    },
+    "note": "Qwen's August 26, 2026 open-weight release, with thinking and xhigh effort enabled by default. The hosted Qwen3.8-Flash is a separate product and is not an alias. Only the Flash-Next column is retained. Composite cells preserve Score versus Pass@1, average versus Pass@3, OSWorld partial versus binary, and with/without Code Interpreter. SWE-bench Pro uses Qwen's refined task set.",
+    "columns": {
+      "Qwen3.8-Flash-Next": "Qwen3.8 Flash-Next"
+    },
+    "rowLabels": {
+      "DeepSWE 1.1": "deepswe-v1-1",
+      "SWE-bench Pro": "swe-bench-pro",
+      "SWE-bench Multilingual": "swe-bench-multilingual",
+      "NL2Repo-Bench": "nl2repo",
+      "CoWorkBench": "coworkbench",
+      "JobBench": "job-bench",
+      "Agents' Last Exam": "agents-last-exam",
+      "Toolathlon Verified (Pass@1)": "toolathlon",
+      "IFBench": "ifbench",
+      "GPQA Diamond": "gpqa-diamond",
+      "HLE": "hle",
+      "LiveCodeBench v6": "livecodebench",
+      "ClawEval-MM": "claw-eval-mm-pass3",
+      "RecreationBench": "recreationbench",
+      "AndroidWorld": "androidworld",
+      "OSWorld 2.0": "osworld-2",
+      "Vision2Web": "vision2web",
+      "ERQA": "erqa",
+      "LVBench": "lvbench",
+      "RealWorldQA": "realworldqa",
+      "MathVision": "mathvision",
+      "CharXiv (RQ)": "charxiv-no-tools"
+    },
+    "compositeRows": {
+      "agents-last-exam": [
+        {
+          "benchmarkId": "agents-last-exam",
+          "component": 1
+        }
+      ],
+      "claw-eval-mm-pass3": [
+        {
+          "benchmarkId": "claw-eval-mm-pass3",
+          "component": 0
+        },
+        {
+          "benchmarkId": "claw-eval-mm-average",
+          "component": 1
+        }
+      ],
+      "osworld-2": [
+        {
+          "benchmarkId": "osworld-2",
+          "component": 1
+        }
+      ],
+      "mathvision": [
+        {
+          "benchmarkId": "mathvision",
+          "component": 0
+        },
+        {
+          "benchmarkId": "mathvision-python",
+          "component": 1
+        }
+      ],
+      "charxiv-no-tools": [
+        {
+          "benchmarkId": "charxiv-no-tools",
+          "component": 0
+        },
+        {
+          "benchmarkId": "charxiv-tools",
+          "component": 1
+        }
+      ]
+    },
+    "scoreSelections": {
+      "agents-last-exam": "Score (second value after Pass@1)",
+      "claw-eval-mm-pass3": "Pass@3 (first value)",
+      "claw-eval-mm-average": "average score (second value)",
+      "osworld-2": "partial (second value after binary)",
+      "mathvision": "without Code Interpreter (first value)",
+      "mathvision-python": "with Code Interpreter (second value)",
+      "charxiv-no-tools": "without Code Interpreter (first value)",
+      "charxiv-tools": "with Code Interpreter (second value)"
+    },
+    "scores": {
+      "Qwen3.8 Flash-Next": {
+        "deepswe-v1-1": 58.7,
+        "swe-bench-pro": 62.5,
+        "swe-bench-multilingual": 81.0,
+        "nl2repo": 48.1,
+        "coworkbench": 73.9,
+        "job-bench": 55.7,
+        "agents-last-exam": 51.2,
+        "toolathlon": 73.5,
+        "ifbench": 81.3,
+        "gpqa-diamond": 91.7,
+        "hle": 35.9,
+        "livecodebench": 91.9,
+        "claw-eval-mm-pass3": 64.4,
+        "claw-eval-mm-average": 60.4,
+        "recreationbench": 49.9,
+        "androidworld": 84.5,
+        "osworld-2": 52.3,
+        "vision2web": 64.0,
+        "erqa": 72.3,
+        "lvbench": 76.6,
+        "realworldqa": 88.5,
+        "mathvision": 90.6,
+        "mathvision-python": 95.7,
+        "charxiv-no-tools": 84.6,
+        "charxiv-tools": 90.6
+      }
+    }
+  },
+  {
+    "id": "zai-glm-5-3-flash-release",
+    "label": "GLM-5.3-Flash official release evaluations",
+    "url": "https://docs.z.ai/guides/llm/glm-5.3-flash",
+    "rawUrl": "https://docs.z.ai/guides/llm/glm-5.3-flash.md",
+    "modelId": "zai-org/GLM-5.3-Flash",
+    "category": "Official release",
+    "modelAliases": [
+      "GLM-5.3-Flash",
+      "GLM-5.3-Flash (max)",
+      "GLM 5.3 Flash",
+      "zai-org/GLM-5.3-Flash",
+      "glm-5-3-flash"
+    ],
+    "modelMetadata": {
+      "model": "GLM-5.3-Flash",
+      "displayName": "GLM-5.3-Flash",
+      "modelKey": "GLM-5.3-Flash",
+      "slug": "glm-5-3-flash",
+      "creator": "Z AI",
+      "releaseDate": "2026-08-26",
+      "modelUrl": "https://docs.z.ai/guides/llm/glm-5.3-flash",
+      "contextWindowTokens": 1000000,
+      "openSourceCategorization": "permissive",
+      "inputModalities": [
+        "Text",
+        "Image"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "license": "MIT",
+        "licenseUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE",
+        "modelCardUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+      }
+    },
+    "variantScoped": true,
+    "displayReferenceScores": true,
+    "effort": "max",
+    "configurationConfidence": "model-card-default",
+    "note": "Six first-party scores transcribed from the GLM-5.3-Flash benchmark chart at https://raw.githubusercontent.com/zai-org/GLM-5/refs/heads/main/resources/bench_53.png, cross-checked against the official documentation. The model card requires default max effort for benchmark reproduction. AutomationBench is v1.0.6. The chart does not qualify Agents' Last Exam's score metric, so that row remains reference-only rather than being equated with a composite Score.",
+    "columns": {
+      "GLM-5.3-Flash": "GLM-5.3-Flash"
+    },
+    "rowLabels": {
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "DeepSWE v1.1": "deepswe-v1-1",
+      "Agents' Last Exam": "agents-last-exam",
+      "AutomationBench v1.0.6": "automationbench-v1-0-6",
+      "HLE w/ Tools": "hle-tools",
+      "GDPval-AA v2": "gdpval-aa-v2-elo"
+    },
+    "scores": {
+      "GLM-5.3-Flash": {
+        "terminal-bench-2-1": 84.3,
+        "deepswe-v1-1": 63.4,
+        "agents-last-exam": 26.3,
+        "automationbench-v1-0-6": 48.8,
+        "hle-tools": 55.3,
+        "gdpval-aa-v2-elo": 1773
+      }
+    },
+    "resultOverrides": {
+      "agents-last-exam": {
+        "modelScoreEligible": false,
+        "evidenceEligible": false,
+        "configurationNote": "The source chart does not distinguish Pass@1 from Score."
+      }
+    }
+  },
+  {
+    "id": "deepseek-v4-flash-vision-exp-card",
+    "label": "DeepSeek-V4-Flash-Vision-Exp official model card",
+    "url": "https://api-docs.deepseek.com/news/news260821",
+    "rawUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/raw/main/README.md",
+    "modelId": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+    "organization": "deepseek-ai",
+    "category": "Official model card",
+    "modelAliases": [
+      "DeepSeek V4 Flash Vision Exp (max)",
+      "DeepSeek-V4-Flash-Vision-Exp",
+      "DeepSeek V4 Flash Vision (max)",
+      "DeepSeek V4 Flash Vision (Reasoning, Max Effort)",
+      "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "deepseek-v4-flash-vision",
+      "deepseek-v4-flash-vision-exp"
+    ],
+    "modelMetadata": {
+      "slug": "deepseek-v4-flash-vision",
+      "modelUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "contextWindowTokens": 1048576,
+      "openSourceCategorization": "permissive",
+      "inputModalities": [
+        "Text",
+        "Image"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "license": "MIT",
+        "licenseUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/blob/main/LICENSE",
+        "configUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/blob/main/config.json",
+        "contextNote": "Published config supports 1,048,576 tokens with YaRN factor 16 over 65,536 original positions."
+      }
+    },
+    "variantScoped": true,
+    "displayReferenceScores": true,
+    "effort": "max",
+    "configurationConfidence": "explicit",
+    "note": "DeepSeek's experimental multimodal API was released August 21, 2026 and the MIT-licensed weights were published August 31. Only its own model column is retained from the official model card. Text-agent evaluations use DeepSeek Harness minimal mode at max effort. The card does not specify an effort level for the multimodal rows; those remain reference-only.",
+    "columns": {
+      "DeepSeek-V4-Flash-Vision-Exp": "DeepSeek V4 Flash Vision Exp (max)"
+    },
+    "rowLabels": {
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "NL2Repo": "nl2repo",
+      "Cybergym": "cybergym",
+      "DeepSWE": "deepswe-v1-1",
+      "Toolathlon-Verified": "toolathlon",
+      "DSBench-Hard": "dsbench-hard",
+      "AutomationBench (Public)": "automationbench",
+      "ApexBench (Pass@1)": "apexbench-pass1",
+      "Agents' Last Exam": "agents-last-exam",
+      "Chartography": "chartography",
+      "ZeroBench (Pass@5)": "zerobench-pass5"
+    },
+    "scores": {
+      "DeepSeek V4 Flash Vision Exp (max)": {
+        "terminal-bench-2-1": 83.9,
+        "nl2repo": 57.7,
+        "cybergym": 75.3,
+        "deepswe-v1-1": 59.3,
+        "toolathlon": 75.9,
+        "dsbench-hard": 63.6,
+        "automationbench": 25.7,
+        "apexbench-pass1": 36.5,
+        "agents-last-exam": 27.3,
+        "chartography": 64.3,
+        "zerobench-pass5": 35.0
+      }
+    },
+    "resultOverrides": {
+      "apexbench-pass1": {
+        "model": "DeepSeek V4 Flash Vision Exp",
+        "modelAliases": [
+          "DeepSeek V4 Flash Vision Exp",
+          "DeepSeek-V4-Flash-Vision-Exp",
+          "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+        ],
+        "modelScoreEligible": false,
+        "evidenceEligible": false,
+        "configurationConfidence": "unspecified",
+        "effort": null,
+        "configurationNote": "The model card's max-effort statement covers text-agent benchmarks only."
+      },
+      "agents-last-exam": {
+        "model": "DeepSeek V4 Flash Vision Exp",
+        "modelAliases": [
+          "DeepSeek V4 Flash Vision Exp",
+          "DeepSeek-V4-Flash-Vision-Exp",
+          "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+        ],
+        "modelScoreEligible": false,
+        "evidenceEligible": false,
+        "configurationConfidence": "unspecified",
+        "effort": null,
+        "configurationNote": "The model card's max-effort statement covers text-agent benchmarks only."
+      },
+      "chartography": {
+        "model": "DeepSeek V4 Flash Vision Exp",
+        "modelAliases": [
+          "DeepSeek V4 Flash Vision Exp",
+          "DeepSeek-V4-Flash-Vision-Exp",
+          "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+        ],
+        "modelScoreEligible": false,
+        "evidenceEligible": false,
+        "configurationConfidence": "unspecified",
+        "effort": null,
+        "configurationNote": "The model card's max-effort statement covers text-agent benchmarks only."
+      },
+      "zerobench-pass5": {
+        "model": "DeepSeek V4 Flash Vision Exp",
+        "modelAliases": [
+          "DeepSeek V4 Flash Vision Exp",
+          "DeepSeek-V4-Flash-Vision-Exp",
+          "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+        ],
+        "modelScoreEligible": false,
+        "evidenceEligible": false,
+        "configurationConfidence": "unspecified",
+        "effort": null,
+        "configurationNote": "The model card's max-effort statement covers text-agent benchmarks only."
+      }
+    }
+  },
+  {
+    "id": "openai-gpt-5-6-release",
+    "label": "OpenAI GPT-5.6 official release evaluations",
+    "url": "https://openai.com/index/gpt-5-6/",
+    "rawUrl": "https://openai.com/index/gpt-5-6/",
+    "category": "Official model release",
+    "variantScoped": true,
+    "effort": "max",
+    "configurationConfidence": "inferred",
+    "modelAliases": [
+      "GPT-5.6 Sol (max)",
+      "gpt-5-6-sol",
+      "GPT-5.6 Terra (max)",
+      "gpt-5-6-terra",
+      "GPT-5.6 Luna (max)",
+      "gpt-5-6-luna"
+    ],
+    "note": "OpenAI official GPT-5.6 release tables covering Sol, Terra, and Luna across professional work, coding, science, computer use, cybersecurity, reasoning, tool use, and long-context evaluations. The release appendix labels the single-agent columns only by model tier, while the surrounding AA index values and separately reported Sol Ultra rows support mapping these columns to max effort. The mapping is therefore exact-variant scoped but marked as configuration-inferred and must not be broadcast to other effort settings.",
+    "modelResultOverrides": {
+      "GPT-5.6 Sol": {
+        "model": "GPT-5.6 Sol (max)",
+        "modelAliases": [
+          "GPT-5.6 Sol",
+          "GPT-5.6 Sol (max)",
+          "gpt-5-6-sol"
+        ]
+      },
+      "GPT-5.6 Terra": {
+        "model": "GPT-5.6 Terra (max)",
+        "modelAliases": [
+          "GPT-5.6 Terra",
+          "GPT-5.6 Terra (max)",
+          "gpt-5-6-terra"
+        ]
+      },
+      "GPT-5.6 Luna": {
+        "model": "GPT-5.6 Luna (max)",
+        "modelAliases": [
+          "GPT-5.6 Luna",
+          "GPT-5.6 Luna (max)",
+          "gpt-5-6-luna"
+        ]
+      }
+    },
+    "columns": {
+      "GPT-5.6 Sol": "GPT-5.6 Sol",
+      "GPT-5.6 Terra": "GPT-5.6 Terra",
+      "GPT-5.6 Luna": "GPT-5.6 Luna"
+    },
+    "rowLabels": {
+      "Agents' Last Exam": "agents-last-exam",
+      "GDPval-AA v2": "gdpval-aa-elo",
+      "Management Consulting Tasks (Internal)": "management-consulting-internal",
+      "Big Finance Bench": "big-finance-bench",
+      "SWE-Bench Pro": "swe-bench-pro",
+      "DeepSWE v1.1": "deepswe-v1-1",
+      "Terminal-Bench 2.1": "terminal-bench-2-1",
+      "GeneBench Pro": "genebench-pro",
+      "LifeSciBench": "lifescibench",
+      "MedChemBench (Internal)": "medchembench-internal",
+      "HealthBench Professional": "healthbench-professional",
+      "OSWorld 2.0": "osworld-2",
+      "BrowseComp": "browsecomp",
+      "BenchCAD": "benchcad",
+      "BenchCAD (python tool)": "benchcad-python",
+      "Capture-the-Flag Challenges": "capture-the-flag",
+      "SEC-Bench Pro": "sec-bench-pro",
+      "ExploitBench": "exploitbench",
+      "ExploitGym": "exploitgym",
+      "Internal Research Debugging Evaluation": "internal-research-debugging",
+      "KernelGen 1P": "kernelgen-1p",
+      "NanoGPT": "nanogpt",
+      "PostTrainBench Lite": "posttrainbench-lite",
+      "RSI Index": "rsi-index",
+      "MMMU Pro (no tools)": "mmmu-pro-no-tools",
+      "MMMU Pro (with tools)": "mmmu-pro-tools",
+      "gdp.pdf": "gdp-pdf",
+      "GPQA Diamond": "gpqa-diamond",
+      "FrontierMath Tier 1-3 (v2)": "frontiermath-tier-1-3-v2",
+      "FrontierMath Tier 4 (v2)": "frontiermath-tier-4-v2",
+      "AutomationBench": "automationbench",
+      "Toolathlon": "toolathlon",
+      "OpenAI MRCR v2 8-needle 256K-512K": "openai-mrcr-v2-256k-512k",
+      "OpenAI MRCR v2 8-needle 512K-1M": "openai-mrcr-v2-512k-1m",
+      "GraphWalks BFS 256k f1": "graphwalks-bfs-256k-f1",
+      "GraphWalks BFS 1mil f1": "graphwalks-bfs-1m-f1",
+      "ARC-AGI-3": "arc-agi-3"
+    },
+    "scores": {
+      "GPT-5.6 Sol": {
+        "agents-last-exam": 52.7,
+        "gdpval-aa-elo": 1747.8,
+        "management-consulting-internal": 43.2,
+        "big-finance-bench": 53.0,
+        "swe-bench-pro": 64.6,
+        "deepswe-v1-1": 72.7,
+        "terminal-bench-2-1": 88.8,
+        "genebench-pro": 28.7,
+        "lifescibench": 59.9,
+        "medchembench-internal": 48.3,
+        "healthbench-professional": 60.5,
+        "osworld-2": 62.6,
+        "browsecomp": 90.4,
+        "benchcad": 70.6,
+        "benchcad-python": 83.4,
+        "capture-the-flag": 96.7,
+        "sec-bench-pro": 71.2,
+        "exploitbench": 73.5,
+        "exploitgym": 33.7,
+        "internal-research-debugging": 68.3,
+        "kernelgen-1p": 61.1,
+        "nanogpt": 9.69,
+        "posttrainbench-lite": 50.3,
+        "rsi-index": 57.9,
+        "mmmu-pro-no-tools": 83.0,
+        "mmmu-pro-tools": 84.6,
+        "gdp-pdf": 30.7,
+        "gpqa-diamond": 94.6,
+        "frontiermath-tier-1-3-v2": 89.0,
+        "frontiermath-tier-4-v2": 83.0,
+        "automationbench": 18.1,
+        "toolathlon": 58.0,
+        "openai-mrcr-v2-256k-512k": 91.5,
+        "openai-mrcr-v2-512k-1m": 73.8,
+        "graphwalks-bfs-256k-f1": 90.7,
+        "graphwalks-bfs-1m-f1": 77.1,
+        "arc-agi-3": 7.78
+      },
+      "GPT-5.6 Terra": {
+        "agents-last-exam": 50.4,
+        "gdpval-aa-elo": 1593.0,
+        "management-consulting-internal": 37.2,
+        "big-finance-bench": 51.0,
+        "swe-bench-pro": 63.4,
+        "deepswe-v1-1": 69.6,
+        "terminal-bench-2-1": 87.4,
+        "genebench-pro": 23.3,
+        "lifescibench": 56.0,
+        "medchembench-internal": 35.0,
+        "healthbench-professional": 57.7,
+        "osworld-2": 50.2,
+        "browsecomp": 87.5,
+        "benchcad": 62.3,
+        "benchcad-python": 78.2,
+        "capture-the-flag": 91.8,
+        "sec-bench-pro": 57.7,
+        "exploitbench": 52.9,
+        "exploitgym": 23.2,
+        "internal-research-debugging": 67.8,
+        "kernelgen-1p": 49.2,
+        "nanogpt": 14.5,
+        "posttrainbench-lite": 51.5,
+        "rsi-index": 56.3,
+        "mmmu-pro-no-tools": 80.7,
+        "mmmu-pro-tools": 82.0,
+        "gdp-pdf": 24.7,
+        "gpqa-diamond": 92.9,
+        "frontiermath-tier-1-3-v2": 84.9,
+        "frontiermath-tier-4-v2": 68.3,
+        "automationbench": 15.2,
+        "toolathlon": 53.1,
+        "openai-mrcr-v2-256k-512k": 89.6,
+        "openai-mrcr-v2-512k-1m": 72.5,
+        "graphwalks-bfs-256k-f1": 76.9,
+        "graphwalks-bfs-1m-f1": 71.2,
+        "arc-agi-3": 0.8
+      },
+      "GPT-5.6 Luna": {
+        "agents-last-exam": 50.3,
+        "gdpval-aa-elo": 1591.8,
+        "management-consulting-internal": 35.4,
+        "big-finance-bench": 36.0,
+        "swe-bench-pro": 62.7,
+        "deepswe-v1-1": 67.2,
+        "terminal-bench-2-1": 84.7,
+        "genebench-pro": 10.8,
+        "lifescibench": 51.2,
+        "medchembench-internal": 30.4,
+        "healthbench-professional": 55.7,
+        "osworld-2": 45.6,
+        "browsecomp": 83.3,
+        "benchcad": 63.1,
+        "benchcad-python": 73.9,
+        "capture-the-flag": 85.2,
+        "sec-bench-pro": 48.9,
+        "exploitbench": 33.2,
+        "exploitgym": 12.4,
+        "internal-research-debugging": 50.8,
+        "kernelgen-1p": 22.4,
+        "nanogpt": 1.66,
+        "posttrainbench-lite": 29.6,
+        "rsi-index": 41.9,
+        "mmmu-pro-no-tools": 78.4,
+        "mmmu-pro-tools": 79.5,
+        "gdp-pdf": 22.7,
+        "gpqa-diamond": 92.3,
+        "frontiermath-tier-1-3-v2": 78.6,
+        "frontiermath-tier-4-v2": 58.5,
+        "automationbench": 14.9,
+        "toolathlon": 53.4,
+        "openai-mrcr-v2-256k-512k": 41.3,
+        "openai-mrcr-v2-512k-1m": 41.3,
+        "graphwalks-bfs-256k-f1": 81.3,
+        "graphwalks-bfs-1m-f1": 51.2,
+        "arc-agi-3": 0.18
+      }
+    }
+  },
+  {
+    "id": "anthropic-claude-opus-5-release",
+    "label": "Anthropic Claude Opus 5 official release",
+    "url": "https://www.anthropic.com/news/claude-opus-5",
+    "rawUrl": "https://www.anthropic.com/news/claude-opus-5",
+    "category": "Official release",
+    "modelAliases": [
+      "Claude Opus 5",
+      "Claude Opus 5 (max)",
+      "Claude Opus 5 (xhigh)",
+      "Claude Opus 5 (high)",
+      "Claude Opus 5 (medium)",
+      "Claude Opus 5 (low)",
+      "claude-opus-5",
+      "claude-opus-5-xhigh",
+      "claude-opus-5-high",
+      "claude-opus-5-medium",
+      "claude-opus-5-low"
+    ],
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "note": "Anthropic's July 24, 2026 Opus 5 release summary. Seed values transcribe only the Opus 5 column from the official benchmark image; competitor columns are excluded. Scores without an exact effort mapping remain source-library evidence and are excluded from the evidence-only ranking. ARC-AGI-3 is explicitly high effort. Frontier-Bench is a system result with an Opus 4.8 safety fallback and is not eligible for a pure Opus 5 model ranking.",
+    "columns": {
+      "Opus 5": "Claude Opus 5",
+      "Claude Opus 5": "Claude Opus 5"
+    },
+    "rowLabels": {
+      "Frontier-Bench v0.1": "frontier-bench-v0-1",
+      "GDPval-AA v2": "gdpval-aa-elo",
+      "ARC-AGI-3": "arc-agi-3",
+      "BrowseComp": "browsecomp",
+      "Humanity's Last Exam no tools": "hle",
+      "Humanity's Last Exam with tools": "hle-tools",
+      "OSWorld 2.0": "osworld-2",
+      "DeepSWE v1.1": "deepswe-v1-1",
+      "FrontierCode v1.1 Main": "frontiercode-v1-1-main",
+      "AutomationBench": "automationbench",
+      "Legal Agent Benchmark, Held-out": "legal-agent-benchmark",
+      "HealthBench Professional": "healthbench-professional",
+      "BioMysteryBench hard": "biomysterybench-hard",
+      "BioMysteryBench human solved": "biomysterybench-human-solved"
+    },
+    "scores": {
+      "Claude Opus 5": {
+        "frontier-bench-v0-1": 43.3,
+        "gdpval-aa-elo": 1861,
+        "arc-agi-3": 30.2,
+        "browsecomp": 90.8,
+        "hle": 56.3,
+        "hle-tools": 64.7,
+        "osworld-2": 70.6,
+        "deepswe-v1-1": 68.8,
+        "frontiercode-v1-1-main": 53.4,
+        "automationbench": 26.0,
+        "legal-agent-benchmark": 11.7,
+        "healthbench-professional": 59.8,
+        "biomysterybench-hard": 49.4,
+        "biomysterybench-human-solved": 90.1
+      }
+    },
+    "resultOverrides": {
+      "arc-agi-3": {
+        "model": "Claude Opus 5 (high)",
+        "modelAliases": [
+          "Claude Opus 5 (high)",
+          "Claude Opus 5 (high) [R]",
+          "claude-opus-5-high"
+        ],
+        "variantScoped": true,
+        "modelScoreEligible": true,
+        "evidenceEligible": true,
+        "effort": "high",
+        "configurationNote": "Official release table explicitly labels ARC-AGI-3 as high effort."
+      },
+      "frontier-bench-v0-1": {
+        "model": "Claude Opus 5 with Opus 4.8 safety fallback",
+        "modelAliases": [
+          "Claude Opus 5 with Opus 4.8 safety fallback"
+        ],
+        "variantScoped": true,
+        "modelScoreEligible": false,
+        "evidenceEligible": false,
+        "systemScore": true,
+        "configurationNote": "mini-SWE-agent on GKE with five attempts; Opus 4.8 is used when the Opus 5 safety classifier refuses the request."
+      }
+    }
+  },
+  {
+    "id": "anthropic-claude-opus-5-system-card",
+    "label": "Anthropic Claude Opus 5 System Card",
+    "url": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+    "rawUrl": "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf",
+    "category": "Official system card",
+    "modelAliases": [
+      "Claude Opus 5 (max)",
+      "Claude Opus 5 (max) [R]",
+      "claude-opus-5-max"
+    ],
+    "variantScoped": true,
+    "effort": "max",
+    "note": "Anthropic's July 2026 Opus 5 System Card. SWE scores are from Table 8.1.A and Section 8.2 (adaptive thinking, max effort, default sampling, five trials). MCP-Atlas, OfficeQA Pro, AA-Briefcase, and Toolathlon are transcribed from Sections 8.13.1-8.13.6 with their published harnesses. Values are scoped to the max-effort Opus 5 variant and must not be broadcast to lower-effort variants.",
+    "scores": {
+      "Claude Opus 5 (max)": {
+        "swe-bench-verified": 96.0,
+        "swe-bench-pro": 79.2,
+        "swe-bench-multilingual": 89.5,
+        "mcp-atlas": 85.8,
+        "officeqa-pro": 66.9,
+        "aa-briefcase-elo": 1720,
+        "toolathlon": 80.6
+      }
+    }
+  },
+  {
+    "id": "anthropic-claude-opus-5-5-release",
+    "label": "Anthropic Claude Opus 5.5 official release",
+    "url": "https://www.anthropic.com/claude-opus-5-5",
+    "rawUrl": "https://www.anthropic.com/claude-opus-5-5",
+    "category": "Official model release",
+    "modelAliases": [
+      "Claude Opus 5.5 (max with fallback)",
+      "Claude Opus 5.5 (max with fallback) [R]",
+      "claude-opus-5-5"
+    ],
+    "verifiedSeedAt": "2026-09-23",
+    "modelMetadata": {
+      "model": "Claude Opus 5.5 (max with fallback)",
+      "modelKey": "Claude Opus 5.5 (max with fallback) [R]",
+      "slug": "claude-opus-5-5",
+      "displayName": "Claude Opus 5.5",
+      "creator": "Anthropic",
+      "modelUrl": "https://www.anthropic.com/claude-opus-5-5",
+      "openSourceCategorization": "proprietary"
+    },
+    "variantScoped": true,
+    "effort": "max",
+    "systemScore": true,
+    "fallbackConfigured": true,
+    "productEvidenceEligible": true,
+    "pureModelEligible": false,
+    "note": "Anthropic's Claude Opus 5.5 release performance table and footnotes, checked September 23, 2026. The table uses adaptive thinking at max effort except Terminal-Bench 4.0, which is explicitly xhigh. Production safeguards were enabled and could route cyber tasks to Opus 4.8 or biology/frontier-LLM tasks to Opus 5; these are product results, not pure-model evidence. AutomationBench's 40.0% was measured by Zapier without fallbacks; safeguard interventions counted as failures. The release does not identify the exact OSWorld task/grader revision, so its partial score remains a release-specific benchmark rather than an older OSWorld series. Only the Opus 5.5 column is transcribed.",
+    "scores": {
+      "Claude Opus 5.5 (max with fallback)": {
+        "terminal-bench-4": 66.4,
+        "frontiercode-v1-1-main": 54.4,
+        "cursorbench-4": 57.8,
+        "gdpval-aa-v2-1-elo": 1846,
+        "automationbench": 40.0,
+        "hle-tools": 67.7,
+        "terminal-bench-science-0-1": 58.7,
+        "osworld-2-opus55-release-partial": 81.8,
+        "chartography-tools": 89.0
+      }
+    },
+    "resultOverrides": {
+      "terminal-bench-4": {
+        "model": "Claude Opus 5.5 (xhigh with fallback)",
+        "modelAliases": [
+          "Claude Opus 5.5 (xhigh with fallback)",
+          "Claude Opus 5.5 (xhigh with fallback) [R]",
+          "claude-opus-5-5-xhigh"
+        ],
+        "effort": "xhigh",
+        "configurationNote": "Release table footnote 1 specifies xhigh for Opus 5.5."
+      },
+      "automationbench": {
+        "fallbackObserved": false,
+        "configurationNote": "Zapier run without fallback; safeguard interventions were failures."
+      }
+    }
+  },
+  {
+    "id": "anthropic-claude-opus-4-7-release",
+    "label": "Anthropic Claude Opus 4.7 official release",
+    "url": "https://www.anthropic.com/news/claude-opus-4-7?pubDate=20260416",
+    "rawUrl": "https://www.anthropic.com/news/claude-opus-4-7?pubDate=20260416",
+    "category": "Official release",
+    "note": "Anthropic official release chart covering Opus 4.7, Opus 4.6, GPT-5.4, Gemini 3.1 Pro, and Mythos Preview across agentic coding, search, tool use, reasoning, and finance benchmarks.",
+    "columns": {
+      "Opus 4.7": "Claude Opus 4.7",
+      "Claude Opus 4.7": "Claude Opus 4.7",
+      "Opus 4.6": "Claude Opus 4.6",
+      "Claude Opus 4.6": "Claude Opus 4.6"
+    },
+    "rowLabels": {
+      "SWE-bench Pro": "swe-bench-pro",
+      "SWE-bench Verified": "swe-bench-verified",
+      "Terminal-Bench 2.0": "terminal-bench-2",
+      "Humanity's Last Exam": "hle",
+      "HLE with tools": "hle-tools",
+      "BrowseComp": "browsecomp",
+      "MCP-Atlas": "mcp-atlas",
+      "OSWorld-Verified": "osworld-verified",
+      "Finance Agent v1.1": "finance-agent-v1-1",
+      "CyberGym": "cybergym",
+      "GPQA Diamond": "gpqa-diamond",
+      "CharXiv Reasoning": "charxiv-no-tools",
+      "CharXiv Reasoning with tools": "charxiv-tools",
+      "MMMLU": "mmmlu"
+    },
+    "scores": {
+      "Claude Opus 4.7": {
+        "swe-bench-pro": 64.3,
+        "swe-bench-verified": 87.6,
+        "terminal-bench-2": 69.4,
+        "hle": 46.9,
+        "hle-tools": 54.7,
+        "browsecomp": 79.3,
+        "mcp-atlas": 77.3,
+        "osworld-verified": 78.0,
+        "finance-agent-v1-1": 64.4,
+        "cybergym": 73.1,
+        "gpqa-diamond": 94.2,
+        "charxiv-no-tools": 82.1,
+        "charxiv-tools": 91.0,
+        "mmmlu": 91.5
+      },
+      "Claude Opus 4.6": {
+        "swe-bench-pro": 53.4,
+        "swe-bench-verified": 80.8,
+        "terminal-bench-2": 65.4,
+        "hle": 40.0,
+        "hle-tools": 53.3,
+        "browsecomp": 83.7,
+        "mcp-atlas": 75.8,
+        "osworld-verified": 72.7,
+        "finance-agent-v1-1": 60.1,
+        "cybergym": 73.8,
+        "gpqa-diamond": 91.3,
+        "charxiv-no-tools": 69.1,
+        "charxiv-tools": 84.7,
+        "mmmlu": 91.1
+      }
+    }
+  },
+  {
+    "id": "anthropic-claude-sonnet-5-release",
+    "label": "Anthropic Claude Sonnet 5 official release",
+    "url": "https://www.anthropic.com/news/claude-sonnet-5",
+    "rawUrl": "https://www.anthropic.com/news/claude-sonnet-5",
+    "category": "Official release",
+    "modelAliases": [
+      "Claude Sonnet 5",
+      "Claude Sonnet 5 (max)",
+      "Claude Sonnet 5 (Non-reasoning)",
+      "claude-sonnet-5",
+      "claude-sonnet-5-non-reasoning"
+    ],
+    "note": "Anthropic official Sonnet 5 launch benchmark table. Seed values are transcribed from the official benchmark image; Humanity's Last Exam is kept as separate no-tools and with-tools rows.",
+    "columns": {
+      "Sonnet 5": "Claude Sonnet 5",
+      "Claude Sonnet 5": "Claude Sonnet 5"
+    },
+    "rowLabels": {
+      "SWE-bench Pro": "swe-bench-pro",
+      "Terminal-Bench 2.1": "terminal-bench-2-1",
+      "Humanity's Last Exam": "hle",
+      "Humanity's Last Exam with tools": "hle-tools",
+      "OSWorld-Verified": "osworld-verified",
+      "GDPval-AA v2": "gdpval-aa-elo"
+    },
+    "scores": {
+      "Claude Sonnet 5": {
+        "swe-bench-pro": 63.2,
+        "terminal-bench-2-1": 80.4,
+        "hle": 43.2,
+        "hle-tools": 57.4,
+        "osworld-verified": 81.2,
+        "gdpval-aa-elo": 1618
+      }
+    }
+  },
+  {
+    "id": "anthropic-claude-fable-5-docs",
+    "label": "Anthropic Claude Fable 5 and Mythos 5 official release",
+    "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+    "rawUrl": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+    "category": "Official release",
+    "modelAliases": [
+      "Claude Mythos 5 / Fable 5 (higher of two)"
+    ],
+    "variantScoped": true,
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "systemScore": true,
+    "composite": true,
+    "compositeModelResult": true,
+    "fallbackConfigured": true,
+    "productEvidenceEligible": false,
+    "pureModelEligible": false,
+    "note": "Anthropic release table for Claude Mythos 5 / Fable 5. Reported Mythos and Fable scores are within 1-3 percentage points unless starred; the table shows the higher score of the two, and starred rows can differ more because Fable falls back to Opus 4.8 for some cyber and biology requests. These higher-of-two chart values remain in the source library but are not attributable to either model and are excluded from model scoring.",
+    "modelResultOverrides": {
+      "Claude Fable 5": {
+        "model": "Claude Mythos 5 / Fable 5 (higher of two)",
+        "modelAliases": [
+          "Claude Mythos 5 / Fable 5 (higher of two)"
+        ],
+        "configurationNote": "News chart reports the higher of Mythos 5 and Fable 5; the value cannot be attributed to either model."
+      }
+    },
+    "columns": {
+      "Claude Mythos 5 / Fable 5": "Claude Fable 5",
+      "Claude Fable 5": "Claude Fable 5"
+    },
+    "rowLabels": {
+      "SWE-Bench Pro": "swe-bench-pro",
+      "FrontierCode (Diamond)": "frontiercode-diamond",
+      "GDPval-AA": "gdpval-aa-elo",
+      "GDP.pdf": "gdp-pdf",
+      "Blueprint-Bench 2": "blueprint-bench-2",
+      "AutomationBench": "automationbench",
+      "OSWorld-Verified": "osworld-verified",
+      "Legal Agent Benchmark": "legal-agent-benchmark",
+      "Humanity's Last Exam no tools": "hle",
+      "Humanity's Last Exam with tools": "hle-tools",
+      "BioMysteryBench hard": "biomysterybench-hard",
+      "BioMysteryBench human solved": "biomysterybench-human-solved",
+      "Terminal-Bench 2.1": "terminal-bench-2-1",
+      "ExploitBench (Cap%)": "exploitbench-cap",
+      "HealthBench Professional": "healthbench-professional"
+    },
+    "scores": {
+      "Claude Fable 5": {
+        "swe-bench-pro": 80.3,
+        "frontiercode-diamond": 29.3,
+        "gdpval-aa-elo": 1932,
+        "gdp-pdf": 29.8,
+        "blueprint-bench-2": 38.6,
+        "automationbench": 17.4,
+        "osworld-verified": 85.0,
+        "legal-agent-benchmark": 13.3,
+        "hle": 59.0,
+        "hle-tools": 64.5,
+        "biomysterybench-hard": 46.1,
+        "biomysterybench-human-solved": 83.9,
+        "terminal-bench-2-1": 88.0,
+        "exploitbench-cap": 78.0,
+        "healthbench-professional": 66.0
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen3-release",
+    "label": "Qwen3 official release",
+    "url": "https://qwen.ai/blog?id=qwen3",
+    "rawUrl": "https://qwen.ai/blog?id=qwen3",
+    "category": "Official release",
+    "note": "Qwen.ai Qwen3 release page. Seed values are read from the official benchmark images for Qwen3-235B-A22B, Qwen3-32B, Qwen3-30B-A3B, and Qwen3-4B; Qwen3 rows are matched to the site's reasoning variants because the release notes indicate think mode is used for the main evaluations.",
+    "columns": {
+      "Qwen3-235B-A22B": "Qwen3 235B [R]",
+      "Qwen3-32B": "Qwen3 32B [R]",
+      "Qwen3-30B-A3B": "Qwen3 30B [R]",
+      "Qwen3-4B": "Qwen3 4B [R]"
+    },
+    "rowLabels": {
+      "AIME'24": "aime-2024",
+      "AIME 24": "aime-2024",
+      "AIME'25": "aime-2025",
+      "AIME 25": "aime-2025",
+      "LiveCodeBench": "livecodebench",
+      "CodeForces": "codeforces-elo",
+      "GPQA": "gpqa-diamond",
+      "BFCL": "bfcl-v3",
+      "BFCL v3": "bfcl-v3"
+    },
+    "scores": {
+      "Qwen3 235B [R]": {
+        "aime-2024": 85.7,
+        "aime-2025": 81.5,
+        "livecodebench": 70.7,
+        "codeforces-elo": 2056,
+        "bfcl-v3": 70.8
+      },
+      "Qwen3 32B [R]": {
+        "aime-2024": 81.4,
+        "aime-2025": 72.9,
+        "livecodebench": 65.7,
+        "codeforces-elo": 1977,
+        "bfcl-v3": 70.3
+      },
+      "Qwen3 30B [R]": {
+        "aime-2024": 80.4,
+        "aime-2025": 70.9,
+        "livecodebench": 62.6,
+        "codeforces-elo": 1974,
+        "gpqa-diamond": 65.8,
+        "bfcl-v3": 69.1
+      },
+      "Qwen3 4B [R]": {
+        "aime-2024": 73.8,
+        "aime-2025": 65.6,
+        "livecodebench": 54.2,
+        "codeforces-elo": 1671,
+        "gpqa-diamond": 55.9,
+        "bfcl-v3": 65.9
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen2-release",
+    "label": "Qwen2 official release",
+    "url": "https://qwen.ai/blog?id=qwen2",
+    "rawUrl": "https://qwenlm.github.io/blog/qwen2/",
+    "category": "Official release",
+    "note": "Qwen.ai/Qwen legacy official release page for Qwen2. Seed rows use the published Qwen2-72B-Instruct evaluation table.",
+    "columns": {
+      "Qwen2-72B-Instruct": "Qwen2 72B"
+    },
+    "rowLabels": {
+      "MMLU-Pro": "mmlu-pro",
+      "GPQA": "gpqa-diamond",
+      "LiveCodeBench": "livecodebench"
+    },
+    "scores": {
+      "Qwen2 72B": {
+        "mmlu-pro": 64.4,
+        "gpqa-diamond": 42.4,
+        "livecodebench": 35.7
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen2-5-release",
+    "label": "Qwen2.5 official release",
+    "url": "https://qwen.ai/blog?id=qwen2.5",
+    "rawUrl": "https://qwen.ai/blog?id=qwen2.5",
+    "category": "Official release",
+    "note": "Qwen.ai Qwen2.5 release page with official image tables for Qwen2.5-72B-Instruct, Qwen2.5-32B-Instruct, and Qwen-Turbo.",
+    "columns": {
+      "Qwen2.5-72B-Instruct": "Qwen2.5 72B",
+      "Qwen2.5-32B-Instruct": "Qwen2.5 Instruct 32B",
+      "Qwen-Turbo": "Qwen2.5 Turbo"
+    },
+    "rowLabels": {
+      "MMLU-Pro": "mmlu-pro",
+      "GPQA": "gpqa-diamond",
+      "LiveCodeBench": "livecodebench"
+    },
+    "scores": {
+      "Qwen2.5 72B": {
+        "mmlu-pro": 71.1,
+        "gpqa-diamond": 49.0,
+        "livecodebench": 55.5
+      },
+      "Qwen2.5 Instruct 32B": {
+        "mmlu-pro": 69.0,
+        "gpqa-diamond": 49.5,
+        "livecodebench": 51.2
+      },
+      "Qwen2.5 Turbo": {
+        "mmlu-pro": 64.8,
+        "gpqa-diamond": 44.4,
+        "livecodebench": 43.1
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen2-5-coder-release",
+    "label": "Qwen2.5-Coder official release",
+    "url": "https://qwen.ai/blog?id=qwen2.5-coder",
+    "rawUrl": "https://qwen.ai/blog?id=qwen2.5-coder",
+    "category": "Official release",
+    "note": "Qwen.ai Qwen2.5-Coder release page. General and math rows are HTML tables; LiveCodeBench is read from the official code benchmark image.",
+    "columns": {
+      "Qwen2.5-Coder-7B-Instruct": "Qwen2.5 Coder 7B"
+    },
+    "rowLabels": {
+      "AIME24": "aime-2024",
+      "MMLU-Pro": "mmlu-pro",
+      "GPQA": "gpqa-diamond",
+      "LiveCodeBench": "livecodebench"
+    },
+    "scores": {
+      "Qwen2.5 Coder 7B": {
+        "aime-2024": 10.0,
+        "mmlu-pro": 45.6,
+        "gpqa-diamond": 35.6,
+        "livecodebench": 35.9
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen2-5-max-release",
+    "label": "Qwen2.5-Max official release",
+    "url": "https://qwen.ai/blog?id=qwen2.5-max",
+    "rawUrl": "https://qwen.ai/blog?id=qwen2.5-max",
+    "category": "Official release",
+    "note": "Qwen.ai Qwen2.5-Max release page. Seed values use the official instruct-model comparison chart.",
+    "columns": {
+      "Qwen2.5-Max": "Qwen2.5 Max"
+    },
+    "rowLabels": {
+      "MMLU-Pro": "mmlu-pro",
+      "GPQA-Diamond": "gpqa-diamond",
+      "LiveCodeBench": "livecodebench"
+    },
+    "scores": {
+      "Qwen2.5 Max": {
+        "mmlu-pro": 76.1,
+        "gpqa-diamond": 60.1,
+        "livecodebench": 38.7
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen3-6-27b-card",
+    "label": "Qwen3.6-27B official release",
+    "url": "https://qwen.ai/blog?id=qwen3.6-27b",
+    "rawUrl": "https://qwen.ai/blog?id=qwen3.6-27b",
+    "category": "Official release",
+    "note": "Qwen.ai release page with Qwen3.6/Qwen3.5 benchmark table. Hugging Face is intentionally not used as the primary source for Qwen-family rows.",
+    "columns": {
+      "Qwen3.5-27B": "Qwen3.5 27B",
+      "Qwen3.5-397B-A17B": "Qwen3.5 397B A17B",
+      "Qwen3.6-35B-A3B": "Qwen3.6 35B A3B",
+      "Qwen3.6-27B": "Qwen3.6 27B"
+    },
+    "textColumns": [
+      "Qwen3.5-27B",
+      "Qwen3.5-397B-A17B",
+      "Gemma4-31B",
+      "Claude 4.5 Opus",
+      "Qwen3.6-35B-A3B",
+      "Qwen3.6-27B"
+    ],
+    "rowLabels": {
+      "SWE-bench Verified": "swe-bench-verified",
+      "SWE-bench Pro": "swe-bench-pro",
+      "SWE-bench Multilingual": "swe-bench-multilingual",
+      "Terminal-Bench 2.0": "terminal-bench-2",
+      "SkillsBench Avg5": "skillsbench",
+      "QwenWebBench": "qwenwebbench",
+      "NL2Repo": "nl2repo",
+      "Claw-Eval Avg": "claw-eval",
+      "MMLU-Pro": "mmlu-pro",
+      "GPQA Diamond": "gpqa-diamond",
+      "HLE": "hle",
+      "LiveCodeBench v6": "livecodebench",
+      "HMMT Feb 26": "hmmt-2026-feb",
+      "AIME26": "aime-2026"
+    },
+    "scores": {
+      "Qwen3.5 27B": {
+        "swe-bench-verified": 75.0,
+        "swe-bench-pro": 51.2,
+        "swe-bench-multilingual": 69.3,
+        "terminal-bench-2": 41.6,
+        "skillsbench": 27.2,
+        "qwenwebbench": 1068,
+        "nl2repo": 27.3,
+        "claw-eval": 64.3,
+        "mmlu-pro": 86.1,
+        "gpqa-diamond": 85.5,
+        "hle": 24.3,
+        "livecodebench": 80.7,
+        "hmmt-2026-feb": 84.3,
+        "aime-2026": 92.6
+      },
+      "Qwen3.5 397B A17B": {
+        "swe-bench-verified": 76.2,
+        "swe-bench-pro": 50.9,
+        "swe-bench-multilingual": 69.3,
+        "terminal-bench-2": 52.5,
+        "skillsbench": 30.0,
+        "qwenwebbench": 1186,
+        "nl2repo": 32.2,
+        "claw-eval": 70.7,
+        "mmlu-pro": 87.8,
+        "gpqa-diamond": 88.4,
+        "hle": 28.7,
+        "livecodebench": 83.6,
+        "hmmt-2026-feb": 87.9,
+        "aime-2026": 93.3
+      },
+      "Qwen3.6 35B A3B": {
+        "swe-bench-verified": 73.4,
+        "swe-bench-pro": 49.5,
+        "swe-bench-multilingual": 67.2,
+        "terminal-bench-2": 51.5,
+        "skillsbench": 28.7,
+        "qwenwebbench": 1397,
+        "nl2repo": 29.4,
+        "claw-eval": 68.7,
+        "mmlu-pro": 85.2,
+        "gpqa-diamond": 86.0,
+        "hle": 21.4,
+        "livecodebench": 80.4,
+        "hmmt-2026-feb": 83.6,
+        "aime-2026": 92.7
+      },
+      "Qwen3.6 27B": {
+        "swe-bench-verified": 77.2,
+        "swe-bench-pro": 53.5,
+        "swe-bench-multilingual": 71.3,
+        "terminal-bench-2": 59.3,
+        "skillsbench": 48.2,
+        "qwenwebbench": 1487,
+        "nl2repo": 36.2,
+        "claw-eval": 72.4,
+        "mmlu-pro": 86.2,
+        "gpqa-diamond": 87.8,
+        "hle": 24.0,
+        "livecodebench": 83.9,
+        "hmmt-2026-feb": 84.3,
+        "aime-2026": 94.1
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen3-6-plus-release",
+    "label": "Qwen3.6-Plus official release",
+    "url": "https://qwen.ai/blog?id=qwen3.6",
+    "rawUrl": "https://qwen.ai/blog?id=qwen3.6",
+    "category": "Official release",
+    "note": "Qwen.ai proprietary model release page. Seed values are from the official launch benchmark image/table when HTML parsing cannot read the rendered image.",
+    "columns": {
+      "Qwen3.6-Plus": "Qwen3.6 Plus",
+      "Qwen3.6 Plus": "Qwen3.6 Plus"
+    },
+    "rowLabels": {
+      "SWE-bench Verified": "swe-bench-verified",
+      "SWE-Bench Verified": "swe-bench-verified",
+      "SWE-bench Pro": "swe-bench-pro",
+      "SWE-bench Multilingual": "swe-bench-multilingual",
+      "Terminal-Bench 2.0": "terminal-bench-2",
+      "NL2Repo": "nl2repo"
+    },
+    "scores": {
+      "Qwen3.6 Plus": {
+        "swe-bench-verified": 78.8,
+        "swe-bench-pro": 56.6,
+        "swe-bench-multilingual": 73.8,
+        "terminal-bench-2": 61.6,
+        "nl2repo": 37.9
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen3-6-max-preview-release",
+    "label": "Qwen3.6-Max-Preview official release",
+    "url": "https://qwen.ai/blog?id=qwen3.6-max-preview",
+    "rawUrl": "https://qwen.ai/blog?id=qwen3.6-max-preview",
+    "category": "Official release",
+    "note": "Qwen.ai proprietary preview release. Seeded rows are limited to values derivable from official deltas over Qwen3.6-Plus; image-only absolute rows are left for parser/OCR follow-up.",
+    "columns": {
+      "Qwen3.6-Max-Preview": "Qwen3.6 Max Preview"
+    },
+    "rowLabels": {
+      "SWE-bench Pro": "swe-bench-pro",
+      "Terminal-Bench 2.0": "terminal-bench-2",
+      "SkillsBench": "skillsbench",
+      "QwenWebBench": "qwenwebbench",
+      "SciCode": "scicode",
+      "NL2Repo": "nl2repo"
+    },
+    "scores": {
+      "Qwen3.6 Max Preview": {
+        "terminal-bench-2": 65.4,
+        "nl2repo": 42.9
+      }
+    }
+  },
+  {
+    "id": "anthropic-claude-fable-5-system-card",
+    "label": "Anthropic Claude Fable 5 and Mythos 5 System Card",
+    "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+    "rawUrl": "https://www-cdn.anthropic.com/57a52ea7d8f0e54e8a542e908266086df425cdf5/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+    "category": "Official system card",
+    "modelAliases": [
+      "Claude Fable 5",
+      "Claude Fable 5 (with fallback)",
+      "claude-fable-5"
+    ],
+    "variantScoped": true,
+    "systemScore": true,
+    "fallbackConfigured": true,
+    "productEvidenceEligible": true,
+    "pureModelEligible": false,
+    "note": "Anthropic's official Fable 5 / Mythos 5 System Card reports separate model columns. Only values directly present in the Fable 5 column are retained here. They describe the released Fable 5 product configuration, whose safeguards can fall back to Opus 4.8, and therefore are eligible for the product leaderboard but not a hypothetical pure-base-model leaderboard.",
+    "scores": {
+      "Claude Fable 5 (with fallback)": {
+        "swe-bench-verified": 95.0,
+        "swe-bench-pro": 80.0,
+        "terminal-bench-2-1": 84.3,
+        "frontiercode-diamond": 29.3,
+        "frontiercode-v1-1-main": 46.3,
+        "gdpval-aa-elo": 1932,
+        "gdp-pdf": 29.8,
+        "officeqa-pro": 57.9,
+        "automationbench": 17.4,
+        "blueprint-bench-2": 38.6,
+        "osworld-verified": 85.0,
+        "legal-agent-benchmark": 13.3,
+        "mcp-atlas": 83.3,
+        "toolathlon": 61.7
+      }
+    },
+    "resultOverrides": {
+      "swe-bench-verified": {
+        "effort": "max"
+      },
+      "swe-bench-pro": {
+        "effort": "max"
+      },
+      "terminal-bench-2-1": {
+        "effort": "high",
+        "composite": true,
+        "fallbackObserved": true,
+        "fallbackRate": 0.209,
+        "configurationNote": "High effort; 20.9% of trials were routed to Opus 4.8 after a Fable 5 safety refusal."
+      },
+      "frontiercode-diamond": {
+        "effort": "xhigh"
+      },
+      "frontiercode-v1-1-main": {
+        "effort": "xhigh"
+      },
+      "gdp-pdf": {
+        "effort": "max"
+      },
+      "automationbench": {
+        "effort": "max"
+      },
+      "blueprint-bench-2": {
+        "effort": "max"
+      },
+      "osworld-verified": {
+        "effort": "max"
+      },
+      "toolathlon": {
+        "effort": "max",
+        "configurationNote": "Pass@1 under Anthropic's internal harness; the System Card notes that this harness is approximately three points above strict upstream."
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen3-8-max-release",
+    "label": "Qwen3.8-Max official release",
+    "url": "https://qwen.ai/blog?id=qwen3.8",
+    "rawUrl": "https://qwen.ai/api/v2/article/retrieval?language=en-US&path=qwen3.8&type=qwen_ai",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestIdHeader": "X-Request-Id",
+    "jsonArticlesPath": [
+      "data",
+      "articles"
+    ],
+    "jsonArticleSelector": {
+      "path": "qwen3.8"
+    },
+    "jsonArticleContentKey": "content",
+    "category": "Official release",
+    "modelAliases": [
+      "qwen3-8-max-0803",
+      "Qwen3.8 Max (0803)",
+      "Qwen3.8-Max-0803"
+    ],
+    "note": "Qwen's August 3, 2026 Qwen3.8-Max release table. Only the Qwen3.8-Max column is ingested from Qwen's article-retrieval JSON API. Scores retain the published harness/configuration: for example Terminal-Bench 2.1 is Claude Code avg@10, SWE-bench Pro uses the Claude Code harness on the refined task set, and CharXiv reports without/with Code Interpreter separately. Slash-valued rows use explicit semantic component selection so refreshes cannot silently replace Score with Pass or partial with binary.",
+    "columns": {
+      "Qwen3.8-Max": "Qwen3.8 Max",
+      "Qwen 3.8-Max": "Qwen3.8 Max"
+    },
+    "rowLabels": {
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "SWE-bench Pro": "swe-bench-pro",
+      "DeepSWE 1.1": "deepswe-v1-1",
+      "NL2Repo-Bench": "nl2repo",
+      "FrontierSWE": "frontierswe-dominance",
+      "MLS-Bench-Lite": "mls-bench-lite",
+      "JobBench": "job-bench",
+      "SkillsBench": "skillsbench",
+      "Agents' Last Exam": "agents-last-exam",
+      "Automation-Bench (Pass@1)": "automationbench",
+      "Toolathlon Verified (Pass@1)": "toolathlon",
+      "HLE w/ tools": "hle-tools",
+      "GPQA Diamond": "gpqa-diamond",
+      "HLE": "hle",
+      "HLE-VL (w/ Tools)": "",
+      "IFBench": "ifbench",
+      "MMMU-Pro": "mmmu-pro",
+      "MathVision": "mathvision",
+      "BabyVision": "babyvision-python",
+      "ZeroBench (Pass@5)": "zerobench-pass5",
+      "CharXiv (RQ)": "charxiv-no-tools",
+      "OSWorld-Verified": "osworld-verified",
+      "OSWorld 2.0": "osworld-2",
+      "OmniDocBench 1.5": "omnidocbench",
+      "PerceptionBench": "perceptionbench"
+    },
+    "compositeRows": {
+      "agents-last-exam": [
+        {
+          "benchmarkId": "agents-last-exam",
+          "component": 1
+        }
+      ],
+      "mathvision": [
+        {
+          "benchmarkId": "mathvision",
+          "component": 0
+        },
+        {
+          "benchmarkId": "mathvision-python",
+          "component": 1
+        }
+      ],
+      "babyvision-python": [
+        {
+          "benchmarkId": "babyvision-python",
+          "component": 1
+        }
+      ],
+      "zerobench-pass5": [
+        {
+          "benchmarkId": "zerobench-pass5",
+          "component": 0
+        },
+        {
+          "benchmarkId": "zerobench-python-pass5",
+          "component": 1
+        }
+      ],
+      "osworld-2": [
+        {
+          "benchmarkId": "osworld-2",
+          "component": 1
+        }
+      ],
+      "charxiv-no-tools": [
+        {
+          "benchmarkId": "charxiv-no-tools",
+          "component": 0
+        },
+        {
+          "benchmarkId": "charxiv-tools",
+          "component": 1
+        }
+      ]
+    },
+    "scoreSelections": {
+      "agents-last-exam": "Score (second value in Pass / Score)",
+      "mathvision": "without Python (first value)",
+      "mathvision-python": "with Python (second value)",
+      "babyvision-python": "with Python (second value)",
+      "zerobench-pass5": "without Python (first value)",
+      "zerobench-python-pass5": "with Python (second value)",
+      "osworld-2": "partial (second value in binary / partial)",
+      "charxiv-no-tools": "without Code Interpreter (first value)",
+      "charxiv-tools": "with Code Interpreter (second value)"
+    },
+    "scores": {
+      "Qwen3.8 Max": {
+        "terminal-bench-2-1": 86.6,
+        "swe-bench-pro": 67.7,
+        "deepswe-v1-1": 56.6,
+        "nl2repo": 55.9,
+        "frontierswe-dominance": 73.5,
+        "mls-bench-lite": 41.0,
+        "job-bench": 53.4,
+        "skillsbench": 70.2,
+        "agents-last-exam": 52.4,
+        "automationbench": 27.3,
+        "toolathlon": 72.5,
+        "hle-tools": 56.2,
+        "gpqa-diamond": 92.6,
+        "hle": 43.6,
+        "ifbench": 82.8,
+        "mmmu-pro": 82.3,
+        "mathvision": 95.2,
+        "mathvision-python": 97.7,
+        "babyvision-python": 91.3,
+        "zerobench-pass5": 24.0,
+        "zerobench-python-pass5": 49.0,
+        "osworld-verified": 86.1,
+        "osworld-2": 46.7,
+        "charxiv-no-tools": 88.4,
+        "charxiv-tools": 93.5,
+        "omnidocbench": 92.1,
+        "perceptionbench": 63.5
+      }
+    }
+  },
+  {
+    "id": "qwen-qwen3-8-27b-card",
+    "label": "Qwen3.8-27B official model card",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "rawUrl": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/main/README.md",
+    "modelId": "Qwen/Qwen3.8-27B",
+    "organization": "Qwen",
+    "category": "Official model card",
+    "modelAliases": [
+      "Qwen3.8 27B",
+      "Qwen3.8 27B (xhigh)",
+      "Qwen3.8-27B",
+      "Qwen/Qwen3.8-27B",
+      "qwen3-8-27b",
+      "qwen3-8-27b-xhigh"
+    ],
+    "variantScoped": true,
+    "effort": "xhigh",
+    "configurationConfidence": "inferred",
+    "addModelIfMissing": true,
+    "modelMetadata": {
+      "model": "Qwen3.8 27B",
+      "displayName": "Qwen3.8 27B",
+      "modelKey": "Qwen3.8 27B [R]",
+      "slug": "qwen3-8-27b",
+      "creator": "Alibaba",
+      "releaseDate": "2026-08-05",
+      "modelUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "contextWindowTokens": 262144,
+      "openSourceCategorization": "permissive",
+      "isReasoning": true,
+      "inputModalities": [
+        "Text",
+        "Image",
+        "Video"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "parameters": "27B",
+        "license": "Apache-2.0",
+        "reasoningModes": [
+          "thinking",
+          "non-thinking"
+        ],
+        "contextNote": "262,144 native context; extendable to 1,000,000 tokens."
+      }
+    },
+    "note": "Qwen's official Hugging Face model card for the dense 27B Qwen3.8 model. Only the Qwen3.8-27B column is ingested. The card states that thinking is enabled by default and xhigh is the default reasoning effort. Multi-value rows retain their published semantics (Score rather than Pass@1, average rather than Pass@3, and without/with Code Interpreter as separate results).",
+    "columns": {
+      "Qwen3.8-27B": "Qwen3.8 27B"
+    },
+    "rowLabels": {
+      "Terminal Bench 2.1 (Terminus)": "terminal-bench-2-1",
+      "SWE-bench Pro": "swe-bench-pro",
+      "NL2Repo-Bench": "nl2repo",
+      "DeepSWE 1.1": "deepswe-v1-1",
+      "QwenSWEBench": "qwen-swebench",
+      "CoWorkBench": "coworkbench",
+      "JobBench": "job-bench",
+      "Agents' Last Exam": "agents-last-exam",
+      "IFBench": "ifbench",
+      "GPQA Diamond": "gpqa-diamond",
+      "HLE": "hle",
+      "LiveCodeBench v6": "livecodebench",
+      "OSWorld-Verified": "osworld-verified",
+      "WebArena-Verified": "webarena-verified",
+      "AndroidWorld": "androidworld",
+      "RecreationBench": "recreationbench",
+      "ClawEval-MM": "claw-eval-mm-pass3",
+      "SWE-MM": "swe-mm",
+      "Vision2Web": "vision2web",
+      "MathVision": "mathvision",
+      "BabyVision": "babyvision",
+      "CharXiv (RQ)": "charxiv-no-tools",
+      "OmniDocBench 1.5": "omnidocbench",
+      "RealWorldQA": "realworldqa",
+      "ERQA": "erqa"
+    },
+    "compositeRows": {
+      "agents-last-exam": [
+        {
+          "benchmarkId": "agents-last-exam",
+          "component": 1
+        }
+      ],
+      "claw-eval-mm-pass3": [
+        {
+          "benchmarkId": "claw-eval-mm-pass3",
+          "component": 0
+        },
+        {
+          "benchmarkId": "claw-eval-mm-average",
+          "component": 1
+        }
+      ],
+      "mathvision": [
+        {
+          "benchmarkId": "mathvision",
+          "component": 0
+        },
+        {
+          "benchmarkId": "mathvision-python",
+          "component": 1
+        }
+      ],
+      "babyvision": [
+        {
+          "benchmarkId": "babyvision",
+          "component": 0
+        },
+        {
+          "benchmarkId": "babyvision-python",
+          "component": 1
+        }
+      ],
+      "charxiv-no-tools": [
+        {
+          "benchmarkId": "charxiv-no-tools",
+          "component": 0
+        },
+        {
+          "benchmarkId": "charxiv-tools",
+          "component": 1
+        }
+      ]
+    },
+    "scoreSelections": {
+      "agents-last-exam": "Score (second value after Pass@1)",
+      "claw-eval-mm-pass3": "Pass@3 (first value)",
+      "claw-eval-mm-average": "average score (second value)",
+      "mathvision": "without Code Interpreter (first value)",
+      "mathvision-python": "with Code Interpreter (second value)",
+      "babyvision": "without Code Interpreter (first value)",
+      "babyvision-python": "with Code Interpreter (second value)",
+      "charxiv-no-tools": "without Code Interpreter (first value)",
+      "charxiv-tools": "with Code Interpreter (second value)"
+    },
+    "scores": {
+      "Qwen3.8 27B": {
+        "terminal-bench-2-1": 73.0,
+        "swe-bench-pro": 61.7,
+        "nl2repo": 42.3,
+        "deepswe-v1-1": 42.2,
+        "qwen-swebench": 79.0,
+        "coworkbench": 70.7,
+        "job-bench": 33.4,
+        "agents-last-exam": 42.9,
+        "ifbench": 79.5,
+        "gpqa-diamond": 89.2,
+        "hle": 30.8,
+        "livecodebench": 90.3,
+        "osworld-verified": 84.3,
+        "webarena-verified": 64.8,
+        "androidworld": 81.9,
+        "recreationbench": 47.1,
+        "claw-eval-mm-pass3": 57.4,
+        "claw-eval-mm-average": 56.9,
+        "swe-mm": 38.6,
+        "vision2web": 62.9,
+        "mathvision": 90.0,
+        "mathvision-python": 94.6,
+        "babyvision": 65.7,
+        "babyvision-python": 85.6,
+        "charxiv-no-tools": 83.7,
+        "charxiv-tools": 90.2,
+        "omnidocbench": 91.1,
+        "realworldqa": 85.9,
+        "erqa": 65.5
+      }
+    }
+  },
+  {
+    "id": "deepseek-v4-pro-0813-card",
+    "label": "DeepSeek-V4-Pro-0813 official model card",
+    "url": "https://api-docs.deepseek.com/news/news260813",
+    "rawUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/raw/main/README.md",
+    "modelId": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "organization": "deepseek-ai",
+    "category": "Official model release",
+    "modelAliases": [
+      "DeepSeek V4 Pro 0813 (Max)",
+      "DeepSeek V4 Pro 0813 (max) [R]",
+      "DeepSeek-V4-Pro-0813",
+      "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "deepseek-v4-pro-0813",
+      "deepseek-v4-pro-0813-max"
+    ],
+    "variantScoped": true,
+    "effort": "max",
+    "configurationConfidence": "declared",
+    "note": "DeepSeek's August 13 production V4-Pro release. The official announcement is the primary URL and the verified deepseek-ai Hugging Face model card is the machine-readable benchmark source. Public code-agent rows use the minimal DeepSeek Harness at max effort, temperature 1.0, and top_p 0.95; DSBench rows are explicitly marked internal by the card.",
+    "columns": {
+      "DeepSeek-V4-Pro-0813": "DeepSeek V4 Pro 0813 (Max)"
+    },
+    "rowLabels": {
+      "HLE (wo / w tools)": "hle",
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "NL2Repo": "nl2repo",
+      "Cybergym": "cybergym",
+      "DeepSWE": "deepswe",
+      "Toolathlon-Verified": "toolathlon",
+      "Agents' Last Exam": "agents-last-exam",
+      "AutomationBench (Public)": "automationbench",
+      "DSBench-FullStack": "dsbench-fullstack",
+      "DSBench-Hard": "dsbench-hard"
+    },
+    "compositeRows": {
+      "hle": [
+        {
+          "benchmarkId": "hle",
+          "component": 0
+        },
+        {
+          "benchmarkId": "hle-tools",
+          "component": 1
+        }
+      ]
+    },
+    "scoreSelections": {
+      "hle": "without tools (first value)",
+      "hle-tools": "with tools (second value)"
+    },
+    "scores": {
+      "DeepSeek V4 Pro 0813 (Max)": {
+        "hle": 42.7,
+        "hle-tools": 60.0,
+        "terminal-bench-2-1": 87.9,
+        "nl2repo": 61.5,
+        "cybergym": 83.3,
+        "deepswe": 62.7,
+        "toolathlon": 74.1,
+        "agents-last-exam": 25.7,
+        "automationbench": 31.8,
+        "dsbench-fullstack": 71.1,
+        "dsbench-hard": 67.2
+      }
+    }
+  },
+  {
+    "id": "deepseek-v4-pro-card",
+    "label": "DeepSeek-V4 official release",
+    "url": "https://api-docs.deepseek.com/news/news260424",
+    "rawUrl": "https://api-docs.deepseek.com/news/news260424",
+    "category": "Official release",
+    "note": "DeepSeek API Docs V4 preview release. Seed values mirror the official release report; Hugging Face is kept out of source URLs for this top-model collector.",
+    "columns": {
+      "V4-Flash Non-Think": "DeepSeek V4 Flash",
+      "V4-Flash High": "DeepSeek V4 Flash (High)",
+      "V4-Flash Max": "DeepSeek V4 Flash (Max)",
+      "V4-Pro Non-Think": "DeepSeek V4 Pro",
+      "V4-Pro High": "DeepSeek V4 Pro (High)",
+      "V4-Pro Max": "DeepSeek V4 Pro (Max)",
+      "DS-V4-Pro Max": "DeepSeek V4 Pro (Max)"
+    },
+    "rowLabels": {
+      "MMLU-Pro (EM)": "mmlu-pro",
+      "GPQA Diamond (Pass@1)": "gpqa-diamond",
+      "HLE (Pass@1)": "hle",
+      "LiveCodeBench (Pass@1)": "livecodebench",
+      "HMMT 2026 Feb (Pass@1)": "hmmt-2026-feb",
+      "Terminal Bench 2.0 (Acc)": "terminal-bench-2",
+      "SWE Verified (Resolved)": "swe-bench-verified",
+      "SWE Pro (Resolved)": "swe-bench-pro",
+      "SWE Multilingual (Resolved)": "swe-bench-multilingual",
+      "BrowseComp (Pass@1)": "browsecomp",
+      "HLE w/ tools (Pass@1)": "hle-tools",
+      "GDPval-AA (Elo)": "gdpval-aa-elo",
+      "MCPAtlas (Pass@1)": "mcp-atlas",
+      "MCPAtlas Public (Pass@1)": "mcp-atlas",
+      "Toolathlon (Pass@1)": "toolathlon"
+    },
+    "scores": {
+      "DeepSeek V4 Flash": {
+        "mmlu-pro": 83.0,
+        "gpqa-diamond": 71.2,
+        "hle": 8.1,
+        "livecodebench": 55.2,
+        "hmmt-2026-feb": 40.8,
+        "terminal-bench-2": 49.1,
+        "swe-bench-verified": 73.7,
+        "swe-bench-pro": 49.1,
+        "swe-bench-multilingual": 69.7,
+        "mcp-atlas": 64.0,
+        "toolathlon": 40.7
+      },
+      "DeepSeek V4 Flash (High)": {
+        "mmlu-pro": 86.4,
+        "gpqa-diamond": 87.4,
+        "hle": 29.4,
+        "livecodebench": 88.4,
+        "hmmt-2026-feb": 91.9,
+        "terminal-bench-2": 56.6,
+        "swe-bench-verified": 78.6,
+        "swe-bench-pro": 52.3,
+        "swe-bench-multilingual": 70.2,
+        "browsecomp": 53.5,
+        "hle-tools": 40.3,
+        "mcp-atlas": 67.4,
+        "toolathlon": 43.5
+      },
+      "DeepSeek V4 Flash (Max)": {
+        "mmlu-pro": 86.2,
+        "gpqa-diamond": 88.1,
+        "hle": 34.8,
+        "livecodebench": 91.6,
+        "hmmt-2026-feb": 94.8,
+        "terminal-bench-2": 56.9,
+        "swe-bench-verified": 79.0,
+        "swe-bench-pro": 52.6,
+        "swe-bench-multilingual": 73.3,
+        "browsecomp": 73.2,
+        "hle-tools": 45.1,
+        "gdpval-aa-elo": 1395,
+        "mcp-atlas": 69.0,
+        "toolathlon": 47.8
+      },
+      "DeepSeek V4 Pro": {
+        "mmlu-pro": 82.9,
+        "gpqa-diamond": 72.9,
+        "hle": 7.7,
+        "livecodebench": 56.8,
+        "hmmt-2026-feb": 31.7,
+        "terminal-bench-2": 59.1,
+        "swe-bench-verified": 73.6,
+        "swe-bench-pro": 52.1,
+        "swe-bench-multilingual": 69.8,
+        "mcp-atlas": 69.4,
+        "toolathlon": 46.3
+      },
+      "DeepSeek V4 Pro (High)": {
+        "mmlu-pro": 87.1,
+        "gpqa-diamond": 89.1,
+        "hle": 34.5,
+        "livecodebench": 89.8,
+        "hmmt-2026-feb": 94.0,
+        "terminal-bench-2": 63.3,
+        "swe-bench-verified": 79.4,
+        "swe-bench-pro": 54.4,
+        "swe-bench-multilingual": 74.1,
+        "browsecomp": 80.4,
+        "hle-tools": 44.7,
+        "mcp-atlas": 74.2,
+        "toolathlon": 49.0
+      },
+      "DeepSeek V4 Pro (Max)": {
+        "mmlu-pro": 87.5,
+        "gpqa-diamond": 90.1,
+        "hle": 37.7,
+        "livecodebench": 93.5,
+        "hmmt-2026-feb": 95.2,
+        "terminal-bench-2": 67.9,
+        "swe-bench-verified": 80.6,
+        "swe-bench-pro": 55.4,
+        "swe-bench-multilingual": 76.2,
+        "browsecomp": 83.4,
+        "hle-tools": 48.2,
+        "gdpval-aa-elo": 1554,
+        "mcp-atlas": 73.6,
+        "toolathlon": 51.8
+      }
+    }
+  },
+  {
+    "id": "deepseek-v4-flash-0731-update",
+    "label": "DeepSeek V4 Flash 0731 official update",
+    "url": "https://api-docs.deepseek.com/updates/",
+    "rawUrl": "https://api-docs.deepseek.com/updates/",
+    "category": "Official update",
+    "coverage": "Seven public DeepSeek-V4-Flash-0731 benchmark scores",
+    "modelAliases": [
+      "DeepSeek V4 Flash 0731 (max)",
+      "DeepSeek V4 Flash 0731 (max) [R]",
+      "DeepSeek-V4-Flash-0731",
+      "deepseek-v4-flash-0731"
+    ],
+    "modelKeys": [
+      "DeepSeek V4 Flash 0731 (max) [R]"
+    ],
+    "note": "DeepSeek's July 31, 2026 update for DeepSeek-V4-Flash-0731. The retained rows are the seven public benchmarks explicitly reported for the 0731 post-training update. Public Code Agent tasks use DeepSeek Harness minimal mode, max reasoning effort, top_p=0.95, and temperature=1.0. DSBench-FullStack (68.7) and DSBench-Hard (59.6) are internal evaluations and are intentionally not mapped into the shared benchmark catalog.",
+    "columns": {
+      "DeepSeek-V4-Flash-0731": "DeepSeek V4 Flash 0731 (max)"
+    },
+    "rowLabels": {
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "NL2Repo": "nl2repo",
+      "Cybergym": "cybergym",
+      "DeepSWE": "deepswe",
+      "Toolathlon verified": "toolathlon",
+      "Agent Last Exam": "agents-last-exam",
+      "Automation Bench (Public)": "automationbench"
+    },
+    "scores": {
+      "DeepSeek V4 Flash 0731 (max)": {
+        "terminal-bench-2-1": 82.7,
+        "nl2repo": 54.2,
+        "cybergym": 76.7,
+        "deepswe": 54.4,
+        "toolathlon": 70.3,
+        "agents-last-exam": 25.2,
+        "automationbench": 25.1
+      }
+    }
+  },
+  {
+    "id": "tencent-hy3-repository",
+    "label": "Tencent Hunyuan Hy3 official benchmark report",
+    "url": "https://github.com/Tencent-Hunyuan/Hy3",
+    "rawUrl": "https://github.com/Tencent-Hunyuan/Hy3",
+    "category": "Official model repository",
+    "coverage": "Fourteen public Hy3 benchmark scores",
+    "modelAliases": [
+      "Hy3",
+      "Hy3 [R]",
+      "hy3"
+    ],
+    "modelKeys": [
+      "Hy3 [R]"
+    ],
+    "note": "Seed values transcribe only the public Hy3 rows in Tencent Hunyuan's official repository benchmark and appendix figures; internal rows and unverified protocol mappings are excluded. The figures report the highest reasoning tier. SWE benchmarks use SWE-agent; Terminal-Bench 2.1 uses Terminus-2 with XML and a four-hour limit; NL2Repo uses Claude Code for 250 turns; and MCP-Atlas uses its public 500-task set.",
+    "columns": {
+      "Hy3": "Hy3"
+    },
+    "rowLabels": {
+      "SWE-Multilingual": "swe-bench-multilingual",
+      "SWE-Verified": "swe-bench-verified",
+      "SWE-Pro": "swe-bench-pro",
+      "Terminal-Bench 2.1": "terminal-bench-2-1",
+      "NL2Repo": "nl2repo",
+      "DeepSWE": "deepswe",
+      "BrowseComp": "browsecomp",
+      "MCP-Atlas Public": "mcp-atlas",
+      "Toolathlon": "toolathlon",
+      "HLE w/ tools (text-only)": "hle-tools",
+      "GPQA Diamond": "gpqa-diamond",
+      "HLE (text-only)": "hle",
+      "IMOAnswerBench": "imoanswerbench",
+      "AA-LCR": "aa-lcr"
+    },
+    "scores": {
+      "Hy3": {
+        "swe-bench-multilingual": 75.8,
+        "swe-bench-verified": 78.0,
+        "swe-bench-pro": 57.9,
+        "terminal-bench-2-1": 71.7,
+        "nl2repo": 45.6,
+        "deepswe": 28.0,
+        "browsecomp": 84.2,
+        "mcp-atlas": 79.1,
+        "toolathlon": 48.5,
+        "hle-tools": 53.2,
+        "gpqa-diamond": 90.4,
+        "hle": 37.0,
+        "imoanswerbench": 90.0,
+        "aa-lcr": 73.4
+      }
+    }
+  },
+  {
+    "id": "kimi-k3-release",
+    "label": "Kimi K3 official release evaluations",
+    "url": "https://www.kimi.com/blog/kimi-k3",
+    "rawUrl": "https://huggingface.co/moonshotai/Kimi-K3/raw/main/README.md",
+    "modelId": "moonshotai/Kimi-K3",
+    "organization": "moonshotai",
+    "category": "Official release",
+    "modelAliases": [
+      "Kimi K3",
+      "Kimi K3 (max)",
+      "Kimi-K3",
+      "kimi-k3"
+    ],
+    "variantScoped": true,
+    "effort": "max",
+    "configurationConfidence": "declared",
+    "note": "Moonshot AI Kimi K3 release with the verified moonshotai Hugging Face model card as the machine-readable source. The card is newer than the launch blog snapshot and updates GDPval-AA v2, Toolathlon, JobBench, APEX-Agents, and other rows. Kimi K3 uses max reasoning; only its own column is ingested so comparator rows cannot inherit Kimi's effort or configuration metadata.",
+    "columns": {
+      "Kimi K3 (max)": "Kimi K3"
+    },
+    "rowLabels": {
+      "GPQA Diamond": "gpqa-diamond",
+      "CritPt": "critpt",
+      "AA-LCR": "aa-lcr",
+      "HLE-Full": "hle",
+      "DeepSWE": "deepswe",
+      "Program Bench": "programbench",
+      "ProgramBench": "programbench",
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "Terminal-Bench 2.1": "terminal-bench-2-1",
+      "FrontierSWE": "frontierswe-dominance",
+      "FrontierSWE Dominance": "frontierswe-dominance",
+      "SWE Marathon": "swe-marathon",
+      "SWE-Marathon": "swe-marathon",
+      "PostTrainBench": "posttrainbench",
+      "PostTrain Bench": "posttrainbench",
+      "MLS-Bench-Lite": "mls-bench-lite",
+      "MLS Bench": "mls-bench-lite",
+      "SciCode": "scicode",
+      "Kimi Code Bench 2.0": "kimi-code-bench-v2",
+      "Kimi Code Bench 2.0 (Internal)": "kimi-code-bench-v2",
+      "GDPval-AA v2 (Elo)": "gdpval-aa-v2-elo",
+      "GDPval-AA v2 (Elo-score)": "gdpval-aa-v2-elo",
+      "BrowseComp": "browsecomp",
+      "DeepSearchQA (F1)": "deepsearchqa-f1",
+      "DeepSearchQA (f1-score)": "deepsearchqa-f1",
+      "ResearchRubrics": "research-rubrics",
+      "Toolathlon-Verified": "toolathlon",
+      "MCPMark-Verified": "mcp-mark-verified",
+      "MCP-Atlas": "mcp-atlas",
+      "MCP Atlas": "mcp-atlas",
+      "AutomationBench": "automationbench",
+      "Automation Bench": "automationbench",
+      "JobBench": "job-bench",
+      "Job Bench": "job-bench",
+      "AA-Briefcase (Elo-score)": "aa-briefcase-elo",
+      "AA-Briefcase (Elo)": "aa-briefcase-elo",
+      "Agents' Last Exam": "agents-last-exam",
+      "APEX-Agents": "apex-agents",
+      "OfficeQA Pro": "officeqa-pro",
+      "Office QA Pro": "officeqa-pro",
+      "SpreadsheetBench 2": "spreadsheetbench-2",
+      "OSWorld-Verified": "osworld-verified",
+      "OSWorld 2.0": "osworld-2",
+      "SaaS-Bench": "saas-bench",
+      "τ³-Banking": "tau3-banking",
+      "Harvey Lab-AA": "harvey-lab-aa",
+      "CorpFin v2": "corpfin-v2",
+      "Finance Agent v2": "finance-agent-v2",
+      "Legal Research Bench": "legal-research-bench",
+      "DECK-Bench (Internal)": "deck-bench-internal",
+      "GPQA-Diamond": "gpqa-diamond",
+      "HLE-Full w/ tools": "hle-tools",
+      "MMMU-Pro": "mmmu-pro",
+      "MMMU-Pro w/ python": "mmmu-pro-python",
+      "CharXiv (RQ)": "charxiv-no-tools",
+      "CharXiv (RQ) w/ python": "charxiv-tools",
+      "MathVision": "mathvision",
+      "MathVision w/ python": "mathvision-python",
+      "BabyVision w/ python": "babyvision-python",
+      "ZeroBench_main (pass@5)": "zerobench-pass5",
+      "ZeroBench_main w/ python (pass@5)": "zerobench-python-pass5",
+      "WorldVQA ForceAnswer": "worldvqa-forceanswer",
+      "OmniDocBench": "omnidocbench",
+      "PerceptionBench": "perceptionbench",
+      "Video-MME (w. sub)": "video-mme-sub",
+      "MMVU": "mmvu"
+    },
+    "compositeRows": {
+      "hle": [
+        {
+          "benchmarkId": "hle",
+          "component": 0
+        },
+        {
+          "benchmarkId": "hle-tools",
+          "component": 1
+        }
+      ],
+      "mmmu-pro": [
+        {
+          "benchmarkId": "mmmu-pro",
+          "component": 0
+        },
+        {
+          "benchmarkId": "mmmu-pro-python",
+          "component": 1
+        }
+      ],
+      "charxiv-no-tools": [
+        {
+          "benchmarkId": "charxiv-no-tools",
+          "component": 0
+        },
+        {
+          "benchmarkId": "charxiv-tools",
+          "component": 1
+        }
+      ],
+      "mathvision": [
+        {
+          "benchmarkId": "mathvision",
+          "component": 0
+        },
+        {
+          "benchmarkId": "mathvision-python",
+          "component": 1
+        }
+      ],
+      "zerobench-pass5": [
+        {
+          "benchmarkId": "zerobench-pass5",
+          "component": 0
+        },
+        {
+          "benchmarkId": "zerobench-python-pass5",
+          "component": 1
+        }
+      ]
+    },
+    "scores": {
+      "Kimi K3": {
+        "gpqa-diamond": 93.5,
+        "critpt": 23.4,
+        "aa-lcr": 74.7,
+        "hle": 43.5,
+        "hle-tools": 56.0,
+        "deepswe": 67.5,
+        "programbench": 77.8,
+        "terminal-bench-2-1": 88.3,
+        "frontierswe-dominance": 81.2,
+        "swe-marathon": 42.0,
+        "posttrainbench": 36.6,
+        "mls-bench-lite": 48.3,
+        "scicode": 58.7,
+        "kimi-code-bench-v2": 72.9,
+        "browsecomp": 91.2,
+        "deepsearchqa-f1": 95.0,
+        "research-rubrics": 76.2,
+        "gdpval-aa-v2-elo": 1686,
+        "toolathlon": 76.5,
+        "mcp-mark-verified": 94.5,
+        "mcp-atlas": 84.2,
+        "automationbench": 30.8,
+        "job-bench": 54.3,
+        "aa-briefcase-elo": 1548,
+        "agents-last-exam": 28.3,
+        "apex-agents": 41.0,
+        "officeqa-pro": 63.3,
+        "spreadsheetbench-2": 34.8,
+        "osworld-verified": 84.8,
+        "osworld-2": 58.3,
+        "saas-bench": 60.1,
+        "tau3-banking": 33.4,
+        "harvey-lab-aa": 94.6,
+        "corpfin-v2": 71.6,
+        "finance-agent-v2": 54.4,
+        "legal-research-bench": 44.2,
+        "worldvqa-forceanswer": 51.0,
+        "omnidocbench": 91.1,
+        "perceptionbench": 58.5,
+        "video-mme-sub": 90.0,
+        "mmvu": 82.1,
+        "mmmu-pro": 81.6,
+        "mmmu-pro-python": 83.4,
+        "charxiv-no-tools": 84.8,
+        "charxiv-tools": 91.3,
+        "mathvision": 94.3,
+        "mathvision-python": 97.8,
+        "babyvision-python": 85.7,
+        "zerobench-pass5": 23.0,
+        "zerobench-python-pass5": 41.0
+      }
+    }
+  },
+  {
+    "id": "kimi-k2-6-card",
+    "label": "Kimi K2.6 official release",
+    "url": "https://www.kimi.com/blog/kimi-k2-6",
+    "rawUrl": "https://www.kimi.com/blog/kimi-k2-6",
+    "category": "Official release",
+    "note": "Moonshot AI Kimi.com release page with coding, agentic, search, and visual-agent benchmark tables.",
+    "columns": {
+      "Kimi K2.6": "Kimi K2.6",
+      "K2.6 Thinking": "Kimi K2.6"
+    },
+    "rowLabels": {
+      "SWE Bench Resolved": "swe-bench-verified",
+      "SWE Bench Pro": "swe-bench-pro",
+      "SWE-Multilingual": "swe-bench-multilingual",
+      "Diamond": "gpqa-diamond",
+      "GPQA-Diamond": "gpqa-diamond",
+      "Terminalbench 2": "terminal-bench-2",
+      "Terminal-Bench 2.0": "terminal-bench-2",
+      "MathArena Aime 2026": "aime-2026",
+      "MathArena Hmmt Feb 2026": "hmmt-2026-feb",
+      "Humanity's Last Exam (Full) w/ tools": "hle-tools",
+      "BrowseComp": "browsecomp",
+      "DeepSearchQA (f1-score)": "deepsearchqa-f1",
+      "Toolathlon": "toolathlon",
+      "OSWorld-Verified": "osworld-verified",
+      "LiveCodeBench v6": "livecodebench",
+      "MMMU-Pro": "mmmu-pro",
+      "MathVision w/ python": "mathvision-python",
+      "V* w/ python": "v-star-python"
+    },
+    "scores": {
+      "Kimi K2.6": {
+        "swe-bench-verified": 80.2,
+        "swe-bench-pro": 58.6,
+        "swe-bench-multilingual": 76.7,
+        "gpqa-diamond": 90.5,
+        "terminal-bench-2": 66.7,
+        "aime-2026": 96.4,
+        "hmmt-2026-feb": 92.7,
+        "hle-tools": 54.0,
+        "browsecomp": 83.2,
+        "deepsearchqa-f1": 92.5,
+        "toolathlon": 50.0,
+        "livecodebench": 89.6,
+        "mmmu-pro": 79.4,
+        "mathvision-python": 93.2
+      }
+    }
+  },
+  {
+    "id": "kimi-k2-7-code-card",
+    "label": "Kimi K2.7 Code official release",
+    "url": "https://www.kimi.com/resources/kimi-k2-7-code",
+    "rawUrl": "https://www.kimi.com/resources/kimi-k2-7-code",
+    "category": "Official release",
+    "note": "Moonshot AI Kimi.com release page and official model card for Kimi K2.7 Code with coding and agentic benchmark tables.",
+    "columns": {
+      "Kimi K2.6": "Kimi K2.6",
+      "Kimi K2.7 Code": "Kimi K2.7 Code",
+      "GPT-5.5": "GPT-5.5",
+      "Claude Opus 4.8": "Claude Opus 4.8"
+    },
+    "textColumns": [
+      "Kimi K2.6",
+      "Kimi K2.7 Code",
+      "GPT-5.5",
+      "Claude Opus 4.8"
+    ],
+    "rowLabels": {
+      "Kimi Code Bench v2": "kimi-code-bench-v2",
+      "Program Bench": "programbench",
+      "ProgramBench": "programbench",
+      "MLS Bench Lite": "mls-bench-lite",
+      "Kimi Claw 24/7 Bench": "kimi-claw-24-7",
+      "MCP Atlas": "mcp-atlas",
+      "MCP-Atlas": "mcp-atlas",
+      "MCP Mark Verified": "mcp-mark-verified",
+      "MCPMark Verified": "mcp-mark-verified"
+    },
+    "scores": {
+      "Kimi K2.7 Code": {
+        "kimi-code-bench-v2": 62.0,
+        "programbench": 53.6,
+        "mls-bench-lite": 35.1,
+        "kimi-claw-24-7": 46.9,
+        "mcp-atlas": 76.0,
+        "mcp-mark-verified": 81.1
+      }
+    }
+  },
+  {
+    "id": "kimi-k2-thinking-card",
+    "label": "Kimi K2 Thinking official release",
+    "url": "https://moonshotai.github.io/Kimi-K2/thinking",
+    "rawUrl": "https://moonshotai.github.io/Kimi-K2/thinking",
+    "category": "Official release",
+    "note": "Moonshot AI official Kimi K2 Thinking release page with search, coding, and reasoning benchmarks.",
+    "columns": {
+      "K2 Thinking": "Kimi K2 Thinking"
+    },
+    "rowLabels": {
+      "MMLU-Pro": "mmlu-pro",
+      "GPQA": "gpqa-diamond",
+      "BrowseComp": "browsecomp",
+      "SWE-bench Verified": "swe-bench-verified",
+      "SWE-bench Multilingual": "swe-bench-multilingual",
+      "SciCode": "scicode",
+      "LiveCodeBenchV6": "livecodebench",
+      "Terminal-Bench": "terminal-bench"
+    },
+    "scores": {
+      "Kimi K2 Thinking": {
+        "mmlu-pro": 84.6,
+        "gpqa-diamond": 84.5,
+        "browsecomp": 60.2,
+        "hle-tools": 44.9,
+        "swe-bench-verified": 71.3,
+        "swe-bench-multilingual": 61.1,
+        "scicode": 44.8,
+        "livecodebench": 83.1,
+        "terminal-bench": 47.1
+      }
+    }
+  },
+  {
+    "id": "kimi-k2-5-card",
+    "label": "Kimi K2.5 official release",
+    "url": "https://www.kimi.com/blog/kimi-k2-5",
+    "rawUrl": "https://www.kimi.com/blog/kimi-k2-5",
+    "category": "Official release",
+    "note": "Moonshot AI Kimi.com K2.5 release page evaluation results.",
+    "columns": {
+      "Kimi K2.5": "Kimi K2.5"
+    },
+    "rowLabels": {
+      "SWE Bench Resolved": "swe-bench-verified",
+      "SWE Bench Pro": "swe-bench-pro",
+      "Diamond": "gpqa-diamond",
+      "Terminalbench 2": "terminal-bench-2",
+      "MathArena Aime 2026": "aime-2026",
+      "HLE-Full w/ tools": "hle-tools",
+      "BrowseComp": "browsecomp",
+      "LiveCodeBench v6": "livecodebench",
+      "MMMU-Pro": "mmmu-pro"
+    },
+    "scores": {
+      "Kimi K2.5": {
+        "swe-bench-verified": 76.8,
+        "swe-bench-pro": 50.7,
+        "gpqa-diamond": 87.6,
+        "terminal-bench-2": 50.8,
+        "aime-2026": 95.83,
+        "hle-tools": 50.2,
+        "browsecomp": 74.9,
+        "livecodebench": 85.0,
+        "mmmu-pro": 78.5
+      }
+    }
+  },
+  {
+    "id": "kimi-k2-0905-card",
+    "label": "Kimi K2 0905 official model card",
+    "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905",
+    "rawUrl": "https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905",
+    "category": "Official model card",
+    "note": "Moonshot AI official Hugging Face model card for Kimi-K2-Instruct-0905. Reported K2 0905 values are mean results over five full-test-set runs.",
+    "columns": {
+      "K2-Instruct-0905": "Kimi K2 0905",
+      "Kimi-K2-Instruct-0905": "Kimi K2 0905"
+    },
+    "textColumns": [
+      "K2-Instruct-0905"
+    ],
+    "rowLabels": {
+      "SWE-Bench verified": "swe-bench-verified",
+      "SWE-Bench Multilingual": "swe-bench-multilingual",
+      "Multi-SWE-Bench": "multi-swe-bench",
+      "Terminal-Bench": "terminal-bench"
+    },
+    "scores": {
+      "Kimi K2 0905": {
+        "swe-bench-verified": 69.2,
+        "swe-bench-multilingual": 55.9,
+        "multi-swe-bench": 33.5,
+        "terminal-bench": 44.5
+      }
+    }
+  },
+  {
+    "id": "kimi-k2-github",
+    "label": "Kimi K2 official GitHub report",
+    "url": "https://moonshotai.github.io/Kimi-K2/",
+    "rawUrl": "https://moonshotai.github.io/Kimi-K2/",
+    "category": "Official technical report",
+    "note": "Moonshot AI Kimi K2 GitHub README and technical report benchmark table.",
+    "columns": {
+      "Kimi-K2-Instruct": "Kimi K2",
+      "Kimi K2": "Kimi K2"
+    },
+    "rowLabels": {
+      "SWE-bench Verified": "swe-bench-verified",
+      "AIME 2024": "aime-2024",
+      "GPQA-Diamond": "gpqa-diamond",
+      "LiveCodeBench v6": "livecodebench"
+    },
+    "scores": {
+      "Kimi K2": {
+        "swe-bench-verified": 65.8,
+        "aime-2024": 69.6,
+        "gpqa-diamond": 75.1,
+        "livecodebench": 53.7
+      }
+    }
+  },
+  {
+    "id": "zai-glm-4-6-card",
+    "label": "Z.ai GLM-4.6 official model card",
+    "url": "https://docs.z.ai/guides/llm/glm-4.6",
+    "rawUrl": "https://docs.z.ai/guides/llm/glm-4.6",
+    "category": "Official release",
+    "note": "Z.ai developer documentation / GLM-4.6 release page. Seed values preserve the official benchmark image for agentic, reasoning, and coding evaluations.",
+    "columns": {
+      "GLM-4.6": "GLM-4.6"
+    },
+    "rowLabels": {
+      "AIME 25": "aime-2025",
+      "GPQA": "gpqa-diamond",
+      "LiveCodeBench v6": "livecodebench",
+      "HLE": "hle",
+      "HLE w/ Tools": "hle-tools",
+      "BrowseComp": "browsecomp",
+      "SWE-bench Verified": "swe-bench-verified",
+      "Terminal-Bench": "terminal-bench",
+      "tau2-Bench": "tau2-bench-weighted"
+    },
+    "scores": {
+      "GLM-4.6": {
+        "aime-2025": 93.9,
+        "gpqa-diamond": 81.0,
+        "livecodebench": 82.8,
+        "hle": 17.2,
+        "hle-tools": 30.4,
+        "browsecomp": 45.1,
+        "swe-bench-verified": 68.0,
+        "terminal-bench": 40.5,
+        "tau2-bench-weighted": 75.9
+      }
+    }
+  },
+  {
+    "id": "zai-glm-5-3-release",
+    "label": "GLM-5.3 official release evaluations",
+    "url": "https://z.ai/blog/glm-5.3",
+    "rawUrl": "https://docs.z.ai/guides/llm/glm-5.3.md",
+    "category": "Official release",
+    "modelAliases": [
+      "GLM-5.3",
+      "GLM-5.3 (max)",
+      "GLM-5.3 (max) [R]",
+      "GLM 5.3",
+      "glm-5-3",
+      "glm-5-3-max"
+    ],
+    "variantScoped": true,
+    "effort": "max",
+    "configurationConfidence": "model-card-default",
+    "addModelIfMissing": true,
+    "modelMetadata": {
+      "model": "GLM-5.3 (max)",
+      "displayName": "GLM-5.3 (max)",
+      "modelKey": "GLM-5.3 (max) [R]",
+      "slug": "glm-5-3-max",
+      "creator": "Z AI",
+      "modelUrl": "https://z.ai/blog/glm-5.3",
+      "isReasoning": true,
+      "inputModalities": [
+        "Text"
+      ],
+      "outputModalities": [
+        "Text"
+      ]
+    },
+    "note": "Z.ai's official GLM-5.3 blog benchmark dataset, cross-checked against the official docs page. GLM-5.3 is published in the Coding Plan before its open-weight Hugging Face release. Versioned benchmark rows remain distinct from older Terminal-Bench, SWE-Marathon, AutomationBench, and GDPval rows.",
+    "columns": {
+      "GLM-5.3": "GLM-5.3"
+    },
+    "rowLabels": {
+      "Terminal-Bench 2.1": "terminal-bench-2-1",
+      "Terminal-Bench 3.0": "terminal-bench-3",
+      "DeepSWE v1.1": "deepswe-v1-1",
+      "NL2Repo": "nl2repo",
+      "ProgramBench (Almost Solved)": "programbench-almost-solved",
+      "FrontierSWE": "frontierswe-dominance",
+      "SWE-Marathon v1.1": "swe-marathon-v1-1",
+      "PostTrainBench": "posttrainbench",
+      "CyberGym": "cybergym",
+      "ExploitGym (2h / 6h)": "exploitgym-2h",
+      "ExploitBench": "exploitbench",
+      "Toolathlon Verified": "toolathlon",
+      "AutomationBench v1.0.6": "automationbench-v1-0-6",
+      "Agents' Last Exam (CLI)": "agents-last-exam-cli",
+      "HLE w/ tools": "hle-tools",
+      "GDPval-AA v2": "gdpval-aa-v2-elo"
+    },
+    "compositeRows": {
+      "exploitgym-2h": [
+        {
+          "benchmarkId": "exploitgym-2h",
+          "component": 0
+        },
+        {
+          "benchmarkId": "exploitgym-6h",
+          "component": 1
+        }
+      ]
+    },
+    "scoreSelections": {
+      "exploitgym-2h": "2-hour budget (first value)",
+      "exploitgym-6h": "6-hour budget (second value)"
+    },
+    "scores": {
+      "GLM-5.3": {
+        "terminal-bench-2-1": 88.2,
+        "terminal-bench-3": 28.3,
+        "deepswe-v1-1": 66.9,
+        "nl2repo": 58.0,
+        "programbench-almost-solved": 19.0,
+        "frontierswe-dominance": 78.1,
+        "swe-marathon-v1-1": 42.5,
+        "posttrainbench": 39.8,
+        "cybergym": 84.5,
+        "exploitgym-2h": 105,
+        "exploitgym-6h": 130,
+        "exploitbench": 54.4,
+        "toolathlon": 73.0,
+        "automationbench-v1-0-6": 48.2,
+        "agents-last-exam-cli": 28.5,
+        "hle-tools": 62.5,
+        "gdpval-aa-v2-elo": 1769
+      }
+    }
+  },
+  {
+    "id": "zai-glm-5-2-card",
+    "label": "Z.ai GLM-5.2 official model card",
+    "url": "https://docs.z.ai/guides/llm/glm-5.2",
+    "rawUrl": "https://huggingface.co/zai-org/GLM-5.2",
+    "category": "Official release",
+    "note": "Z.ai GLM-5.2 official page and model card with long-horizon reasoning, coding, and agentic benchmark table.",
+    "columns": {
+      "GLM-5.2": "GLM-5.2 (max)",
+      "GLM-5.1": "GLM-5.1",
+      "Qwen3.7-Max": "Qwen3.7-Max",
+      "MiniMax M3": "MiniMax-M3",
+      "DeepSeek-V4-Pro": "DeepSeek V4 Pro (Max)",
+      "Claude Opus 4.8": "Claude Opus 4.8",
+      "GPT-5.5": "GPT-5.5",
+      "Gemini 3.1 Pro": "Gemini 3.1 Pro"
+    },
+    "textColumns": [
+      "GLM-5.2",
+      "GLM-5.1",
+      "Qwen3.7-Max",
+      "MiniMax M3",
+      "DeepSeek-V4-Pro",
+      "Claude Opus 4.8",
+      "GPT-5.5",
+      "Gemini 3.1 Pro"
+    ],
+    "rowLabels": {
+      "HLE": "hle",
+      "HLE (w/ Tools)": "hle-tools",
+      "CritPt": "critpt",
+      "AIME 2026": "aime-2026",
+      "HMMT Nov. 2025": "hmmt-2025-nov",
+      "HMMT Feb. 2026": "hmmt-2026-feb",
+      "IMOAnswerBench": "imoanswerbench",
+      "GPQA-Diamond": "gpqa-diamond",
+      "SWE-bench Pro": "swe-bench-pro",
+      "NL2Repo": "nl2repo",
+      "DeepSWE": "deepswe",
+      "ProgramBench": "programbench",
+      "Terminal Bench 2.1 (Terminus-2)": "terminal-bench-2-1",
+      "Terminal Bench 2.1 (Best Reported Harness)": "terminal-bench-2-1",
+      "FrontierSWE (Dominance)": "frontierswe-dominance",
+      "PostTrainBench": "posttrainbench",
+      "SWE-Marathon": "swe-marathon",
+      "MCP-Atlas (Public Set)": "mcp-atlas",
+      "Tool-Decathlon": "toolathlon"
+    },
+    "scores": {
+      "GLM-5.2 (max)": {
+        "hle": 40.5,
+        "hle-tools": 54.7,
+        "critpt": 20.9,
+        "aime-2026": 99.2,
+        "hmmt-2025-nov": 94.4,
+        "hmmt-2026-feb": 92.5,
+        "imoanswerbench": 91.0,
+        "gpqa-diamond": 91.2,
+        "swe-bench-pro": 62.1,
+        "nl2repo": 48.9,
+        "deepswe": 46.2,
+        "programbench": 63.7,
+        "terminal-bench-2-1": 81.0,
+        "frontierswe-dominance": 74.4,
+        "posttrainbench": 34.3,
+        "swe-marathon": 13.0,
+        "mcp-atlas": 76.8,
+        "toolathlon": 48.2
+      }
+    }
+  },
+  {
+    "id": "zai-glm-5-1-card",
+    "label": "Z.ai GLM-5.1 official model card",
+    "url": "https://docs.z.ai/guides/llm/glm-5.1",
+    "rawUrl": "https://docs.z.ai/guides/llm/glm-5.1",
+    "category": "Official release",
+    "note": "Z.ai developer documentation / official release page with GLM-5.1, GLM-5, and GLM-4.7 benchmark table.",
+    "columns": {
+      "GLM-5.1": "GLM-5.1",
+      "GLM-5": "GLM-5",
+      "GLM-4.7": "GLM-4.7"
+    },
+    "rowLabels": {
+      "HLE": "hle",
+      "HLE (w/ Tools)": "hle-tools",
+      "AIME 2026": "aime-2026",
+      "HMMT Feb. 2026": "hmmt-2026-feb",
+      "GPQA-Diamond": "gpqa-diamond",
+      "SWE-Bench Pro": "swe-bench-pro",
+      "SWE-bench Verified": "swe-bench-verified",
+      "SWE-bench Multilingual": "swe-bench-multilingual",
+      "NL2Repo": "nl2repo",
+      "Terminal-Bench 2.0 (Terminus-2)": "terminal-bench-2",
+      "Terminal-Bench 2.0 (Terminus 2)": "terminal-bench-2",
+      "CyberGym": "cybergym",
+      "BrowseComp": "browsecomp",
+      "BrowseComp (w/ Context Manage)": "browsecomp-context",
+      "MCP-Atlas (Public Set)": "mcp-atlas",
+      "Tool-Decathlon": "toolathlon"
+    },
+    "scores": {
+      "GLM-5.1": {
+        "hle": 31.0,
+        "hle-tools": 52.3,
+        "aime-2026": 95.3,
+        "hmmt-2026-feb": 82.6,
+        "gpqa-diamond": 86.2,
+        "swe-bench-pro": 58.4,
+        "nl2repo": 42.7,
+        "terminal-bench-2": 63.5,
+        "cybergym": 68.7,
+        "browsecomp": 68.0,
+        "browsecomp-context": 79.3,
+        "mcp-atlas": 71.8,
+        "toolathlon": 40.7
+      },
+      "GLM-5": {
+        "hle": 30.5,
+        "hle-tools": 50.4,
+        "aime-2026": 95.4,
+        "hmmt-2026-feb": 82.8,
+        "gpqa-diamond": 86.0,
+        "swe-bench-pro": 55.1,
+        "nl2repo": 35.9,
+        "terminal-bench-2": 56.2,
+        "cybergym": 48.3,
+        "browsecomp": 62.0,
+        "browsecomp-context": 75.9,
+        "mcp-atlas": 69.2,
+        "toolathlon": 38.0
+      },
+      "GLM-4.7": {
+        "hle": 24.8,
+        "hle-tools": 42.8,
+        "aime-2026": 92.9,
+        "gpqa-diamond": 85.7,
+        "swe-bench-verified": 73.8,
+        "swe-bench-multilingual": 66.7,
+        "terminal-bench-2": 41.0,
+        "cybergym": 23.5,
+        "browsecomp": 52.0,
+        "browsecomp-context": 67.5,
+        "mcp-atlas": 52.0,
+        "toolathlon": 23.8
+      }
+    }
+  },
+  {
+    "id": "zai-glm-4-5-report",
+    "label": "Z.ai GLM-4.5 official report",
+    "url": "https://z.ai/blog/glm-4.5",
+    "rawUrl": "https://z.ai/blog/glm-4.5",
+    "category": "Official technical report",
+    "note": "Z.ai GLM-4.5 official blog/report covering ARC benchmarks.",
+    "columns": {
+      "GLM-4.5": "GLM-4.5",
+      "GLM-4.5-Air": "GLM-4.5-Air"
+    },
+    "rowLabels": {
+      "MMLU Pro": "mmlu-pro",
+      "MMLU-Pro": "mmlu-pro",
+      "AIME 24": "aime-2024",
+      "SciCode": "scicode",
+      "GPQA": "gpqa-diamond",
+      "HLE": "hle",
+      "LCB": "livecodebench",
+      "SWE-bench Verified": "swe-bench-verified",
+      "Terminal-Bench": "terminal-bench",
+      "TAU-Bench": "tau-bench",
+      "BFCL V3": "bfcl-v3",
+      "BrowseComp": "browsecomp"
+    },
+    "scores": {
+      "GLM-4.5": {
+        "mmlu-pro": 84.6,
+        "aime-2024": 91.0,
+        "scicode": 41.7,
+        "gpqa-diamond": 79.1,
+        "hle": 14.4,
+        "livecodebench": 72.9,
+        "swe-bench-verified": 64.2,
+        "terminal-bench": 37.5,
+        "tau-bench": 70.1,
+        "bfcl-v3": 77.8,
+        "browsecomp": 26.4
+      },
+      "GLM-4.5-Air": {
+        "mmlu-pro": 81.4,
+        "aime-2024": 89.4,
+        "scicode": 37.3,
+        "gpqa-diamond": 75.0,
+        "hle": 10.6,
+        "livecodebench": 70.7,
+        "swe-bench-verified": 57.6,
+        "terminal-bench": 30.0
+      }
+    }
+  },
+  {
+    "id": "google-gemini-3-6-flash-card",
+    "label": "Google DeepMind Gemini 3.6 Flash model card",
+    "url": "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
+    "rawUrl": "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
+    "category": "Official model card",
+    "modelAliases": [
+      "Gemini 3.6 Flash",
+      "Gemini 3.6 Flash [R]",
+      "gemini-3-6-flash"
+    ],
+    "note": "Google DeepMind's July 21, 2026 model card. Only the Gemini 3.6 Flash column is retained from the official comparison table.",
+    "columns": {
+      "Gemini 3.6 Flash": "Gemini 3.6 Flash"
+    },
+    "rowLabels": {
+      "SWE-Bench Pro (Public)": "swe-bench-pro",
+      "DeepSWE v1.1": "deepswe-v1-1",
+      "Terminal-bench 2.1": "terminal-bench-2-1",
+      "MLE-Bench": "mle-bench",
+      "GDPVal-AA v2": "gdpval-aa-elo",
+      "OSWorld-Verified": "osworld-verified",
+      "CharXiv Reasoning": "charxiv-no-tools",
+      "With tools": "charxiv-tools",
+      "GDM-MRCR v2 (8-needle)": "mrcr-v2-128k",
+      "1M (pointwise)": "mrcr-v2-1m"
+    },
+    "scores": {
+      "Gemini 3.6 Flash": {
+        "swe-bench-pro": 58.7,
+        "deepswe-v1-1": 49.0,
+        "terminal-bench-2-1": 78.0,
+        "mle-bench": 63.9,
+        "gdpval-aa-elo": 1421,
+        "osworld-verified": 83.0,
+        "charxiv-no-tools": 85.2,
+        "charxiv-tools": 89.4,
+        "mrcr-v2-128k": 91.8,
+        "mrcr-v2-1m": 54.0
+      }
+    }
+  },
+  {
+    "id": "google-gemini-3-5-flash-lite-card",
+    "label": "Google DeepMind Gemini 3.5 Flash-Lite model card",
+    "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+    "rawUrl": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+    "category": "Official model card",
+    "modelAliases": [
+      "Gemini 3.5 Flash-Lite",
+      "Gemini 3.5 Flash-Lite [R]",
+      "gemini-3-5-flash-lite"
+    ],
+    "note": "Google DeepMind's July 21, 2026 model card. Only the Gemini 3.5 Flash-Lite column is retained from the official comparison table.",
+    "columns": {
+      "Gemini 3.5 Flash-Lite": "Gemini 3.5 Flash-Lite"
+    },
+    "rowLabels": {
+      "SWE-Bench Pro (Public)": "swe-bench-pro",
+      "Terminal-bench 2.1": "terminal-bench-2-1",
+      "MLE-Bench": "mle-bench",
+      "GDPVal-AA v2": "gdpval-aa-elo",
+      "OSWorld-Verified": "osworld-verified",
+      "CharXiv Reasoning": "charxiv-no-tools",
+      "With tools": "charxiv-tools",
+      "GDM-MRCR v2 (8-needle)": "mrcr-v2-128k",
+      "1M (pointwise)": "mrcr-v2-1m"
+    },
+    "scores": {
+      "Gemini 3.5 Flash-Lite": {
+        "swe-bench-pro": 54.2,
+        "terminal-bench-2-1": 54.0,
+        "mle-bench": 39.2,
+        "gdpval-aa-elo": 1140,
+        "osworld-verified": 74.0,
+        "charxiv-no-tools": 74.5,
+        "charxiv-tools": 76.5,
+        "mrcr-v2-128k": 72.2,
+        "mrcr-v2-1m": 21.3
+      }
+    }
+  },
+  {
+    "id": "google-gemini-3-1-pro-card",
+    "label": "Google DeepMind Gemini 3.1 Pro model card",
+    "url": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+    "rawUrl": "https://deepmind.google/models/model-cards/gemini-3-1-pro/",
+    "category": "Official model card",
+    "note": "Google DeepMind model card with cross-model benchmark context and Gemini 3.1 Pro results.",
+    "columns": {
+      "Gemini 3.1 Pro": "Gemini 3.1 Pro",
+      "Gemini 3.1 Pro Preview": "Gemini 3.1 Pro"
+    },
+    "rowLabels": {
+      "ARC-AGI-2": "arc-agi-2",
+      "GPQA Diamond": "gpqa-diamond",
+      "Terminal-Bench 2.0": "terminal-bench-2",
+      "SWE-Bench Verified": "swe-bench-verified",
+      "SWE-Bench Pro (Public)": "swe-bench-pro",
+      "LiveCodeBench Pro": "livecodebench-pro-elo",
+      "SciCode": "scicode",
+      "APEX-Agents": "apex-agents",
+      "GDPval-AA Elo": "gdpval-aa-elo",
+      "Retail": "tau2-bench-retail",
+      "Telecom": "tau2-bench-telecom",
+      "MCP Atlas": "mcp-atlas",
+      "BrowseComp": "browsecomp",
+      "MMMU-Pro": "mmmu-pro",
+      "MMMLU": "mmmlu",
+      "MRCR v2 (8-needle) 128k": "mrcr-v2-128k",
+      "MRCR v2 (8-needle) 1M": "mrcr-v2-1m"
+    },
+    "scores": {
+      "Gemini 3.1 Pro": {
+        "arc-agi-2": 77.1,
+        "gpqa-diamond": 94.3,
+        "terminal-bench-2": 68.5,
+        "swe-bench-verified": 80.6,
+        "swe-bench-pro": 54.2,
+        "livecodebench-pro-elo": 2887,
+        "scicode": 59.0,
+        "apex-agents": 33.5,
+        "gdpval-aa-elo": 1317,
+        "tau2-bench-retail": 90.8,
+        "tau2-bench-telecom": 99.3,
+        "mcp-atlas": 69.2,
+        "browsecomp": 85.9,
+        "mmmu-pro": 80.5,
+        "mmmlu": 92.6,
+        "mrcr-v2-128k": 84.9,
+        "mrcr-v2-1m": 26.3
+      }
+    }
+  },
+  {
+    "id": "google-gemma-4-card",
+    "label": "Google Gemma 4 official model card",
+    "url": "https://ai.google.dev/gemma/docs/core/model_card_4",
+    "rawUrl": "https://ai.google.dev/gemma/docs/core/model_card_4",
+    "category": "Official model card",
+    "note": "Google Gemma model card covering Gemma 4 31B, 26B-A4B, E4B, and E2B instruction-tuned benchmarks.",
+    "columns": {
+      "31B": "Gemma 4 31B",
+      "Gemma 4 31B": "Gemma 4 31B",
+      "26B A4B": "Gemma 4 26B A4B",
+      "Gemma 4 26B A4B": "Gemma 4 26B A4B",
+      "E4B": "Gemma 4 E4B",
+      "Gemma 4 E4B": "Gemma 4 E4B",
+      "E2B": "Gemma 4 E2B",
+      "Gemma 4 E2B": "Gemma 4 E2B"
+    },
+    "rowLabels": {
+      "MMLU Pro": "mmlu-pro",
+      "MMLU-Pro": "mmlu-pro",
+      "GPQA Diamond": "gpqa-diamond",
+      "BigBench Extra Hard": "bigbench-extra-hard",
+      "AIME 2026": "aime-2026",
+      "MMMLU": "mmmlu",
+      "LiveCodeBench v6": "livecodebench",
+      "Codeforces ELO": "codeforces-elo"
+    },
+    "scores": {
+      "Gemma 4 31B": {
+        "mmlu-pro": 85.2,
+        "gpqa-diamond": 84.3,
+        "bigbench-extra-hard": 74.4,
+        "aime-2026": 89.2,
+        "mmmlu": 88.4,
+        "livecodebench": 80.0,
+        "codeforces-elo": 2150
+      },
+      "Gemma 4 26B A4B": {
+        "mmlu-pro": 82.6,
+        "gpqa-diamond": 82.3,
+        "bigbench-extra-hard": 64.8,
+        "aime-2026": 88.3,
+        "mmmlu": 86.3,
+        "livecodebench": 77.1,
+        "codeforces-elo": 1718
+      },
+      "Gemma 4 E4B": {
+        "mmlu-pro": 69.4,
+        "gpqa-diamond": 58.6,
+        "bigbench-extra-hard": 33.1,
+        "aime-2026": 42.5,
+        "mmmlu": 76.6,
+        "livecodebench": 52.0,
+        "codeforces-elo": 940
+      },
+      "Gemma 4 E2B": {
+        "mmlu-pro": 60.0,
+        "gpqa-diamond": 43.4,
+        "bigbench-extra-hard": 21.9,
+        "aime-2026": 37.5,
+        "mmmlu": 67.4,
+        "livecodebench": 44.0
+      }
+    }
+  },
+  {
+    "id": "minimax-m3-release",
+    "label": "MiniMax M3 official release",
+    "url": "https://www.minimax.io/models/text/m3",
+    "rawUrl": "https://www.minimax.io/models/text/m3",
+    "category": "Official release",
+    "note": "MiniMax M3 official model page. Seed rows use text-visible values for BrowseComp and PostTrainBench; other chart-only values are left for parser/OCR follow-up.",
+    "columns": {
+      "MiniMax M3": "MiniMax-M3",
+      "MiniMax-M3": "MiniMax-M3"
+    },
+    "rowLabels": {
+      "BrowseComp": "browsecomp",
+      "PostTrainBench": "posttrainbench"
+    },
+    "scores": {
+      "MiniMax-M3": {
+        "browsecomp": 83.5,
+        "posttrainbench": 37.1
+      }
+    }
+  },
+  {
+    "id": "minimax-m2-7-report",
+    "label": "MiniMax M2.7 technical report",
+    "url": "https://arxiv.org/abs/2605.26494",
+    "rawUrl": "https://arxiv.org/abs/2605.26494",
+    "category": "Official technical report",
+    "note": "MiniMax M2 series technical report with M2.7 headline values across agentic coding, agentic cowork, and reasoning/knowledge. GDPval-AA is omitted from seeds because this dataset's GDPval-AA slot is Elo-based, while the report value is a percentage.",
+    "columns": {
+      "MiniMax-M2.7": "MiniMax-M2.7",
+      "MiniMax M2.7": "MiniMax-M2.7"
+    },
+    "rowLabels": {
+      "SWE-bench Pro": "swe-bench-pro",
+      "SWE-bench Multilingual": "swe-bench-multilingual",
+      "Multi-SWE-bench": "multi-swe-bench",
+      "Terminal-Bench 2.0": "terminal-bench-2",
+      "BrowseComp": "browsecomp",
+      "Toolathlon": "toolathlon",
+      "AIME 2026": "aime-2026",
+      "GPQA-Diamond": "gpqa-diamond"
+    },
+    "scores": {
+      "MiniMax-M2.7": {
+        "swe-bench-pro": 56.2,
+        "swe-bench-multilingual": 76.5,
+        "multi-swe-bench": 52.7,
+        "terminal-bench-2": 57.0,
+        "browsecomp": 77.8,
+        "toolathlon": 46.3,
+        "aime-2026": 94.2,
+        "gpqa-diamond": 89.8
+      }
+    }
+  },
+  {
+    "id": "minimax-m2-5-release",
+    "label": "MiniMax M2.5 official release",
+    "url": "https://www.minimax.io/news/minimax-m25",
+    "rawUrl": "https://www.minimax.io/news/minimax-m25",
+    "category": "Official release",
+    "note": "MiniMax M2.5 release page with official benchmark charts for M2.5 and M2.1 across agentic coding and reasoning evaluations.",
+    "columns": {
+      "MiniMax-M2.5": "MiniMax-M2.5",
+      "MiniMax M2.5": "MiniMax-M2.5",
+      "MiniMax-M2.1": "MiniMax-M2.1",
+      "MiniMax M2.1": "MiniMax-M2.1"
+    },
+    "rowLabels": {
+      "SWE-Bench Verified": "swe-bench-verified",
+      "SWE-Bench Pro": "swe-bench-pro",
+      "Terminal Bench 2": "terminal-bench-2",
+      "Multi-SWE-Bench": "multi-swe-bench",
+      "SWE-Bench Multilingual": "swe-bench-multilingual",
+      "AIME25": "aime-2025",
+      "GPQA-D": "gpqa-diamond",
+      "HLE w/o tools": "hle",
+      "SciCode": "scicode",
+      "IFBench": "ifbench",
+      "AA-LCR": "aa-lcr"
+    },
+    "scores": {
+      "MiniMax-M2.5": {
+        "swe-bench-verified": 80.2,
+        "swe-bench-pro": 55.4,
+        "terminal-bench-2": 51.7,
+        "multi-swe-bench": 51.3,
+        "swe-bench-multilingual": 74.1,
+        "aime-2025": 86.3,
+        "gpqa-diamond": 85.2,
+        "hle": 19.4,
+        "scicode": 44.4,
+        "ifbench": 70.0,
+        "aa-lcr": 69.5
+      },
+      "MiniMax-M2.1": {
+        "swe-bench-verified": 74.0,
+        "swe-bench-pro": 49.7,
+        "terminal-bench-2": 47.9,
+        "multi-swe-bench": 47.2,
+        "swe-bench-multilingual": 71.9,
+        "aime-2025": 83.0,
+        "gpqa-diamond": 83.0,
+        "hle": 22.2,
+        "scicode": 41.0,
+        "ifbench": 70.0,
+        "aa-lcr": 62.0
+      }
+    }
+  },
+  {
+    "id": "minimax-m2-release",
+    "label": "MiniMax M2 official release",
+    "url": "https://www.minimax.io/news/minimax-m2",
+    "rawUrl": "https://www.minimax.io/news/minimax-m2",
+    "category": "Official release",
+    "note": "MiniMax M2 release page with official agentic benchmark charts. Seed rows keep the chart values where the page renders the data as images.",
+    "columns": {
+      "MiniMax-M2": "MiniMax-M2",
+      "MiniMax M2": "MiniMax-M2"
+    },
+    "rowLabels": {
+      "SWE-bench Verified": "swe-bench-verified",
+      "Multi-SWE-Bench": "multi-swe-bench",
+      "Terminal-Bench": "terminal-bench",
+      "BrowseComp": "browsecomp"
+    },
+    "scores": {
+      "MiniMax-M2": {
+        "swe-bench-verified": 69.4,
+        "multi-swe-bench": 36.2,
+        "terminal-bench": 46.3,
+        "browsecomp": 44.0
+      }
+    }
+  },
+  {
+    "id": "minimax-m1-card",
+    "label": "MiniMax M1 official GitHub report",
+    "url": "https://github.com/MiniMax-AI/MiniMax-M1",
+    "rawUrl": "https://github.com/MiniMax-AI/MiniMax-M1",
+    "category": "Official technical report",
+    "note": "MiniMax-AI official GitHub README benchmark table for MiniMax-M1-80K and MiniMax-M1-40K.",
+    "columns": {
+      "MiniMax-M1-80K": "MiniMax M1 80k",
+      "MiniMax-M1-80k": "MiniMax M1 80k",
+      "MiniMax-M1-40K": "MiniMax M1 40k",
+      "MiniMax-M1-40k": "MiniMax M1 40k"
+    },
+    "rowLabels": {
+      "AIME 2024": "aime-2024",
+      "AIME 2025": "aime-2025",
+      "LiveCodeBench": "livecodebench",
+      "FullStackBench": "fullstackbench",
+      "GPQA Diamond": "gpqa-diamond",
+      "HLE": "hle",
+      "MMLU-Pro": "mmlu-pro",
+      "SWE-bench Verified": "swe-bench-verified",
+      "TAU-bench (airline)": "tau-bench-airline",
+      "TAU-bench (retail)": "tau-bench-retail"
+    },
+    "scores": {
+      "MiniMax M1 80k": {
+        "aime-2024": 86.0,
+        "aime-2025": 76.9,
+        "livecodebench": 65.0,
+        "fullstackbench": 68.3,
+        "gpqa-diamond": 70.0,
+        "hle": 8.4,
+        "mmlu-pro": 81.1,
+        "swe-bench-verified": 56.0,
+        "tau-bench-airline": 62.0,
+        "tau-bench-retail": 63.5
+      },
+      "MiniMax M1 40k": {
+        "aime-2024": 83.3,
+        "aime-2025": 74.6,
+        "livecodebench": 62.3,
+        "fullstackbench": 67.6,
+        "gpqa-diamond": 69.2,
+        "hle": 7.2,
+        "mmlu-pro": 80.6,
+        "swe-bench-verified": 55.6,
+        "tau-bench-airline": 60.0,
+        "tau-bench-retail": 67.8
+      }
+    }
+  },
+  {
+    "id": "xiaomi-mimo-v2-5-release",
+    "label": "Xiaomi MiMo-V2.5 official release",
+    "url": "https://platform.xiaomimimo.com/docs/en-US/news/v2.5-open-sourced",
+    "rawUrl": "https://platform.xiaomimimo.com/docs/en-US/news/v2.5-open-sourced",
+    "category": "Official release",
+    "note": "Xiaomi MiMo official release/open-source page. Seed rows retain official benchmark values when the page renders charts as images.",
+    "columns": {
+      "mimo-v2.5-pro": "MiMo-V2.5-Pro",
+      "MiMo-V2.5-Pro": "MiMo-V2.5-Pro"
+    },
+    "rowLabels": {
+      "SWE Bench Resolved": "swe-bench-verified",
+      "SWE-Bench Verified": "swe-bench-verified",
+      "SWE Bench Pro": "swe-bench-pro",
+      "SWE-Bench Pro": "swe-bench-pro",
+      "Terminalbench 2": "terminal-bench-2",
+      "Terminal-Bench 2.0": "terminal-bench-2",
+      "Diamond": "gpqa-diamond",
+      "MMLU Pro": "mmlu-pro",
+      "General": "claw-eval"
+    },
+    "scores": {
+      "MiMo-V2.5-Pro": {
+        "swe-bench-verified": 78.9,
+        "swe-bench-pro": 57.2,
+        "terminal-bench-2": 68.4,
+        "gpqa-diamond": 66.7,
+        "mmlu-pro": 68.5,
+        "claw-eval": 64.0
+      }
+    }
+  },
+  {
+    "id": "sapiens-agnes-2-5-pro-alpha-docs",
+    "label": "Sapiens AI Agnes 2.5 Pro Alpha documentation",
+    "url": "https://agnes-ai.com/doc/agnes-25-pro-alpha",
+    "rawUrl": "https://agnes-ai.com/doc/agnes-25-pro-alpha",
+    "category": "Official provider documentation",
+    "modelAliases": [
+      "Agnes 2.5 Pro Alpha",
+      "Agnes 2.5 Pro Alpha [R]",
+      "agnes-2-5-pro-alpha"
+    ],
+    "note": "Sapiens AI's official Agnes 2.5 Pro Alpha documentation dated July 24, 2026. The page explicitly labels these rows as an Artificial Analysis snapshot rather than first-party evaluations; values are retained at the provider-published precision.",
+    "columns": {
+      "Score": "Agnes 2.5 Pro Alpha"
+    },
+    "rowLabels": {
+      "GPQA": "gpqa-diamond",
+      "SciCode": "scicode",
+      "LCR": "aa-lcr",
+      "Omniscience": "aa-omniscience",
+      "Accuracy": "aa-omniscience-accuracy",
+      "Non-hallucination": "aa-omniscience-non-hallucination",
+      "CritPt": "critpt",
+      "HLE": "hle",
+      "TerminalBench v2.1": "terminal-bench-2-1",
+      "GDPval v2": "gdpval-aa-elo",
+      "Tau3": "tau3-banking"
+    },
+    "scores": {
+      "Agnes 2.5 Pro Alpha": {
+        "gpqa-diamond": 87.6,
+        "scicode": 42.2,
+        "aa-lcr": 63.7,
+        "aa-omniscience": -26.3,
+        "aa-omniscience-accuracy": 32.3,
+        "aa-omniscience-non-hallucination": 13.3,
+        "critpt": 10.9,
+        "hle": 31.9,
+        "terminal-bench-2-1": 67.0,
+        "gdpval-aa-elo": 1170,
+        "tau3-banking": 11.6
+      }
+    }
+  },
+  {
+    "id": "thinking-machines-inkling-small-release",
+    "label": "Thinking Machines Inkling and Inkling-Small official release",
+    "url": "https://thinkingmachines.ai/news/inkling-small/",
+    "rawUrl": "https://thinkingmachines.ai/news/inkling-small/",
+    "category": "Official release",
+    "coverage": "Inkling and Inkling-Small final benchmark table",
+    "modelAliases": [
+      "Inkling",
+      "Inkling [R]",
+      "inkling",
+      "Inkling Small",
+      "Inkling Small [R]",
+      "Inkling-Small",
+      "inkling-small"
+    ],
+    "note": "Thinking Machines' July 30, 2026 Inkling-Small release table. Values use effort=0.99 and temperature=1.0; coding evaluations use a 256K-token trajectory. The release attributes HLE, GPQA, SciCode, GDPval, τ³-Banking, AA Omniscience, MMMU-Pro, and AA-Briefcase to Artificial Analysis; MCP-Atlas to Scale AI; and ARC-AGI-2 to ARC Prize. SWE-bench Verified uses a bash-only harness, while Terminal-Bench 2.1 uses an internal harness that scores known web-search-contaminated solutions as zero. MCP-Atlas retains the public rather than all score. Only the Inkling and Inkling-Small columns are retained, and the final Inkling-Small table supersedes its preview.",
+    "scores": {
+      "Inkling Small": {
+        "swe-bench-verified": 80.2,
+        "swe-bench-pro": 55.9,
+        "terminal-bench-2-1": 64.7,
+        "scicode": 48.7,
+        "gdpval-aa-elo": 1269,
+        "mcp-atlas": 79.6,
+        "tau3-banking": 15.5,
+        "browsecomp-context": 77.4,
+        "toolathlon": 54.4,
+        "aa-briefcase-elo": 917,
+        "gpqa-diamond": 89.5,
+        "hle": 31.6,
+        "hle-tools": 47.8,
+        "aime-2026": 95.5,
+        "hmmt-2026-feb": 90.2,
+        "critpt": 8.3,
+        "arc-agi-2": 40.1,
+        "aa-omniscience": -9.0,
+        "ifbench": 82.2,
+        "mmmu-pro": 74.0,
+        "charxiv-no-tools": 77.4,
+        "charxiv-tools": 81.3
+      },
+      "Inkling": {
+        "swe-bench-verified": 77.6,
+        "swe-bench-pro": 54.3,
+        "terminal-bench-2-1": 63.8,
+        "scicode": 46.1,
+        "gdpval-aa-elo": 1238,
+        "mcp-atlas": 78.8,
+        "tau3-banking": 23.7,
+        "browsecomp-context": 77.1,
+        "toolathlon": 45.5,
+        "aa-briefcase-elo": 839,
+        "gpqa-diamond": 87.2,
+        "hle": 29.7,
+        "hle-tools": 46.0,
+        "aime-2026": 97.1,
+        "hmmt-2026-feb": 86.3,
+        "critpt": 5.4,
+        "arc-agi-2": 36.5,
+        "aa-omniscience": 2.1,
+        "ifbench": 79.8,
+        "mmmu-pro": 73.5,
+        "charxiv-no-tools": 78.1,
+        "charxiv-tools": 82.0
+      }
+    }
+  },
+  {
+    "id": "celeris-celeris-1-benchmarks",
+    "label": "Celeris-1 official benchmark report",
+    "url": "https://celeris.ai/blog-benchmarks.html",
+    "rawUrl": "https://celeris.ai/blog-benchmarks.html",
+    "category": "Official benchmark report",
+    "coverage": "Celeris-1 MMLU-Pro full-test evaluation",
+    "modelAliases": [
+      "Celeris-1",
+      "celeris-1"
+    ],
+    "note": "Celeris' vendor-reported Celeris-1 MMLU-Pro evaluation: full test set across 14 categories, 5-shot chain-of-thought, strict 'the answer is (X)' scoring, a zero reasoning budget, and single-request p50 measurement. The page does not identify a fixed model snapshot or publish raw outputs, so this is not an independently reproduced result.",
+    "scores": {
+      "Celeris-1": {
+        "mmlu-pro": 75.9
+      }
+    }
+  },
+  {
+    "id": "ai9stars-g9v3-3b-card",
+    "label": "AI9Stars G9v3-3B official model card",
+    "url": "https://huggingface.co/ai9stars/G9v3-3B",
+    "rawUrl": "https://huggingface.co/ai9stars/G9v3-3B",
+    "category": "Official model card",
+    "coverage": "G9v3-3B official model-card reference",
+    "scoreStatus": "reference",
+    "modelAliases": [
+      "G9v3-3B",
+      "G9v3-3B [R]",
+      "g9v3-3b"
+    ],
+    "note": "AI9Stars' official Hugging Face model card. It is kept as a reference-only source because no first-party numeric benchmark table was available for reliable mapping during this update."
+  },
+  {
+    "id": "motif-motif-3-beta-hub",
+    "label": "Motif Technologies official model hub",
+    "url": "https://model-hub.motiftech.io/en/",
+    "rawUrl": "https://model-hub.motiftech.io/en/",
+    "category": "Official model hub",
+    "coverage": "Motif 3 (Beta) official provider reference",
+    "scoreStatus": "reference",
+    "modelAliases": [
+      "Motif 3 (Beta)",
+      "Motif 3 (Beta) [R]",
+      "Motif 3 Beta",
+      "Motif-3 Beta",
+      "motif-0714"
+    ],
+    "note": "Motif Technologies' official model hub. The currently published English AI Model and Open API pages expose Motif 2.x materials but no Motif 3 (Beta) benchmark table, so no numeric scores are inferred."
+  },
+  {
+    "id": "cohere-north-mini-code-card",
+    "label": "Cohere North Mini Code model card",
+    "url": "https://docs.cohere.com/docs/north-mini-code-1.0",
+    "rawUrl": "https://docs.cohere.com/docs/north-mini-code-1.0",
+    "category": "Official model card",
+    "coverage": "North Mini Code reference",
+    "scoreStatus": "reference",
+    "modelAliases": [
+      "North Mini Code",
+      "North Mini Code [R]",
+      "north-mini-code",
+      "north-mini-code-1-0"
+    ],
+    "note": "Cohere documentation for North Mini Code: model ID north-mini-code-1-0, 256K context window, 64K max output, Apache 2.0 license, and agentic coding use cases."
+  },
+  {
+    "id": "spacexai-grok-4-5-release",
+    "label": "SpaceXAI Grok 4.5 official release",
+    "url": "https://x.ai/news/grok-4-5",
+    "rawUrl": "https://x.ai/news/grok-4-5",
+    "category": "Official release",
+    "note": "SpaceXAI/xAI Grok 4.5 release page dated July 8, 2026. Seed rows transcribe the five numeric Grok 4.5 results shown in the official benchmark charts; competitor columns, token-use comparisons, and non-numeric rank claims are excluded.",
+    "modelAliases": [
+      "Grok 4.5",
+      "Grok 4.5 (high)",
+      "Grok 4.5 (high) [R]",
+      "grok-4.5",
+      "grok-4-5"
+    ],
+    "columns": {
+      "Grok 4.5": "Grok 4.5"
+    },
+    "rowLabels": {
+      "DeepSWE 1.0": "deepswe",
+      "DeepSWE 1.1": "deepswe-v1-1",
+      "SWE Marathon": "swe-marathon",
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "Terminal-Bench 2.1": "terminal-bench-2-1",
+      "SWE Bench Pro": "swe-bench-pro",
+      "SWE-Bench Pro": "swe-bench-pro"
+    },
+    "scores": {
+      "Grok 4.5": {
+        "deepswe": 62.0,
+        "deepswe-v1-1": 53.0,
+        "swe-marathon": 29.0,
+        "terminal-bench-2-1": 83.3,
+        "swe-bench-pro": 64.7
+      }
+    }
+  },
+  {
+    "id": "xai-grok-4-1-fast-release",
+    "label": "xAI Grok 4.1 Fast official release",
+    "url": "https://x.ai/news/grok-4-1-fast",
+    "rawUrl": "https://x.ai/news/grok-4-1-fast",
+    "category": "Official release",
+    "note": "xAI release page for Grok 4.1 Fast and Agent Tools API with tool-calling and agentic-search benchmark tables.",
+    "columns": {
+      "Grok 4.1 Fast": "Grok 4.1 Fast",
+      "Grok 4.1 Fast Agent Tools API": "Grok 4.1 Fast"
+    },
+    "rowLabels": {
+      "τ²-bench Telecom": "tau2-bench-telecom",
+      "Berkeley Function Calling v4 Benchmark": "bfcl-v4",
+      "Research-Eval Reka": "research-eval-reka",
+      "FRAMES": "frames",
+      "X Browse": "x-browse"
+    },
+    "scores": {
+      "Grok 4.1 Fast": {
+        "tau2-bench-telecom": 100.0,
+        "bfcl-v4": 72.0,
+        "research-eval-reka": 63.9,
+        "frames": 87.6,
+        "x-browse": 56.3
+      }
+    }
+  },
+  {
+    "id": "nvidia-nemotron-3-super-report",
+    "label": "NVIDIA Nemotron 3 Super technical report",
+    "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+    "rawUrl": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+    "category": "Official technical report",
+    "note": "NVIDIA Research technical report for Nemotron 3 Super. Seed rows preserve the BF16 evaluation suite from the published PDF table.",
+    "columns": {
+      "N-3-Super": "NVIDIA Nemotron 3 Super [R]",
+      "Nemotron 3 Super": "NVIDIA Nemotron 3 Super [R]"
+    },
+    "rowLabels": {
+      "MMLU-Pro": "mmlu-pro",
+      "GPQA (no tools)": "gpqa-diamond",
+      "LiveCodeBench (v6 2024-08↔2025-05)": "livecodebench",
+      "SciCode (subtask)": "scicode",
+      "HLE (no tools)": "hle",
+      "Terminal Bench (hard subset)": "terminal-bench-hard",
+      "TauBench V2 Airline": "tau2-bench-airline",
+      "TauBench V2 Retail": "tau2-bench-retail",
+      "TauBench V2 Telecom": "tau2-bench-telecom",
+      "TauBench V2 Average": "tau2-bench-average",
+      "IFBench (prompt)": "ifbench",
+      "Scale AI Multi-Challenge": "multi-challenge",
+      "AA-LCR": "aa-lcr",
+      "RULER 1M": "ruler-1m",
+      "MMLU-ProX": "mmlu-prox"
+    },
+    "scores": {
+      "NVIDIA Nemotron 3 Super [R]": {
+        "mmlu-pro": 83.73,
+        "gpqa-diamond": 79.23,
+        "livecodebench": 78.69,
+        "scicode": 42.05,
+        "hle": 18.26,
+        "terminal-bench-hard": 25.78,
+        "tau2-bench-airline": 56.25,
+        "tau2-bench-retail": 62.83,
+        "tau2-bench-telecom": 64.36,
+        "tau2-bench-average": 61.15,
+        "ifbench": 72.58,
+        "multi-challenge": 55.23,
+        "aa-lcr": 58.31,
+        "ruler-1m": 91.64,
+        "mmlu-prox": 79.35
+      }
+    }
+  },
+  {
+    "id": "nvidia-nemotron-3-nano-report",
+    "label": "NVIDIA Nemotron 3 Nano technical report",
+    "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Nano-Technical-Report.pdf",
+    "rawUrl": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Nano-Technical-Report.pdf",
+    "category": "Official technical report",
+    "note": "NVIDIA Research technical report for Nemotron 3 Nano. Seed rows preserve the BF16 evaluation suite from the published PDF table.",
+    "columns": {
+      "N-3-Nano BF16": "NVIDIA Nemotron 3 Nano [R]",
+      "N-3-Nano": "NVIDIA Nemotron 3 Nano [R]"
+    },
+    "rowLabels": {
+      "MMLU-Pro": "mmlu-pro",
+      "AIME25 (no tools)": "aime-2025",
+      "GPQA (no tools)": "gpqa-diamond",
+      "LiveCodeBench (v6 2024-08↔2025-05)": "livecodebench",
+      "SciCode (subtask)": "scicode",
+      "HLE (no tools)": "hle",
+      "HLE (with tools)": "hle-tools",
+      "TauBench V2 Airline": "tau2-bench-airline",
+      "TauBench V2 Retail": "tau2-bench-retail",
+      "TauBench V2 Telecom": "tau2-bench-telecom",
+      "TauBench V2 Average": "tau2-bench-average",
+      "BFCL v4": "bfcl-v4",
+      "IFBench (prompt)": "ifbench",
+      "AA-LCR": "aa-lcr",
+      "MMLU-ProX": "mmlu-prox"
+    },
+    "scores": {
+      "NVIDIA Nemotron 3 Nano [R]": {
+        "mmlu-pro": 78.3,
+        "aime-2025": 89.06,
+        "gpqa-diamond": 73.04,
+        "livecodebench": 68.25,
+        "scicode": 33.28,
+        "hle": 10.57,
+        "hle-tools": 15.48,
+        "tau2-bench-airline": 48.0,
+        "tau2-bench-retail": 56.91,
+        "tau2-bench-telecom": 42.21,
+        "tau2-bench-average": 49.04,
+        "bfcl-v4": 53.76,
+        "ifbench": 71.51,
+        "aa-lcr": 35.85,
+        "mmlu-prox": 59.5
+      }
+    }
+  },
+  {
+    "id": "nvidia-nemotron-3-ultra-report",
+    "label": "NVIDIA Nemotron 3 Ultra technical report",
+    "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+    "rawUrl": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Ultra-Technical-Report.pdf",
+    "category": "Official technical report",
+    "note": "NVIDIA Research technical report for Nemotron 3 Ultra. The PDF is kept as the official source and seed rows preserve the published benchmark table.",
+    "columns": {
+      "N-3-Ultra": "Nemotron 3 Ultra",
+      "Nemotron 3 Ultra": "Nemotron 3 Ultra"
+    },
+    "rowLabels": {
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "SWE-Bench Verifeid": "swe-bench-verified",
+      "SWE-Bench Verified": "swe-bench-verified",
+      "SWE-Bench Multilingual": "swe-bench-multilingual",
+      "BrowseComp": "browsecomp",
+      "LiveCodeBench (v6)": "livecodebench",
+      "GPQA (no tools)": "gpqa-diamond",
+      "SciCode (subtask)": "scicode",
+      "HLE (no tools)": "hle",
+      "HLE (with tools)": "hle-tools",
+      "MMLU-Pro": "mmlu-pro",
+      "PinchBench": "pinchbench",
+      "TauBench V3 Average": "taubench-v3-average",
+      "IFBench (prompt loose)": "ifbench-prompt-loose",
+      "Multi-Challenge": "multi-challenge",
+      "RULER (1M)": "ruler-1m",
+      "Longbench v2": "longbench-v2-1m",
+      "MMLU-ProX": "mmlu-prox",
+      "WMT24++": "wmt24-plusplus"
+    },
+    "scores": {
+      "Nemotron 3 Ultra": {
+        "terminal-bench-2-1": 56.4,
+        "swe-bench-verified": 71.9,
+        "swe-bench-multilingual": 67.7,
+        "browsecomp": 44.4,
+        "livecodebench": 89.0,
+        "gpqa-diamond": 87.0,
+        "scicode": 44.6,
+        "hle": 26.7,
+        "hle-tools": 37.4,
+        "mmlu-pro": 86.8,
+        "pinchbench": 90.0,
+        "taubench-v3-average": 70.9,
+        "ifbench-prompt-loose": 81.7,
+        "multi-challenge": 63.8,
+        "ruler-1m": 94.7,
+        "longbench-v2-1m": 61.9,
+        "mmlu-prox": 83.0,
+        "wmt24-plusplus": 83.7
+      }
+    }
+  },
+  {
+    "id": "anthropic-claude-fable-5-1-system-card",
+    "label": "Anthropic Claude Fable 5.1 and Mythos 5.1 System Card",
+    "url": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+    "rawUrl": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+    "category": "Official system card",
+    "modelAliases": [
+      "Claude Fable 5.1 (max with fallback)",
+      "claude-fable-5-1"
+    ],
+    "modelMetadata": {
+      "model": "Claude Fable 5.1 (max with fallback)",
+      "displayName": "Claude Fable 5.1",
+      "modelKey": "Claude Fable 5.1 (max with fallback)",
+      "slug": "claude-fable-5-1",
+      "creator": "Anthropic",
+      "releaseDate": "2026-09-01",
+      "modelUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+      "openSourceCategorization": "proprietary"
+    },
+    "variantScoped": true,
+    "effort": "max",
+    "systemScore": true,
+    "fallbackConfigured": true,
+    "productEvidenceEligible": true,
+    "pureModelEligible": false,
+    "note": "September 1, 2026 System Card, Table 8.1.A and sections 8.2, 8.3, 8.6-8.8, 8.14.3. Values are the Fable 5.1 product with production safeguards/fallback, adaptive thinking at max effort; Mythos 5.1 values are excluded. Terminal-Bench 4.0 uses the precise 55.8% from section 8.6 instead of the rounded table value. OSWorld uses the August task release plus subsequent and Anthropic task/grader fixes; partial and strict scores are distinct and cannot be compared with earlier releases. CursorBench 3.2.0 is independently measured by Cursor.",
+    "scores": {
+      "Claude Fable 5.1 (max with fallback)": {
+        "swe-bench-pro": 81.2,
+        "swe-bench-multilingual": 89.1,
+        "swe-bench-multimodal": 54.7,
+        "deepswe-v1-1": 67.4,
+        "terminal-bench-4": 55.8,
+        "terminal-bench-science-0-1": 52.6,
+        "cursorbench-3-2-0": 73.4,
+        "hle": 60.9,
+        "hle-tools": 65.0,
+        "osworld-2-aug2026-anthropic-partial": 77.9,
+        "osworld-2-aug2026-anthropic-strict": 41.7,
+        "gdpval-aa-v2-elo": 1853,
+        "automationbench": 31.4,
+        "arc-agi-1": 97.5,
+        "arc-agi-2": 90.0
+      }
+    }
+  },
+  {
+    "id": "google-gemini-3-8-flash-card",
+    "label": "Google DeepMind Gemini 3.8 Flash model card",
+    "url": "https://deepmind.google/models/model-cards/gemini-3-8-flash/",
+    "rawUrl": "https://deepmind.google/models/model-cards/gemini-3-8-flash/",
+    "category": "Official model card",
+    "modelAliases": [
+      "Gemini 3.8 Flash",
+      "gemini-3-8-flash"
+    ],
+    "modelMetadata": {
+      "model": "Gemini 3.8 Flash (high)",
+      "displayName": "Gemini 3.8 Flash",
+      "modelKey": "Gemini 3.8 Flash (high)",
+      "slug": "gemini-3-8-flash",
+      "creator": "Google",
+      "releaseDate": "2026-09-02",
+      "modelUrl": "https://deepmind.google/models/model-cards/gemini-3-8-flash/",
+      "contextWindowTokens": 1000000,
+      "openSourceCategorization": "proprietary",
+      "inputModalities": [
+        "Text",
+        "Image",
+        "Audio",
+        "Video"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "maxOutputTokens": 65536,
+        "contextNote": "Up to 1M input tokens and 64K output tokens."
+      }
+    },
+    "modelScoreEligible": false,
+    "displayReferenceScores": true,
+    "evidenceEligible": false,
+    "note": "September 2, 2026 official evaluation chart, read together with https://deepmind.google/models/evals-methodology/gemini-3-8-flash/. Only the Gemini 3.8 Flash column is transcribed. The source mixes default API settings, public leaderboard maxima, and third-party measurements, so only DeepSWE (explicitly high thinking) is eligible for an exact configuration. OSWorld is partial credit, maximum over three runs before the August 8 patch. HLE-Verified uses 1,811 items and is separate from original HLE; LVBench's agentic and static values are separate. Pricing shown is introductory through December 31, 2026.",
+    "scores": {
+      "Gemini 3.8 Flash": {
+        "deepswe-v1-1": 73.7,
+        "gdpval-aa-v2-elo": 1545,
+        "finance-agent-v2": 61.4,
+        "legal-agent-benchmark": 10.0,
+        "terminal-bench-2-1": 89.4,
+        "terminal-bench-4": 19.1,
+        "gdp-pdf": 35.0,
+        "charxiv-no-tools": 86.2,
+        "lvbench-agentic": 87.8,
+        "lvbench-static": 87.1,
+        "hle-verified-1811": 54.9,
+        "osworld-2-pre0808-best3-partial": 59.0,
+        "biomysterybench-human-solved": 88.8,
+        "biomysterybench-hard": 56.5,
+        "labbench2": 86.2
+      }
+    },
+    "resultOverrides": {
+      "deepswe-v1-1": {
+        "model": "Gemini 3.8 Flash (high)",
+        "modelAliases": [
+          "Gemini 3.8 Flash (high)",
+          "gemini-3-8-flash"
+        ],
+        "effort": "high",
+        "variantScoped": true,
+        "modelScoreEligible": true,
+        "evidenceEligible": true,
+        "configurationNote": "Self-computed with mini-swe agent and high thinking (methodology, p. 2)."
+      }
+    }
+  },
+  {
+    "id": "google-gemini-3-7-flash-comparison",
+    "label": "Google DeepMind Gemini 3.7 Flash comparison evaluations",
+    "url": "https://deepmind.google/models/model-cards/gemini-3-8-flash/",
+    "rawUrl": "https://deepmind.google/models/model-cards/gemini-3-8-flash/",
+    "category": "Official model card",
+    "modelAliases": [
+      "Gemini 3.7 Flash",
+      "gemini-3-7-flash"
+    ],
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "note": "Gemini 3.7 Flash column in Google's September 2, 2026 comparison chart. Stored as reference evidence because the chart combines unspecified effort settings and public leaderboard maxima. Benchmark versions and the pre-August 8 OSWorld patch/best-of-three protocol remain separate.",
+    "scores": {
+      "Gemini 3.7 Flash": {
+        "deepswe-v1-1": 65.3,
+        "gdpval-aa-v2-elo": 1482,
+        "finance-agent-v2": 59.0,
+        "legal-agent-benchmark": 8.8,
+        "terminal-bench-2-1": 85.8,
+        "terminal-bench-4": 11.2,
+        "gdp-pdf": 34.0,
+        "charxiv-no-tools": 84.5,
+        "lvbench-static": 85.4,
+        "hle-verified-1811": 53.6,
+        "osworld-2-pre0808-best3-partial": 50.6,
+        "biomysterybench-human-solved": 87.1,
+        "biomysterybench-hard": 43.5,
+        "labbench2": 82.1
+      }
+    }
+  },
+  {
+    "id": "ifm-k2-horizon-0-9b-card",
+    "label": "IFM K2-Horizon-0.9B official model card",
+    "url": "https://huggingface.co/IFM/K2-Horizon-0.9B",
+    "rawUrl": "https://huggingface.co/IFM/K2-Horizon-0.9B/raw/main/README.md",
+    "modelId": "IFM/K2-Horizon-0.9B",
+    "organization": "IFM",
+    "category": "Official model card",
+    "modelAliases": [
+      "k2-horizon-0-9b",
+      "K2-Horizon-0.9B"
+    ],
+    "displayReferenceScores": true,
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "exactBenchmarkLabelsOnly": true,
+    "headerRowIndex": 1,
+    "modelMetadata": {
+      "slug": "k2-horizon-0-9b",
+      "contextWindowTokens": 131072,
+      "openSourceCategorization": "permissive",
+      "inputModalities": [
+        "Text"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "license": "Apache-2.0",
+        "parameters": "0.9B"
+      }
+    },
+    "columns": {
+      "K2-Horizon-0.9B": "K2-Horizon-0.9B"
+    },
+    "rowLabels": {
+      "AIME 2025 Competition mathematics": "aime-2025",
+      "AIME 2026 Competition mathematics": "aime-2026",
+      "HMMT Feb 2026 Competition mathematics": "hmmt-2026-feb",
+      "GPQA Diamond Graduate-level science QA": "gpqa-diamond",
+      "HumanEval+ Code generation": "humaneval-plus",
+      "MBPP+ Code generation": "mbpp-plus",
+      "LiveCodeBench v6 Competitive coding": "livecodebench-v6",
+      "BFCL v4 Function calling": "bfcl-v4",
+      "SWE-bench Verified Software engineering": "swe-bench-verified",
+      "HLE Expert-level reasoning": "hle",
+      "Humanity's Last Exam (without tools) Expert-level reasoning": "hle",
+      "SciCode Scientific coding": "scicode",
+      "LCR Long-context reasoning": "aa-lcr",
+      "AA-LCR Long-context reasoning": "aa-lcr",
+      "Terminal-Bench 2.1 Agentic terminal use": "terminal-bench-2-1",
+      "tau3-Banking Agentic tool use": "tau3-banking",
+      "BrowseComp Web browsing": "browsecomp",
+      "CritPt Frontier physics reasoning": "critpt",
+      "AA-Omniscience Accuracy Factual accuracy": "aa-omniscience-accuracy",
+      "AA-Omniscience Non-Hallucination Non-hallucination rate": "aa-omniscience-non-hallucination"
+    },
+    "scores": {
+      "K2-Horizon-0.9B": {
+        "aime-2025": 41.7,
+        "aime-2026": 48.5,
+        "hmmt-2026-feb": 25.8,
+        "gpqa-diamond": 27.3,
+        "humaneval-plus": 79.9,
+        "mbpp-plus": 68.0,
+        "livecodebench-v6": 37.4,
+        "bfcl-v4": 28.0
+      }
+    },
+    "note": "IFM model card checked September 18, 2026; links to https://ifm.ai/blog/k2/. Published owner-column values only. The tables do not establish a per-row reasoning effort, so these are reference scores rather than exact-configuration ranking inputs. BrowseComp uses Discard-all@95k; LCR has no version label. AA-derived rows remain reference evidence and do not replace the AA import."
+  },
+  {
+    "id": "ifm-k2-horizon-3-7b-card",
+    "label": "IFM K2-Horizon-3.7B official model card",
+    "url": "https://huggingface.co/IFM/K2-Horizon-3.7B",
+    "rawUrl": "https://huggingface.co/IFM/K2-Horizon-3.7B/raw/main/README.md",
+    "modelId": "IFM/K2-Horizon-3.7B",
+    "organization": "IFM",
+    "category": "Official model card",
+    "modelAliases": [
+      "k2-horizon-3-7b",
+      "K2-Horizon-3.7B"
+    ],
+    "displayReferenceScores": true,
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "exactBenchmarkLabelsOnly": true,
+    "headerRowIndex": 1,
+    "modelMetadata": {
+      "slug": "k2-horizon-3-7b",
+      "contextWindowTokens": 524288,
+      "openSourceCategorization": "permissive",
+      "inputModalities": [
+        "Text"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "license": "Apache-2.0",
+        "parameters": "3.7B"
+      }
+    },
+    "columns": {
+      "K2-Horizon-3.7B": "K2-Horizon-3.7B"
+    },
+    "rowLabels": {
+      "AIME 2025 Competition mathematics": "aime-2025",
+      "AIME 2026 Competition mathematics": "aime-2026",
+      "HMMT Feb 2026 Competition mathematics": "hmmt-2026-feb",
+      "GPQA Diamond Graduate-level science QA": "gpqa-diamond",
+      "HumanEval+ Code generation": "humaneval-plus",
+      "MBPP+ Code generation": "mbpp-plus",
+      "LiveCodeBench v6 Competitive coding": "livecodebench-v6",
+      "BFCL v4 Function calling": "bfcl-v4",
+      "SWE-bench Verified Software engineering": "swe-bench-verified",
+      "HLE Expert-level reasoning": "hle",
+      "Humanity's Last Exam (without tools) Expert-level reasoning": "hle",
+      "SciCode Scientific coding": "scicode",
+      "LCR Long-context reasoning": "aa-lcr",
+      "AA-LCR Long-context reasoning": "aa-lcr",
+      "Terminal-Bench 2.1 Agentic terminal use": "terminal-bench-2-1",
+      "tau3-Banking Agentic tool use": "tau3-banking",
+      "BrowseComp Web browsing": "browsecomp",
+      "CritPt Frontier physics reasoning": "critpt",
+      "AA-Omniscience Accuracy Factual accuracy": "aa-omniscience-accuracy",
+      "AA-Omniscience Non-Hallucination Non-hallucination rate": "aa-omniscience-non-hallucination"
+    },
+    "scores": {
+      "K2-Horizon-3.7B": {
+        "hmmt-2026-feb": 70.5,
+        "swe-bench-verified": 68.6,
+        "gpqa-diamond": 65.4,
+        "hle": 12.9,
+        "scicode": 25.9,
+        "terminal-bench-2-1": 25.1,
+        "tau3-banking": 17.7,
+        "bfcl-v4": 50.9
+      }
+    },
+    "note": "IFM model card checked September 18, 2026; links to https://ifm.ai/blog/k2/. Published owner-column values only. The tables do not establish a per-row reasoning effort, so these are reference scores rather than exact-configuration ranking inputs. BrowseComp uses Discard-all@95k; LCR has no version label. AA-derived rows remain reference evidence and do not replace the AA import."
+  },
+  {
+    "id": "ifm-k2-horizon-7b-card",
+    "label": "IFM K2-Horizon-7B official model card",
+    "url": "https://huggingface.co/IFM/K2-Horizon-7B",
+    "rawUrl": "https://huggingface.co/IFM/K2-Horizon-7B/raw/main/README.md",
+    "modelId": "IFM/K2-Horizon-7B",
+    "organization": "IFM",
+    "category": "Official model card",
+    "modelAliases": [
+      "k2-horizon-7b",
+      "K2-Horizon-7B"
+    ],
+    "displayReferenceScores": true,
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "exactBenchmarkLabelsOnly": true,
+    "headerRowIndex": 1,
+    "modelMetadata": {
+      "slug": "k2-horizon-7b",
+      "contextWindowTokens": 524288,
+      "openSourceCategorization": "permissive",
+      "inputModalities": [
+        "Text"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "license": "Apache-2.0",
+        "parameters": "7B"
+      }
+    },
+    "columns": {
+      "K2-Horizon-7B": "K2-Horizon-7B"
+    },
+    "rowLabels": {
+      "AIME 2025 Competition mathematics": "aime-2025",
+      "AIME 2026 Competition mathematics": "aime-2026",
+      "HMMT Feb 2026 Competition mathematics": "hmmt-2026-feb",
+      "GPQA Diamond Graduate-level science QA": "gpqa-diamond",
+      "HumanEval+ Code generation": "humaneval-plus",
+      "MBPP+ Code generation": "mbpp-plus",
+      "LiveCodeBench v6 Competitive coding": "livecodebench-v6",
+      "BFCL v4 Function calling": "bfcl-v4",
+      "SWE-bench Verified Software engineering": "swe-bench-verified",
+      "HLE Expert-level reasoning": "hle",
+      "Humanity's Last Exam (without tools) Expert-level reasoning": "hle",
+      "SciCode Scientific coding": "scicode",
+      "LCR Long-context reasoning": "aa-lcr",
+      "AA-LCR Long-context reasoning": "aa-lcr",
+      "Terminal-Bench 2.1 Agentic terminal use": "terminal-bench-2-1",
+      "tau3-Banking Agentic tool use": "tau3-banking",
+      "BrowseComp Web browsing": "browsecomp",
+      "CritPt Frontier physics reasoning": "critpt",
+      "AA-Omniscience Accuracy Factual accuracy": "aa-omniscience-accuracy",
+      "AA-Omniscience Non-Hallucination Non-hallucination rate": "aa-omniscience-non-hallucination"
+    },
+    "scores": {
+      "K2-Horizon-7B": {
+        "hmmt-2026-feb": 73.3,
+        "swe-bench-verified": 70.6,
+        "hle": 18.6,
+        "scicode": 31.6,
+        "aa-lcr": 68.0,
+        "terminal-bench-2-1": 39.1,
+        "tau3-banking": 25.8,
+        "browsecomp": 59.0
+      }
+    },
+    "note": "IFM model card checked September 18, 2026; links to https://ifm.ai/blog/k2/. Published owner-column values only. The tables do not establish a per-row reasoning effort, so these are reference scores rather than exact-configuration ranking inputs. BrowseComp uses Discard-all@95k; LCR has no version label. AA-derived rows remain reference evidence and do not replace the AA import."
+  },
+  {
+    "id": "ifm-k2-horizon-mova-36b-a4b-card",
+    "label": "IFM K2-Horizon-MoVA-36B-A4B official model card",
+    "url": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B",
+    "rawUrl": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B/raw/main/README.md",
+    "modelId": "IFM/K2-Horizon-MoVA-36B-A4B",
+    "organization": "IFM",
+    "category": "Official model card",
+    "modelAliases": [
+      "k2-horizon-mova-36b-a4b",
+      "K2-Horizon-MoVA-36B-A4B"
+    ],
+    "displayReferenceScores": true,
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "exactBenchmarkLabelsOnly": true,
+    "headerRowIndex": 1,
+    "modelMetadata": {
+      "slug": "k2-horizon-mova-36b-a4b",
+      "contextWindowTokens": 524288,
+      "openSourceCategorization": "permissive",
+      "inputModalities": [
+        "Text"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "license": "Apache-2.0",
+        "parameters": "36B total; 4B active"
+      }
+    },
+    "columns": {
+      "K2-Horizon-MoVA-36B-A4B": "K2-Horizon-MoVA-36B-A4B"
+    },
+    "rowLabels": {
+      "AIME 2025 Competition mathematics": "aime-2025",
+      "AIME 2026 Competition mathematics": "aime-2026",
+      "HMMT Feb 2026 Competition mathematics": "hmmt-2026-feb",
+      "GPQA Diamond Graduate-level science QA": "gpqa-diamond",
+      "HumanEval+ Code generation": "humaneval-plus",
+      "MBPP+ Code generation": "mbpp-plus",
+      "LiveCodeBench v6 Competitive coding": "livecodebench-v6",
+      "BFCL v4 Function calling": "bfcl-v4",
+      "SWE-bench Verified Software engineering": "swe-bench-verified",
+      "HLE Expert-level reasoning": "hle",
+      "Humanity's Last Exam (without tools) Expert-level reasoning": "hle",
+      "SciCode Scientific coding": "scicode",
+      "LCR Long-context reasoning": "aa-lcr",
+      "AA-LCR Long-context reasoning": "aa-lcr",
+      "Terminal-Bench 2.1 Agentic terminal use": "terminal-bench-2-1",
+      "tau3-Banking Agentic tool use": "tau3-banking",
+      "BrowseComp Web browsing": "browsecomp",
+      "CritPt Frontier physics reasoning": "critpt",
+      "AA-Omniscience Accuracy Factual accuracy": "aa-omniscience-accuracy",
+      "AA-Omniscience Non-Hallucination Non-hallucination rate": "aa-omniscience-non-hallucination"
+    },
+    "scores": {
+      "K2-Horizon-MoVA-36B-A4B": {
+        "tau3-banking": 26.8,
+        "terminal-bench-2-1": 58.6,
+        "scicode": 38.9,
+        "hle": 25.2,
+        "gpqa-diamond": 80.8,
+        "critpt": 2.1,
+        "aa-lcr": 66.3,
+        "aa-omniscience-accuracy": 18.8,
+        "aa-omniscience-non-hallucination": 69.2
+      }
+    },
+    "note": "IFM model card checked September 18, 2026; links to https://ifm.ai/blog/k2/. Published owner-column values only. The tables do not establish a per-row reasoning effort, so these are reference scores rather than exact-configuration ranking inputs. BrowseComp uses Discard-all@95k; LCR has no version label. AA-derived rows remain reference evidence and do not replace the AA import."
+  },
+  {
+    "id": "inclusionai-ling-3-0-flash-fin-card",
+    "label": "Ant Group Ling-3.0-flash-Fin official model card",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin",
+    "rawUrl": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin/raw/main/README.md",
+    "modelId": "inclusionAI/Ling-3.0-flash-Fin",
+    "organization": "inclusionAI",
+    "category": "Official model card",
+    "modelAliases": [
+      "ling-3-0-flash-fin",
+      "Ling-3.0-flash-Fin"
+    ],
+    "displayReferenceScores": true,
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "modelMetadata": {
+      "slug": "ling-3-0-flash-fin",
+      "contextWindowTokens": 262144,
+      "openSourceCategorization": "permissive",
+      "inputModalities": [
+        "Text"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "license": "MIT",
+        "parameters": "124B total; 5.1B active"
+      }
+    },
+    "scores": {
+      "Ling-3.0-flash-Fin": {
+        "finfirst": 52.85,
+        "finsearchcomp-verified": 77.04,
+        "fincraft": 51.74,
+        "finance-agent-v1-1": 69.19,
+        "finance-agent-v2": 59.81,
+        "apex-agents": 29.17,
+        "spreadsheetbench-v1-claude-code": 86.5,
+        "spreadsheetbench-v2-claude-code": 21.81,
+        "tau3-banking": 41.0
+      }
+    },
+    "note": "Values visually transcribed September 18, 2026 from the owner (blue) bars at https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin/resolve/main/assets/ling-3.0-flash-fin-evaluation.png. The chart says highest reasoning tier without naming the API effort, so scores are reference-only. Finance Agent reports strict-pass means over 10 runs (v1.1) and 20 runs (v2). SpreadsheetBench uses Claude Code 2.1.173, LibreOffice 25.8.7, temperature 0.6, 3-hour limits and 120/300 turns for V1/V2. FinSearchComp Verified uses 145 reviewed answers of 273; tau3-Banking is sourced from AA. Competitor bars are not ingested. Image values require manual review to refresh."
+  },
+  {
+    "id": "xiaomi-mimo-v2-6-pro-card",
+    "label": "Xiaomi MiMo-V2.6-Pro official final evaluations",
+    "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/raw/main/README.md",
+    "modelId": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "organization": "XiaomiMiMo",
+    "category": "Official model card",
+    "modelAliases": [
+      "mimo-v2-6-pro",
+      "MiMo-V2.6-Pro",
+      "MiMo-V2.6 Pro",
+      "XiaomiMiMo/MiMo-V2.6-Pro-RL"
+    ],
+    "variantScoped": true,
+    "configurationConfidence": "model-card-default",
+    "configurationNote": "Final released MiMo-V2.6 model, technical report Table 3 (p. 26), not an intermediate RL checkpoint or the 9B distilled model. No named API effort is asserted; the report's max-effort statement concerns baselines.",
+    "exactBenchmarkLabelsOnly": true,
+    "addModelIfMissing": true,
+    "modelMetadata": {
+      "slug": "mimo-v2-6-pro",
+      "model": "MiMo-V2.6-Pro",
+      "creator": "Xiaomi",
+      "releaseDate": "2026-09-21",
+      "contextWindowTokens": 1000000,
+      "openSourceCategorization": "permissive",
+      "inputModalities": [
+        "Text",
+        "Image",
+        "Audio",
+        "Video"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "license": "MIT",
+        "maxOutputTokens": 128000
+      }
+    },
+    "columns": {
+      "MiMo-V2.6 Pro": "MiMo-V2.6-Pro"
+    },
+    "rowLabels": {
+      "DeepSWE v1.1": "deepswe-v1-1",
+      "ProgramBench": "programbench",
+      "MiMo Code Bench": "mimo-code-bench",
+      "AutomationBench v1.0.6": "automationbench-v1-0-6",
+      "Toolathlon-Verified": "toolathlon-verified",
+      "GDPval-AA 2.1": "gdpval-aa-v2-1-elo",
+      "Agents’ Last Exam": "agents-last-exam",
+      "Terminal Bench 4.0": "terminal-bench-4",
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "OSWorld-Verified": "osworld-verified",
+      "JobBench": "job-bench",
+      "CyberGym": "cybergym-mimo-corrected",
+      "MiMo Cyber Bench": "mimo-cyber-bench",
+      "ExploitGym": "exploitgym",
+      "ExploitBench": "exploitbench",
+      "SEC Bench Pro": "sec-bench-pro",
+      "MiMo VisualCoding": "mimo-visual-coding"
+    },
+    "scores": {
+      "MiMo-V2.6-Pro": {
+        "deepswe-v1-1": 71.9,
+        "programbench": 26.5,
+        "mimo-code-bench": 63.2,
+        "automationbench-v1-0-6": 53.1,
+        "toolathlon-verified": 76.9,
+        "gdpval-aa-v2-1-elo": 1673,
+        "agents-last-exam": 31.6,
+        "terminal-bench-4": 34.9,
+        "terminal-bench-2-1": 89.9,
+        "osworld-verified": 82.0,
+        "job-bench": 62.0,
+        "cybergym-mimo-corrected": 94.0,
+        "mimo-cyber-bench": 80.2,
+        "exploitgym": 17.8,
+        "exploitbench": 47.9,
+        "sec-bench-pro": 66.3,
+        "mimo-visual-coding": 72.3
+      }
+    },
+    "resultOverrides": {
+      "mimo-code-bench": {
+        "evidenceEligible": false,
+        "configurationNote": "Vendor-controlled internal coding benchmark; display as an observation, not independent ranking evidence."
+      },
+      "mimo-cyber-bench": {
+        "evidenceEligible": false,
+        "configurationNote": "Vendor-controlled internal cyber benchmark; not independent ranking evidence."
+      },
+      "mimo-visual-coding": {
+        "evidenceEligible": false,
+        "configurationNote": "Vendor-controlled WebDev/Image2Code agent benchmark; not a general visual accuracy score."
+      },
+      "cybergym-mimo-corrected": {
+        "evidenceEligible": false,
+        "configurationNote": "Report section 5.2 footnote 1: flawed environments corrected using section 4.2.4; not the original CyberGym protocol."
+      },
+      "gdpval-aa-v2-1-elo": {
+        "evidenceEligible": false,
+        "configurationNote": "GDPval-AA v2.1 Elo, as printed in Table 3; not a percentage or an AA Core replacement."
+      }
+    },
+    "note": "Live card checked September 22, 2026 against https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf sections 5.2/5.4 and Table 3, visually reviewed p. 26. Final product scores are separate from training curves and competitor columns. The official release confirms the Pro/Flash product names and API IDs. CyberGym uses corrected environments; internal and Elo metrics remain non-ranking evidence."
+  },
+  {
+    "id": "xiaomi-mimo-v2-6-flash-card",
+    "label": "Xiaomi MiMo-V2.6-Flash official final evaluations",
+    "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL",
+    "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/raw/main/README.md",
+    "modelId": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+    "organization": "XiaomiMiMo",
+    "category": "Official model card",
+    "modelAliases": [
+      "mimo-v2-6-flash",
+      "MiMo-V2.6-Flash",
+      "MiMo-V2.6 Flash",
+      "XiaomiMiMo/MiMo-V2.6-Flash-RL"
+    ],
+    "variantScoped": true,
+    "configurationConfidence": "model-card-default",
+    "configurationNote": "Final released MiMo-V2.6 model, technical report Table 3 (p. 26), not an intermediate RL checkpoint or the 9B distilled model. No named API effort is asserted; the report's max-effort statement concerns baselines.",
+    "exactBenchmarkLabelsOnly": true,
+    "addModelIfMissing": true,
+    "modelMetadata": {
+      "slug": "mimo-v2-6-flash",
+      "model": "MiMo-V2.6-Flash",
+      "creator": "Xiaomi",
+      "releaseDate": "2026-09-21",
+      "contextWindowTokens": 1000000,
+      "openSourceCategorization": "permissive",
+      "inputModalities": [
+        "Text",
+        "Image",
+        "Audio",
+        "Video"
+      ],
+      "outputModalities": [
+        "Text"
+      ],
+      "modelDetails": {
+        "license": "MIT",
+        "maxOutputTokens": 128000
+      }
+    },
+    "columns": {
+      "MiMo-V2.6 Flash": "MiMo-V2.6-Flash"
+    },
+    "rowLabels": {
+      "DeepSWE v1.1": "deepswe-v1-1",
+      "ProgramBench": "programbench",
+      "MiMo Code Bench": "mimo-code-bench",
+      "AutomationBench v1.0.6": "automationbench-v1-0-6",
+      "Toolathlon-Verified": "toolathlon-verified",
+      "GDPval-AA 2.1": "gdpval-aa-v2-1-elo",
+      "Agents’ Last Exam": "agents-last-exam",
+      "Terminal Bench 4.0": "terminal-bench-4",
+      "Terminal Bench 2.1": "terminal-bench-2-1",
+      "OSWorld-Verified": "osworld-verified",
+      "JobBench": "job-bench",
+      "CyberGym": "cybergym-mimo-corrected",
+      "MiMo Cyber Bench": "mimo-cyber-bench",
+      "ExploitGym": "exploitgym",
+      "ExploitBench": "exploitbench",
+      "SEC Bench Pro": "sec-bench-pro",
+      "MiMo VisualCoding": "mimo-visual-coding"
+    },
+    "scores": {
+      "MiMo-V2.6-Flash": {
+        "deepswe-v1-1": 67.9,
+        "programbench": 26.0,
+        "mimo-code-bench": 61.2,
+        "automationbench-v1-0-6": 52.3,
+        "toolathlon-verified": 73.6,
+        "agents-last-exam": 27.6,
+        "terminal-bench-4": 28.8,
+        "terminal-bench-2-1": 87.6,
+        "osworld-verified": 80.8,
+        "job-bench": 61.2,
+        "cybergym-mimo-corrected": 95.1,
+        "mimo-cyber-bench": 77.2,
+        "exploitgym": 6.0,
+        "exploitbench": 25.3,
+        "sec-bench-pro": 47.5,
+        "mimo-visual-coding": 71.5
+      }
+    },
+    "resultOverrides": {
+      "mimo-code-bench": {
+        "evidenceEligible": false,
+        "configurationNote": "Vendor-controlled internal coding benchmark; display as an observation, not independent ranking evidence."
+      },
+      "mimo-cyber-bench": {
+        "evidenceEligible": false,
+        "configurationNote": "Vendor-controlled internal cyber benchmark; not independent ranking evidence."
+      },
+      "mimo-visual-coding": {
+        "evidenceEligible": false,
+        "configurationNote": "Vendor-controlled WebDev/Image2Code agent benchmark; not a general visual accuracy score."
+      },
+      "cybergym-mimo-corrected": {
+        "evidenceEligible": false,
+        "configurationNote": "Report section 5.2 footnote 1: flawed environments corrected using section 4.2.4; not the original CyberGym protocol."
+      },
+      "gdpval-aa-v2-1-elo": {
+        "evidenceEligible": false,
+        "configurationNote": "GDPval-AA v2.1 Elo, as printed in Table 3; not a percentage or an AA Core replacement."
+      }
+    },
+    "note": "Live card checked September 22, 2026 against https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf sections 5.2/5.4 and Table 3, visually reviewed p. 26. Final product scores are separate from training curves and competitor columns. The official release confirms the Pro/Flash product names and API IDs. CyberGym uses corrected environments; internal and Elo metrics remain non-ranking evidence."
+  },
+  {
+    "id": "spacexai-grok-4-7-release",
+    "label": "SpaceXAI Grok 4.7 official release evaluations",
+    "url": "https://x.ai/news/grok-4-7",
+    "rawUrl": "https://x.ai/news/grok-4-7",
+    "category": "Official model release",
+    "modelAliases": [
+      "grok-4-7",
+      "Grok 4.7 (xhigh)",
+      "grok-4-7-high",
+      "Grok 4.7 (high)"
+    ],
+    "variantScoped": true,
+    "effort": "xhigh",
+    "configurationConfidence": "explicit",
+    "parser": "grok-4-7-release",
+    "configurationNote": "September 21 Model Improvements table, Grok 4.7 xhigh column; DeepSWE high-effort exception is bound separately.",
+    "rowLabels": {
+      "CursorBench 4.0": "cursorbench-4",
+      "DeepSWE v1.1": "deepswe-v1-1",
+      "EEBench": "eebench",
+      "AA Briefcase v1.1": "aa-briefcase-v1-1-elo",
+      "Terminal-Bench 4.0": "terminal-bench-4",
+      "Harvey Legal Agent Benchmark": "legal-agent-benchmark",
+      "HealthBench Professional": "healthbench-professional"
+    },
+    "scores": {
+      "Grok 4.7 (xhigh)": {
+        "cursorbench-4": 46.3,
+        "deepswe-v1-1": 71.0,
+        "eebench": 64.0,
+        "aa-briefcase-v1-1-elo": 1657,
+        "terminal-bench-4": 37.6,
+        "legal-agent-benchmark": 19.6,
+        "healthbench-professional": 56.7,
+        "gdpval-grok-4-7-elo": 1695
+      }
+    },
+    "resultOverrides": {
+      "deepswe-v1-1": {
+        "model": "Grok 4.7 (high)",
+        "modelAliases": [
+          "grok-4-7-high",
+          "Grok 4.7 (high)"
+        ],
+        "effort": "high",
+        "configurationNote": "The 71.0% cell is starred; the release explicitly says '* high effort'. It does not belong to xhigh."
+      },
+      "gdpval-grok-4-7-elo": {
+        "evidenceEligible": false,
+        "configurationNote": "GDPval chart labels Grok 4.7 (xhigh) 1695 Elo; evaluation version is unspecified. Never merge into versioned GDPval-AA or a percent score."
+      },
+      "aa-briefcase-v1-1-elo": {
+        "evidenceEligible": false,
+        "configurationNote": "AA Briefcase v1.1 raw Elo as reported by the vendor; distinct from AA's normalized snapshot."
+      }
+    },
+    "note": "Official September 21 release, checked September 23. Seven table observations plus the labelled GDPval chart; Terminal-Bench 4.0 now reads 37.6% in the live table. DeepSWE is high effort, other table rows xhigh. Safety percentages with different denominators and competitor scores are excluded. Public API supports low/medium/high/xhigh, with high default; default is not substituted for the published xhigh configuration."
+  },
+  {
+    "id": "aa-grok-4-7-grok-build-coding-agent",
+    "label": "Artificial Analysis Grok 4.7 with Grok Build coding-agent evaluation",
+    "url": "https://artificialanalysis.ai/articles/benchmarking-grok-4-7",
+    "rawUrl": "https://artificialanalysis.ai/articles/benchmarking-grok-4-7",
+    "category": "Independent coding-agent evaluation",
+    "modelAliases": [
+      "grok-4-7",
+      "Grok 4.7 (xhigh)"
+    ],
+    "verifiedSeedAt": "2026-09-23",
+    "variantScoped": true,
+    "effort": "xhigh",
+    "configurationConfidence": "explicit",
+    "configurationNote": "Grok 4.7 (xhigh) inside the Grok Build first-party coding-agent harness; not a bare-model run or AA Core.",
+    "displayReferenceScores": true,
+    "modelScoreEligible": false,
+    "evidenceEligible": false,
+    "systemScore": true,
+    "pureModelEligible": false,
+    "scores": {
+      "Grok 4.7 (xhigh)": {
+        "grok-build-aa-coding-agent-index": 56,
+        "grok-build-deepswe-v1-1": 73,
+        "grok-build-terminal-bench-4": 33,
+        "grok-build-swe-atlas-qna": 63
+      }
+    },
+    "note": "Artificial Analysis September 21 article, checked September 23. Coding Agent Index 56 and its three published component scores (DeepSWE v1.1 73%, Terminal-Bench 4.0 33%, SWE-Atlas-QnA 63%) use Grok Build. Reference display only; no AIndex evidence or bare-model substitution."
+  }
+]

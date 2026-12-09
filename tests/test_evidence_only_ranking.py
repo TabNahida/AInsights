@@ -703,7 +703,7 @@ class MultiMethodEvidenceRankingTests(unittest.TestCase):
             row["model"]: row for row in self.result["source_coverage"]
         }
         expected = {
-            "Claude Fable 5 (with fallback)": (14, 7),
+            "Claude Fable 5": (14, 7),
             "Claude Opus 5 (max)": (7, 5),
             "DeepSeek V4 Flash 0731 (max)": (7, 2),
             "GPT-5.6 Sol (max)": (37, 6),

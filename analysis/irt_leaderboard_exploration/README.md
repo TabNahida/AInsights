@@ -4,11 +4,11 @@
 
 | 领域 | Core 项目 | 权重 |
 | --- | --- | ---: |
-| 编程 | Terminal-Bench v4.0、SciCode | 12% |
-| Agent／工具工作 | AutomationBench-AA、τ³-Banking | 9% |
-| 高难推理 | CritPt | 22% |
-| 知识／科学 | AA-Omniscience Accuracy、GDP.pdf | 37% |
-| 指令／上下文 | AA-LCR v1.1 | 20% |
+| 编程 | Terminal-Bench v4.0、SciCode | 24% |
+| Agent／工具工作 | AutomationBench-AA、τ³-Banking | 24% |
+| 高难推理 | CritPt | 27% |
+| 知识／科学 | AA-Omniscience Accuracy、GDP.pdf | 16% |
+| 指令／上下文 | AA-LCR v1.1 | 9% |
 
 单 Core 占本领域基础分 100%，双 Core 各占 50%。缺项的份额不重新分配、贡献为零，原始观测仍保持缺失；观测到的零分有效。任一领域 Core 全缺，或累计缺少至少 4 个已配置 Core 项目，即不排名。先按 variantPriority 降序、slug 升序选定系列代表，再判断准入；不能通过改选配置或跨配置借分补齐。
 

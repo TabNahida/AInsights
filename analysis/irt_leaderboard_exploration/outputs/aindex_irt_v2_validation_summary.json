@@ -1,0 +1,2044 @@
+{
+  "method_id": "aindex_irt_v2",
+  "candidate_id": "irt_v2_2pl_fresh60",
+  "policy_version": "aindex-irt-v2-2pl-fresh60-2026-12-09",
+  "calibration_population_size": 542,
+  "freshness_reference_date": "2026-12-08",
+  "freshness_cutoff_date": "2026-10-09",
+  "exact_reuses_deduplicated_calibration": true,
+  "variant_group": {
+    "ranking_grain": "variant_group",
+    "row_count": 433,
+    "unique_slugs": 433,
+    "unique_variant_groups": 433,
+    "max_final_score_identity_error": 0.0,
+    "passed": true,
+    "failures": []
+  },
+  "exact_config": {
+    "ranking_grain": "exact_config",
+    "row_count": 664,
+    "unique_slugs": 664,
+    "unique_variant_groups": 433,
+    "max_final_score_identity_error": 0.0,
+    "passed": true,
+    "failures": []
+  },
+  "eligibility": {
+    "variant_group": {
+      "requested_count": 542,
+      "eligible_count": 433,
+      "excluded_count": 109,
+      "excluded_models": [
+        {
+          "slug": "astra-for-law-6-2",
+          "missing_boards": [
+            "coding",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "qwen-2-5-max",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-5-4-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "gpt-5-5-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "QwQ-32B-Preview",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "arctic-instruct",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "claude-2",
+          "missing_boards": [
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "claude-21",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "claude-3-opus",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "claude-3-sonnet",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "claude-35-sonnet",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "claude-35-sonnet-june-24",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "claude-instant",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "cogito-v2-1-reasoning",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 8
+        },
+        {
+          "slug": "command-r-03-2024",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "command-r-plus-04-2024",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "dbrx",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deepseek-coder-v2",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "deepseek-coder-v2-lite",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deepseek-llm-67b-chat",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "deepseek-r1-distill-llama-8b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "hard-reasoning"
+          ],
+          "observed_families": 4
+        },
+        {
+          "slug": "deepseek-r1-distill-qwen-1-5b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "deepseek-r1-distill-qwen-14b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "deepseek-r1-distill-qwen-32b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "deepseek-v2",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "deepseek-v2-5",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "deepseek-v2-5-sep-2024",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "g9v3-3b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 6
+        },
+        {
+          "slug": "gemini-1-0-pro",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-1-0-ultra",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gemini-1-5-flash",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-1-5-flash-8b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-1-5-flash-may-2024",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-1-5-pro",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-1-5-pro-may-2024",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-0-flash-experimental",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-0-flash-lite-001",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-0-flash-lite-preview",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-0-flash-thinking-exp-0121",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-0-flash-thinking-exp-1219",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gemini-2-0-pro-experimental-02-05",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-5-flash-reasoning-04-2025",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-5-pro-03-25",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-5-pro-05-06",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-3-deep-think",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "gemma-3n-e4b-preview-0520",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-3-5-turbo-0613",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gpt-35-turbo",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "gpt-4",
+          "missing_boards": [
+            "coding",
+            "hard-reasoning"
+          ],
+          "observed_families": 4
+        },
+        {
+          "slug": "gpt-4-5",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gpt-4-turbo",
+          "missing_boards": [
+            "agentic-tool-work",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "gpt-4o-2024-05-13",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-4o-chatgpt",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-4o-chatgpt-03-25",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-4o-mini-realtime-dec-2024",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gpt-4o-realtime-dec-2024",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gpt-6-sol-daybreak-blue",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "grok-1",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "grok-2-1212",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "grok-3-reasoning",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "grok-beta",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "hermes-3-llama-3-1-70b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "jamba-1-5-large",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "jamba-1-5-mini",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "jamba-1-6-large",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "jamba-1-6-mini",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "lfm-40b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "lingsante-3-1-flash",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "llama-2-chat-13b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "llama-2-chat-70b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "llama-2-chat-7b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "llama-3-2-instruct-90b-vision",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "llama-65b",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "mistral-8x22b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "mistral-large",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "mistral-saba",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "mistral-small",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "mistral-small-2402",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "mixtral-8x7b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "nemotron-3-5-bolt-e4b-4gb",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "nemotron-3-5-bolt-e4b-q4km-64k",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "o1-mini",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "o1-preview",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "o1-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "o3-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "openchat-35",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "palm-2",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "phi-4-multimodal",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen-chat-14b",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "qwen-chat-72b",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "qwen-turbo",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen1.5-110b-chat",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "qwen2-5-coder-32b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen2-5-coder-7b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen2-72b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen2.5-32b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwq-32b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "r1-1776",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "reka-flash",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "solar-mini",
+          "missing_boards": [
+            "coding",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "solar-pro-2-preview-reasoning",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "sonar",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "sonar-pro",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "sonar-reasoning",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "sonar-reasoning-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "tulu3-405b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "mistral-medium",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deephermes-3-llama-3-1-8b-preview",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deephermes-3-mistral-24b-preview",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        }
+      ]
+    },
+    "exact_config": {
+      "requested_count": 782,
+      "eligible_count": 664,
+      "excluded_count": 118,
+      "excluded_models": [
+        {
+          "slug": "gpt-35-turbo",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "gemini-2-0-flash-thinking-exp-0121",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen2-5-coder-32b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "sonar-reasoning",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "gemini-2-5-pro-05-06",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "o1-preview",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "nemotron-3-5-bolt-e4b-q4km-64k",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "claude-35-sonnet",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deepseek-r1-distill-llama-8b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "hard-reasoning"
+          ],
+          "observed_families": 4
+        },
+        {
+          "slug": "lfm-40b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-1-5-pro-may-2024",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "dbrx",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen2.5-32b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "hermes-3-llama-3-1-70b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "sonar-reasoning-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "mistral-medium",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "grok-2-1212",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-1-5-pro",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-1-0-ultra",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "phi-4-multimodal",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deepseek-v2",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "o3-mini",
+          "missing_boards": [
+            "instruction-context"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "g9v3-3b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 6
+        },
+        {
+          "slug": "lingsante-3-1-flash",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "sonar-pro",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen-turbo",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "exaone-4-5-33b-non-reasoning",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "mistral-small-2402",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-0-flash-lite-preview",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "mixtral-8x7b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen-chat-72b",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gemini-1-5-flash",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "solar-pro-2-preview",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-4o-mini-realtime-dec-2024",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "deepseek-r1-distill-qwen-1-5b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "grok-1",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "claude-4-opus",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 4
+        },
+        {
+          "slug": "palm-2",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "jamba-1-5-mini",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-5-flash-04-2025",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-4o-chatgpt-03-25",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "astra-for-law-6-2",
+          "missing_boards": [
+            "coding",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "llama-2-chat-70b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-5-4-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "gpt-4-5",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "mistral-large",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "sonar",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "nemotron-3-5-bolt-e4b-4gb",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "gemini-2-5-pro-03-25",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-5-flash-reasoning-04-2025",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-4",
+          "missing_boards": [
+            "coding",
+            "hard-reasoning"
+          ],
+          "observed_families": 4
+        },
+        {
+          "slug": "llama-2-chat-13b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "command-r-plus-04-2024",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen2-72b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-4-turbo",
+          "missing_boards": [
+            "agentic-tool-work",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "deepseek-llm-67b-chat",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "claude-3-opus",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "mistral-saba",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "gemini-2-0-flash-lite-001",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "mistral-small",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "claude-instant",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "QwQ-32B-Preview",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deepseek-v2-5-sep-2024",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gpt-3-5-turbo-0613",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gemini-1-0-pro",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "solar-pro-2-preview-reasoning",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deepseek-coder-v2",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "jamba-1-6-large",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-6-sol-daybreak-blue",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gemini-1-5-flash-8b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "r1-1776",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "llama-3-2-instruct-90b-vision",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "claude-21",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "grok-beta",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-3-deep-think",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "deephermes-3-mistral-24b-preview",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "reka-flash",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "command-r-03-2024",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-1-5-flash-may-2024",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "claude-35-sonnet-june-24",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "deepseek-r1-distill-qwen-14b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "claude-3-sonnet",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "arctic-instruct",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gpt-4o-chatgpt",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "jamba-1-5-large",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "o1-mini",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deephermes-3-llama-3-1-8b-preview",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen-2-5-max",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deepseek-v2-5",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "gemma-3n-e4b-preview-0520",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen3-32b-instruct",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "qwen-chat-14b",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "llama-3-3-nemotron-super-49b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 8
+        },
+        {
+          "slug": "gemini-2-0-pro-experimental-02-05",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "deepseek-coder-v2-lite",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "o3-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "mistral-8x22b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwq-32b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "qwen1.5-110b-chat",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "solar-mini",
+          "missing_boards": [
+            "coding",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "claude-2",
+          "missing_boards": [
+            "agentic-tool-work",
+            "hard-reasoning",
+            "instruction-context"
+          ],
+          "observed_families": 2
+        },
+        {
+          "slug": "deepseek-r1-distill-qwen-32b",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 5
+        },
+        {
+          "slug": "gemini-2-0-flash-thinking-exp-1219",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gpt-4o-realtime-dec-2024",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "gpt-5-5-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 1
+        },
+        {
+          "slug": "qwen2-5-coder-7b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "qwen3-4b-instruct",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "o1-pro",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "jamba-1-6-mini",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gpt-4o-2024-05-13",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "cogito-v2-1-reasoning",
+          "missing_boards": [
+            "agentic-tool-work"
+          ],
+          "observed_families": 8
+        },
+        {
+          "slug": "grok-3-reasoning",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "openchat-35",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "claude-4-1-opus",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "tulu3-405b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "gemini-2-0-flash-experimental",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        },
+        {
+          "slug": "llama-65b",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "llama-2-chat-7b",
+          "missing_boards": [
+            "agentic-tool-work",
+            "instruction-context"
+          ],
+          "observed_families": 3
+        }
+      ]
+    }
+  },
+  "passed": true
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-10T00:39:48+00:00",
+  "generatedAt": "2026-12-09T05:29:41+00:00",
   "sources": [
     {
       "id": "openai-gpt-5-5",
@@ -797,7 +797,7 @@
       "url": "https://ai.google.dev/gemma/docs/core/model_card_4",
       "rawUrl": "https://ai.google.dev/gemma/docs/core/model_card_4",
       "category": "Official model card",
-      "collectionStatus": "stale-retained; refresh blocked: HTTPError",
+      "collectionStatus": "refreshed",
       "note": "Google Gemma model card covering Gemma 4 31B, 26B-A4B, E4B, and E2B instruction-tuned benchmarks."
     },
     {
@@ -1347,7 +1347,7 @@
       "url": "https://x.ai/news/grok-4-7",
       "rawUrl": "https://x.ai/news/grok-4-7",
       "category": "Official model release",
-      "collectionStatus": "refreshed",
+      "collectionStatus": "stale-retained; refresh blocked: ValueError",
       "note": "Official September 21 release, checked September 23. Seven table observations plus the labelled GDPval chart; Terminal-Bench 4.0 now reads 37.6% in the live table. DeepSWE is high effort, other table rows xhigh. Safety percentages with different denominators and competitor scores are excluded. Public API supports low/medium/high/xhigh, with high default; default is not substituted for the published xhigh configuration.",
       "modelAliases": [
         "grok-4-7",
@@ -1563,6 +1563,67 @@
         "creator": "Alibaba",
         "modelUrl": "https://qwen.ai/blog?id=qwen3.7-plus",
         "releaseDate": "2026-06-01"
+      }
+    },
+    {
+      "id": "official-qwen-qwen4-max-page",
+      "label": "Qwen4 Max automatically discovered official release",
+      "url": "https://qwen.ai/blog?id=qwen4-max",
+      "rawUrl": "https://qwen.ai/api/v2/article/retrieval?language=en-US&path=qwen4-max&type=qwen_ai",
+      "category": "Official release",
+      "collectionStatus": "reference-only; no parseable benchmark table found",
+      "note": "Automatically discovered from a pinned first-party vendor index. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
+      "scoreStatus": "reference",
+      "modelAliases": [
+        "Qwen4 Max",
+        "Qwen4-Max",
+        "qwen4-max"
+      ],
+      "variantScoped": true,
+      "exactBenchmarkLabelsOnly": true,
+      "configurationConfidence": "release-page-default",
+      "autoDiscoveredVendorPage": true,
+      "vendor": "qwen",
+      "discoverySourceKey": "qwen-article-json",
+      "addModelIfMissing": true,
+      "modelMetadata": {
+        "model": "Qwen4 Max",
+        "displayName": "Qwen4 Max",
+        "modelKey": "Qwen4 Max",
+        "slug": "qwen4-max",
+        "creator": "Alibaba",
+        "modelUrl": "https://qwen.ai/blog?id=qwen4-max",
+        "releaseDate": "2026-11-16"
+      }
+    },
+    {
+      "id": "official-glm-glm-5-4-page",
+      "label": "GLM 5.4 automatically discovered official release",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "rawUrl": "https://docs.z.ai/guides/llm/glm-5.4.md",
+      "category": "Official release",
+      "collectionStatus": "reference-only; no parseable benchmark table found",
+      "note": "Automatically discovered from a pinned first-party vendor index. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
+      "scoreStatus": "reference",
+      "modelAliases": [
+        "GLM 5.4",
+        "GLM-5.4",
+        "glm-5-4"
+      ],
+      "variantScoped": true,
+      "exactBenchmarkLabelsOnly": true,
+      "configurationConfidence": "release-page-default",
+      "autoDiscoveredVendorPage": true,
+      "vendor": "glm",
+      "discoverySourceKey": "glm-docs-llms",
+      "addModelIfMissing": true,
+      "modelMetadata": {
+        "model": "GLM 5.4",
+        "displayName": "GLM 5.4",
+        "modelKey": "GLM 5.4",
+        "slug": "glm-5-4",
+        "creator": "Z AI",
+        "modelUrl": "https://docs.z.ai/guides/llm/glm-5.4"
       }
     },
     {
@@ -1866,10 +1927,40 @@
       }
     },
     {
+      "id": "official-deepseek-news261017-page",
+      "label": "DeepSeek V4.1 Flash 1017 automatically discovered official release",
+      "url": "https://api-docs.deepseek.com/news/news261017",
+      "rawUrl": "https://api-docs.deepseek.com/news/news261017",
+      "category": "Official release",
+      "collectionStatus": "reference-only; no parseable benchmark table found",
+      "note": "Automatically discovered from a pinned first-party vendor index. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
+      "scoreStatus": "reference",
+      "modelAliases": [
+        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek-V4.1-Flash-1017",
+        "deepseek-v4-1-flash-1017"
+      ],
+      "variantScoped": true,
+      "exactBenchmarkLabelsOnly": true,
+      "configurationConfidence": "release-page-default",
+      "autoDiscoveredVendorPage": true,
+      "vendor": "deepseek",
+      "discoverySourceKey": "deepseek-api-docs-sitemap",
+      "addModelIfMissing": true,
+      "modelMetadata": {
+        "model": "DeepSeek V4.1 Flash 1017",
+        "displayName": "DeepSeek V4.1 Flash 1017",
+        "modelKey": "DeepSeek V4.1 Flash 1017",
+        "slug": "deepseek-v4-1-flash-1017",
+        "creator": "DeepSeek",
+        "modelUrl": "https://api-docs.deepseek.com/news/news261017"
+      }
+    },
+    {
       "id": "hf-xiaomimimo-mimo-v2-6-flash-mopd-card",
       "label": "MiMo-V2.6-Flash-MOPD official model card",
       "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
-      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/raw/b12f5573350bb1704513fcf119fca48e498b0423/README.md",
+      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/raw/a4e75e0c97f418be3bca40d6371c3a09638c0b94/README.md",
       "category": "Official model card",
       "collectionStatus": "reference-only; no parseable benchmark table found",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
@@ -1886,9 +1977,10 @@
       "modelId": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
       "organization": "XiaomiMiMo",
       "createdAt": "2026-09-27T04:01:00.000Z",
-      "lastModified": "2026-10-09T06:30:44.000Z",
-      "revision": "b12f5573350bb1704513fcf119fca48e498b0423",
+      "lastModified": "2026-11-27T12:01:17.000Z",
+      "revision": "a4e75e0c97f418be3bca40d6371c3a09638c0b94",
       "tags": [
+        "eval-results",
         "license:mit"
       ],
       "autoDiscovered": true
@@ -1897,7 +1989,7 @@
       "id": "hf-xiaomimimo-mimo-v2-6-pro-mopd-card",
       "label": "MiMo-V2.6-Pro-MOPD official model card",
       "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD",
-      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD/raw/6a7f202e8dbd0e57b3fe1da03917d08d75abc4b8/README.md",
+      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD/raw/e94b6b4e3b4fb80f7093c87a4c4e26b093dfc66a/README.md",
       "category": "Official model card",
       "collectionStatus": "reference-only; no parseable benchmark table found",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
@@ -1914,9 +2006,10 @@
       "modelId": "XiaomiMiMo/MiMo-V2.6-Pro-MOPD",
       "organization": "XiaomiMiMo",
       "createdAt": "2026-09-27T03:58:00.000Z",
-      "lastModified": "2026-10-09T06:30:36.000Z",
-      "revision": "6a7f202e8dbd0e57b3fe1da03917d08d75abc4b8",
+      "lastModified": "2026-11-27T12:01:30.000Z",
+      "revision": "e94b6b4e3b4fb80f7093c87a4c4e26b093dfc66a",
       "tags": [
+        "eval-results",
         "license:mit"
       ],
       "autoDiscovered": true
@@ -1925,7 +2018,7 @@
       "id": "hf-xiaomimimo-mimo-v2-5-dflash-card",
       "label": "MiMo-V2.5-DFlash official model card",
       "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-DFlash",
-      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-DFlash/raw/1f58446181abcaa01030fdbde835fbd38ae9a2b1/README.md",
+      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-DFlash/raw/eb914fda2caab9e104ab49a80b449bd178bc9e92/README.md",
       "category": "Official model card",
       "collectionStatus": "reference-only; no parseable benchmark table found",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
@@ -1942,8 +2035,8 @@
       "modelId": "XiaomiMiMo/MiMo-V2.5-DFlash",
       "organization": "XiaomiMiMo",
       "createdAt": "2026-07-03T11:18:28.000Z",
-      "lastModified": "2026-07-04T03:19:50.000Z",
-      "revision": "1f58446181abcaa01030fdbde835fbd38ae9a2b1",
+      "lastModified": "2026-11-27T12:00:43.000Z",
+      "revision": "eb914fda2caab9e104ab49a80b449bd178bc9e92",
       "tags": [
         "license:mit"
       ],
@@ -1953,7 +2046,7 @@
       "id": "hf-xiaomimimo-mimo-v2-5-card",
       "label": "MiMo-V2.5 official model card",
       "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5",
-      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5/raw/63651580ca774f8504f676040460aed3e1244ac1/README.md",
+      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5/raw/e810e497e21470fcaa726f403ecbf2c369cddb13/README.md",
       "category": "Official model card",
       "collectionStatus": "reference-only; no parseable benchmark table found",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
@@ -1970,8 +2063,8 @@
       "modelId": "XiaomiMiMo/MiMo-V2.5",
       "organization": "XiaomiMiMo",
       "createdAt": "2026-04-27T13:37:38.000Z",
-      "lastModified": "2026-07-09T04:23:16.000Z",
-      "revision": "63651580ca774f8504f676040460aed3e1244ac1",
+      "lastModified": "2026-11-27T12:01:08.000Z",
+      "revision": "e810e497e21470fcaa726f403ecbf2c369cddb13",
       "tags": [
         "eval-results",
         "license:mit"
@@ -1982,7 +2075,7 @@
       "id": "hf-xiaomimimo-mimo-v2-flash-card",
       "label": "MiMo-V2-Flash official model card",
       "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
-      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/raw/1afd314a2406c282e0956375c34a676501c78649/README.md",
+      "rawUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/raw/7bcd25152243a37043045e8196144c8b65e11494/README.md",
       "category": "Official model card",
       "collectionStatus": "refreshed",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
@@ -1999,8 +2092,8 @@
       "modelId": "XiaomiMiMo/MiMo-V2-Flash",
       "organization": "XiaomiMiMo",
       "createdAt": "2025-12-16T08:47:02.000Z",
-      "lastModified": "2026-07-09T04:25:07.000Z",
-      "revision": "1afd314a2406c282e0956375c34a676501c78649",
+      "lastModified": "2026-11-27T12:00:27.000Z",
+      "revision": "7bcd25152243a37043045e8196144c8b65e11494",
       "tags": [
         "eval-results",
         "license:mit"
@@ -2008,10 +2101,40 @@
       "autoDiscovered": true
     },
     {
+      "id": "hf-qwen-qwen4-35b-a3b-card",
+      "label": "Qwen4 35B-A3B official model card",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "rawUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+      "category": "Official model card",
+      "collectionStatus": "reference-only; no parseable benchmark table found",
+      "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
+      "scoreStatus": "reference",
+      "modelAliases": [
+        "Qwen4 35B-A3B",
+        "Qwen4-35B-A3B",
+        "Qwen/Qwen4-35B-A3B",
+        "Qwen4 35B A3B",
+        "qwen4-35b-a3b"
+      ],
+      "variantScoped": true,
+      "exactBenchmarkLabelsOnly": true,
+      "configurationConfidence": "model-card-default",
+      "modelId": "Qwen/Qwen4-35B-A3B",
+      "organization": "Qwen",
+      "createdAt": "2026-12-03T02:45:46.000Z",
+      "lastModified": "2026-12-08T06:25:25.000Z",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "tags": [
+        "eval-results",
+        "license:apache-2.0"
+      ],
+      "autoDiscovered": true
+    },
+    {
       "id": "hf-qwen-qwen3-8-2-4t-a95b-card",
       "label": "Qwen3.8 2.4T-A95B official model card",
       "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
-      "rawUrl": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/raw/207bd685a7e3696cfaff12ded7c6a7ea0f88c996/README.md",
+      "rawUrl": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/raw/4f885e51d6bbfee5866446d56d3f96f336c39723/README.md",
       "category": "Official model card",
       "collectionStatus": "reference-only; no parseable benchmark table found",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
@@ -2029,8 +2152,8 @@
       "modelId": "Qwen/Qwen3.8-2.4T-A95B",
       "organization": "Qwen",
       "createdAt": "2026-08-08T01:50:52.000Z",
-      "lastModified": "2026-08-12T10:24:04.000Z",
-      "revision": "207bd685a7e3696cfaff12ded7c6a7ea0f88c996",
+      "lastModified": "2026-11-07T04:46:47.000Z",
+      "revision": "4f885e51d6bbfee5866446d56d3f96f336c39723",
       "tags": [
         "eval-results",
         "license:other"
@@ -2196,34 +2319,32 @@
       "autoDiscovered": true
     },
     {
-      "id": "hf-qwen-qwen3-5-35b-a3b-card",
-      "label": "Qwen3.5 35B-A3B official model card",
-      "url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "rawUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/raw/59d61f3ce65a6d9863b86d2e96597125219dc754/README.md",
+      "id": "hf-moonshotai-kimi-k3-1-pro-card",
+      "label": "Kimi K3.1 Pro official model card",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "rawUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
       "category": "Official model card",
-      "collectionStatus": "refreshed",
+      "collectionStatus": "reference-only; no parseable benchmark table found",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
       "scoreStatus": "reference",
       "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
+        "Kimi K3.1 Pro",
+        "Kimi-K3.1-Pro",
+        "moonshotai/Kimi-K3.1-Pro",
+        "Kimi K3 1 Pro",
+        "kimi-k3-1-pro"
       ],
       "variantScoped": true,
       "exactBenchmarkLabelsOnly": true,
       "configurationConfidence": "model-card-default",
-      "modelId": "Qwen/Qwen3.5-35B-A3B",
-      "organization": "Qwen",
-      "createdAt": "2026-02-24T09:39:25.000Z",
-      "lastModified": "2026-04-24T02:38:38.000Z",
-      "revision": "59d61f3ce65a6d9863b86d2e96597125219dc754",
+      "modelId": "moonshotai/Kimi-K3.1-Pro",
+      "organization": "moonshotai",
+      "createdAt": "2026-11-02T04:13:51.000Z",
+      "lastModified": "2026-11-25T03:03:38.000Z",
+      "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
       "tags": [
-        "base_model:Qwen/Qwen3.5-35B-A3B-Base",
-        "base_model:finetune:Qwen/Qwen3.5-35B-A3B-Base",
         "eval-results",
-        "license:apache-2.0"
+        "license:other"
       ],
       "autoDiscovered": true
     },
@@ -2231,7 +2352,7 @@
       "id": "hf-zai-org-glm-5-3-flash-bf16-card",
       "label": "GLM-5.3-Flash-BF16 official model card",
       "url": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
-      "rawUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16/raw/a5b45eb41df6402735dedc900be14a42e8d5e538/README.md",
+      "rawUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16/raw/f9fed3bbc82291073373d67452e9f25317ef7577/README.md",
       "category": "Official model card",
       "collectionStatus": "reference-only; no parseable benchmark table found",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
@@ -2248,8 +2369,8 @@
       "modelId": "zai-org/GLM-5.3-Flash-BF16",
       "organization": "zai-org",
       "createdAt": "2026-08-25T06:45:05.000Z",
-      "lastModified": "2026-09-04T06:45:54.000Z",
-      "revision": "a5b45eb41df6402735dedc900be14a42e8d5e538",
+      "lastModified": "2026-10-15T06:53:11.000Z",
+      "revision": "f9fed3bbc82291073373d67452e9f25317ef7577",
       "tags": [
         "license:mit"
       ],
@@ -2259,7 +2380,7 @@
       "id": "hf-zai-org-glm-5-3-bf16-card",
       "label": "GLM-5.3-BF16 official model card",
       "url": "https://huggingface.co/zai-org/GLM-5.3-BF16",
-      "rawUrl": "https://huggingface.co/zai-org/GLM-5.3-BF16/raw/9d2398f478cab2de883137db3a36ad2c96205e24/README.md",
+      "rawUrl": "https://huggingface.co/zai-org/GLM-5.3-BF16/raw/abf42e6c0e53bc29a875511301e7b7fcd220315b/README.md",
       "category": "Official model card",
       "collectionStatus": "reference-only; no parseable benchmark table found",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
@@ -2276,8 +2397,8 @@
       "modelId": "zai-org/GLM-5.3-BF16",
       "organization": "zai-org",
       "createdAt": "2026-08-25T06:43:55.000Z",
-      "lastModified": "2026-09-04T06:38:42.000Z",
-      "revision": "9d2398f478cab2de883137db3a36ad2c96205e24",
+      "lastModified": "2026-10-15T06:53:07.000Z",
+      "revision": "abf42e6c0e53bc29a875511301e7b7fcd220315b",
       "tags": [
         "license:other"
       ],
@@ -2412,8 +2533,18 @@
       "snapshotSha256": "cc769b605412ad11802a684af5292957d40a3d3e42b32e7cb1b00acd96a06789",
       "pageSha256": "805ec7b652fa0e4c000006bac225efb2fd9d3141618d610f7aaed8b2d2b15aa2",
       "snapshotRows": 15,
-      "mappedRows": 14,
+      "mappedRows": 12,
       "configurationDriftRows": [
+        {
+          "aaSlug": "claude-fable-5-1",
+          "snapshotModelKey": "Claude Fable 5.1 (max with fallback) [R]",
+          "currentModelKey": "Claude Fable 5.1 (max) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5",
+          "snapshotModelKey": "Claude Fable 5 (with fallback) [R]",
+          "currentModelKey": "Claude Fable 5 [R]"
+        },
         {
           "aaSlug": "inkling",
           "snapshotModelKey": "Inkling [R]",
@@ -2434,8 +2565,33 @@
       "snapshotSha256": "cc769b605412ad11802a684af5292957d40a3d3e42b32e7cb1b00acd96a06789",
       "pageSha256": "6c614cc8936c32ec8d7f17f0433a222ace4a90d674fe6c6412933142a5b27ef7",
       "snapshotRows": 31,
-      "mappedRows": 30,
+      "mappedRows": 25,
       "configurationDriftRows": [
+        {
+          "aaSlug": "claude-opus-5-5",
+          "snapshotModelKey": "Claude Opus 5.5 (max with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (max) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5-1",
+          "snapshotModelKey": "Claude Fable 5.1 (max with fallback) [R]",
+          "currentModelKey": "Claude Fable 5.1 (max) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5",
+          "snapshotModelKey": "Claude Fable 5 (with fallback) [R]",
+          "currentModelKey": "Claude Fable 5 [R]"
+        },
+        {
+          "aaSlug": "step-5",
+          "snapshotModelKey": "Step 5 Preview [R]",
+          "currentModelKey": "Step 5 [R]"
+        },
+        {
+          "aaSlug": "glm-5-3-flash",
+          "snapshotModelKey": "GLM-5.3-Flash [R]",
+          "currentModelKey": "GLM-5.3-Flash (max) [R]"
+        },
         {
           "aaSlug": "inkling",
           "snapshotModelKey": "Inkling [R]",
@@ -2456,8 +2612,48 @@
       "snapshotSha256": "cc769b605412ad11802a684af5292957d40a3d3e42b32e7cb1b00acd96a06789",
       "pageSha256": "9a3af04093fcd9b34ef2a0e2cc44c90dd4954bf1cee1a084fc85d4a7c74855a4",
       "snapshotRows": 26,
-      "mappedRows": 25,
+      "mappedRows": 17,
       "configurationDriftRows": [
+        {
+          "aaSlug": "claude-opus-5-5",
+          "snapshotModelKey": "Claude Opus 5.5 (max with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (max) [R]"
+        },
+        {
+          "aaSlug": "claude-opus-5-5-xhigh",
+          "snapshotModelKey": "Claude Opus 5.5 (xhigh with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (xhigh) [R]"
+        },
+        {
+          "aaSlug": "claude-opus-5-5-high",
+          "snapshotModelKey": "Claude Opus 5.5 (high with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (high) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5-1",
+          "snapshotModelKey": "Claude Fable 5.1 (max with fallback) [R]",
+          "currentModelKey": "Claude Fable 5.1 (max) [R]"
+        },
+        {
+          "aaSlug": "claude-opus-5-5-medium",
+          "snapshotModelKey": "Claude Opus 5.5 (medium with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (medium) [R]"
+        },
+        {
+          "aaSlug": "step-5",
+          "snapshotModelKey": "Step 5 Preview [R]",
+          "currentModelKey": "Step 5 [R]"
+        },
+        {
+          "aaSlug": "claude-opus-5-5-low",
+          "snapshotModelKey": "Claude Opus 5.5 (low with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (low) [R]"
+        },
+        {
+          "aaSlug": "glm-5-3-flash",
+          "snapshotModelKey": "GLM-5.3-Flash [R]",
+          "currentModelKey": "GLM-5.3-Flash (max) [R]"
+        },
         {
           "aaSlug": "inkling",
           "snapshotModelKey": "Inkling [R]",
@@ -2478,8 +2674,48 @@
       "snapshotSha256": "cc769b605412ad11802a684af5292957d40a3d3e42b32e7cb1b00acd96a06789",
       "pageSha256": "a30dd5f51ab9651918436f1946bf9c5ce057dc7d614abcac5806607284d57cc4",
       "snapshotRows": 32,
-      "mappedRows": 31,
+      "mappedRows": 23,
       "configurationDriftRows": [
+        {
+          "aaSlug": "claude-opus-5-5",
+          "snapshotModelKey": "Claude Opus 5.5 (max with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (max) [R]"
+        },
+        {
+          "aaSlug": "claude-opus-5-5-xhigh",
+          "snapshotModelKey": "Claude Opus 5.5 (xhigh with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (xhigh) [R]"
+        },
+        {
+          "aaSlug": "claude-opus-5-5-high",
+          "snapshotModelKey": "Claude Opus 5.5 (high with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (high) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5-1",
+          "snapshotModelKey": "Claude Fable 5.1 (max with fallback) [R]",
+          "currentModelKey": "Claude Fable 5.1 (max) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5-1-xhigh",
+          "snapshotModelKey": "Claude Fable 5.1 (xhigh with fallback) [R]",
+          "currentModelKey": "Claude Fable 5.1 (xhigh) [R]"
+        },
+        {
+          "aaSlug": "claude-opus-5-5-medium",
+          "snapshotModelKey": "Claude Opus 5.5 (medium with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (medium) [R]"
+        },
+        {
+          "aaSlug": "step-5",
+          "snapshotModelKey": "Step 5 Preview [R]",
+          "currentModelKey": "Step 5 [R]"
+        },
+        {
+          "aaSlug": "glm-5-3-flash",
+          "snapshotModelKey": "GLM-5.3-Flash [R]",
+          "currentModelKey": "GLM-5.3-Flash (max) [R]"
+        },
         {
           "aaSlug": "inkling",
           "snapshotModelKey": "Inkling [R]",
@@ -2500,8 +2736,39 @@
       "snapshotSha256": "cc769b605412ad11802a684af5292957d40a3d3e42b32e7cb1b00acd96a06789",
       "pageSha256": "4965722bd49ac8b20238fba31fe28658d5e5f8a1e1838c3a70e973e92d4297e1",
       "snapshotRows": 14,
-      "mappedRows": 14,
-      "configurationDriftRows": [],
+      "mappedRows": 8,
+      "configurationDriftRows": [
+        {
+          "aaSlug": "claude-opus-5-5",
+          "snapshotModelKey": "Claude Opus 5.5 (max with fallback) [R]",
+          "currentModelKey": "Claude Opus 5.5 (max) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5-1",
+          "snapshotModelKey": "Claude Fable 5.1 (max with fallback) [R]",
+          "currentModelKey": "Claude Fable 5.1 (max) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5-1-xhigh",
+          "snapshotModelKey": "Claude Fable 5.1 (xhigh with fallback) [R]",
+          "currentModelKey": "Claude Fable 5.1 (xhigh) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5-1-high",
+          "snapshotModelKey": "Claude Fable 5.1 (high with fallback) [R]",
+          "currentModelKey": "Claude Fable 5.1 (high) [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5",
+          "snapshotModelKey": "Claude Fable 5 (with fallback) [R]",
+          "currentModelKey": "Claude Fable 5 [R]"
+        },
+        {
+          "aaSlug": "claude-fable-5-1-medium",
+          "snapshotModelKey": "Claude Fable 5.1 (medium with fallback) [R]",
+          "currentModelKey": "Claude Fable 5.1 (medium) [R]"
+        }
+      ],
       "scoreSelection": "harveyLabBreakdown.ungatedAverageAllPass",
       "resultProtocol": "120 private legal tasks; all rubric criteria must pass"
     },
@@ -2743,13 +3010,6 @@
     {
       "id": "frontiercode-v1-1-main",
       "label": "FrontierCode v1.1 Main",
-      "category": "Agentic coding",
-      "unit": "%",
-      "icon": "FC"
-    },
-    {
-      "id": "frontiercode-v1-1-main-cognition",
-      "label": "FrontierCode v1.1 Main (Cognition run)",
       "category": "Agentic coding",
       "unit": "%",
       "icon": "FC"
@@ -3749,13 +4009,6 @@
       "icon": "FM4"
     },
     {
-      "id": "frontiermath-tier-4-v2-epoch",
-      "label": "FrontierMath Tier 4 v2 (Epoch run)",
-      "category": "Academic reasoning",
-      "unit": "%",
-      "icon": "FM4"
-    },
-    {
       "id": "openai-mrcr-v2-256k-512k",
       "label": "OpenAI MRCR v2 8-needle 256K-512K",
       "category": "Long context",
@@ -3789,104 +4042,6 @@
       "category": "Abstract reasoning",
       "unit": "%",
       "icon": "ARC3"
-    },
-    {
-      "id": "arc-agi-3-standard",
-      "label": "ARC-AGI-3 (Standard harness)",
-      "category": "Abstract reasoning",
-      "unit": "%",
-      "icon": "ARC3"
-    },
-    {
-      "id": "agents-last-exam-v1-overall-pass-rate",
-      "label": "Agents' Last Exam V1 (Overall Pass Rate)",
-      "category": "Agentic work",
-      "unit": "%",
-      "icon": "ALE"
-    },
-    {
-      "id": "toolathlon-verified-owner",
-      "label": "Toolathlon-Verified (official Pass@1)",
-      "category": "Tool use",
-      "unit": "%",
-      "icon": "TOOL"
-    },
-    {
-      "id": "osworld-v2-v2026-06-24-standard-500",
-      "label": "OSWorld 2.0 (v2026.06.24, Standard, 500 steps)",
-      "category": "Computer use",
-      "unit": "%",
-      "icon": "OS2"
-    },
-    {
-      "id": "deepswe-v1-1-owner-mini-swe-agent",
-      "label": "DeepSWE v1.1 (DataCurve mini-swe-agent)",
-      "category": "Agentic coding",
-      "unit": "%",
-      "icon": "SWE"
-    },
-    {
-      "id": "epoch-chess-puzzles-v1-1-6",
-      "label": "Chess Puzzles v1.1.6 (Epoch run)",
-      "category": "Hard reasoning",
-      "unit": "%",
-      "icon": "CHESS"
-    },
-    {
-      "id": "epoch-mystery-game-puzzles-v1-0-4",
-      "label": "Mystery Game Puzzles v1.0.4 (Epoch run)",
-      "category": "Hard reasoning",
-      "unit": "%",
-      "icon": "GAME"
-    },
-    {
-      "id": "swe-marathon-v1-1-owner",
-      "label": "SWE-Marathon v1.1 (official 20-task run)",
-      "category": "Agentic coding",
-      "unit": "%",
-      "icon": "SWE"
-    },
-    {
-      "id": "epoch-ebr-bench-card-ban-v4",
-      "label": "EBR-bench v4 Card-ban (Epoch single-agent)",
-      "category": "Hard reasoning",
-      "unit": "%",
-      "icon": "EBR"
-    },
-    {
-      "id": "aa-analyst-agent-pass5",
-      "label": "AA-AnalystAgent (pass^5)",
-      "category": "Agentic analysis",
-      "unit": "%",
-      "icon": "AA"
-    },
-    {
-      "id": "mlcr-aa-overall",
-      "label": "MLCR-AA (Overall)",
-      "category": "Medical long-context reasoning",
-      "unit": "%",
-      "icon": "MLCR"
-    },
-    {
-      "id": "terminal-bench-science-aa",
-      "label": "Terminal-Bench-Science v0.1.0 (AA)",
-      "category": "Agentic scientific work",
-      "unit": "%",
-      "icon": "SCI"
-    },
-    {
-      "id": "aa-briefcase-rubric-pass-rate",
-      "label": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "category": "Agentic document work",
-      "unit": "%",
-      "icon": "CASE"
-    },
-    {
-      "id": "harvey-lab-aa-all-pass-rate",
-      "label": "Harvey LAB-AA (All-pass Rate)",
-      "category": "Legal agentic work",
-      "unit": "%",
-      "icon": "LAB"
     },
     {
       "id": "terminal-bench-3",
@@ -4356,6 +4511,118 @@
       "category": "Coding agent system",
       "unit": "%",
       "icon": "CODE"
+    },
+    {
+      "id": "frontiercode-v1-1-main-cognition",
+      "label": "FrontierCode v1.1 Main (Cognition run)",
+      "category": "Agentic coding",
+      "unit": "%",
+      "icon": "FC"
+    },
+    {
+      "id": "frontiermath-tier-4-v2-epoch",
+      "label": "FrontierMath Tier 4 v2 (Epoch run)",
+      "category": "Academic reasoning",
+      "unit": "%",
+      "icon": "FM4"
+    },
+    {
+      "id": "arc-agi-3-standard",
+      "label": "ARC-AGI-3 (Standard harness)",
+      "category": "Abstract reasoning",
+      "unit": "%",
+      "icon": "ARC3"
+    },
+    {
+      "id": "agents-last-exam-v1-overall-pass-rate",
+      "label": "Agents' Last Exam V1 (Overall Pass Rate)",
+      "category": "Agentic work",
+      "unit": "%",
+      "icon": "ALE"
+    },
+    {
+      "id": "toolathlon-verified-owner",
+      "label": "Toolathlon-Verified (official Pass@1)",
+      "category": "Tool use",
+      "unit": "%",
+      "icon": "TOOL"
+    },
+    {
+      "id": "osworld-v2-v2026-06-24-standard-500",
+      "label": "OSWorld 2.0 (v2026.06.24, Standard, 500 steps)",
+      "category": "Computer use",
+      "unit": "%",
+      "icon": "OS2"
+    },
+    {
+      "id": "deepswe-v1-1-owner-mini-swe-agent",
+      "label": "DeepSWE v1.1 (DataCurve mini-swe-agent)",
+      "category": "Agentic coding",
+      "unit": "%",
+      "icon": "SWE"
+    },
+    {
+      "id": "epoch-chess-puzzles-v1-1-6",
+      "label": "Chess Puzzles v1.1.6 (Epoch run)",
+      "category": "Hard reasoning",
+      "unit": "%",
+      "icon": "CHESS"
+    },
+    {
+      "id": "epoch-mystery-game-puzzles-v1-0-4",
+      "label": "Mystery Game Puzzles v1.0.4 (Epoch run)",
+      "category": "Hard reasoning",
+      "unit": "%",
+      "icon": "GAME"
+    },
+    {
+      "id": "swe-marathon-v1-1-owner",
+      "label": "SWE-Marathon v1.1 (official 20-task run)",
+      "category": "Agentic coding",
+      "unit": "%",
+      "icon": "SWE"
+    },
+    {
+      "id": "epoch-ebr-bench-card-ban-v4",
+      "label": "EBR-bench v4 Card-ban (Epoch single-agent)",
+      "category": "Hard reasoning",
+      "unit": "%",
+      "icon": "EBR"
+    },
+    {
+      "id": "aa-analyst-agent-pass5",
+      "label": "AA-AnalystAgent (pass^5)",
+      "category": "Agentic analysis",
+      "unit": "%",
+      "icon": "AA"
+    },
+    {
+      "id": "mlcr-aa-overall",
+      "label": "MLCR-AA (Overall)",
+      "category": "Medical long-context reasoning",
+      "unit": "%",
+      "icon": "MLCR"
+    },
+    {
+      "id": "terminal-bench-science-aa",
+      "label": "Terminal-Bench-Science v0.1.0 (AA)",
+      "category": "Agentic scientific work",
+      "unit": "%",
+      "icon": "SCI"
+    },
+    {
+      "id": "aa-briefcase-rubric-pass-rate",
+      "label": "AA-Briefcase v1.1 (Rubric Pass Rate)",
+      "category": "Agentic document work",
+      "unit": "%",
+      "icon": "CASE"
+    },
+    {
+      "id": "harvey-lab-aa-all-pass-rate",
+      "label": "Harvey LAB-AA (All-pass Rate)",
+      "category": "Legal agentic work",
+      "unit": "%",
+      "icon": "LAB"
     }
   ],
   "results": [
@@ -6141,9 +6408,9 @@
       "benchmarkLabel": "AutomationBench v1.0.6",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "gpt-6-sol-xhigh",
+        "GPT-6 Sol (xhigh)",
         "GPT-6 Sol (xhigh) [R]",
-        "GPT-6 Sol (xhigh)"
+        "gpt-6-sol-xhigh"
       ],
       "value": 33.2,
       "unit": "%",
@@ -6159,9 +6426,9 @@
       "benchmarkLabel": "Agents' Last Exam",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "gpt-6-sol-xhigh",
+        "GPT-6 Sol (xhigh)",
         "GPT-6 Sol (xhigh) [R]",
-        "GPT-6 Sol (xhigh)"
+        "gpt-6-sol-xhigh"
       ],
       "value": 55.4,
       "unit": "%",
@@ -6177,9 +6444,9 @@
       "benchmarkLabel": "FrontierCode v1.1 Main",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "gpt-6-sol-xhigh",
+        "GPT-6 Sol (xhigh)",
         "GPT-6 Sol (xhigh) [R]",
-        "GPT-6 Sol (xhigh)"
+        "gpt-6-sol-xhigh"
       ],
       "value": 48.4,
       "unit": "%",
@@ -6195,9 +6462,9 @@
       "benchmarkLabel": "DeepSWE v1.1",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "gpt-6-sol-xhigh",
+        "GPT-6 Sol (xhigh)",
         "GPT-6 Sol (xhigh) [R]",
-        "GPT-6 Sol (xhigh)"
+        "gpt-6-sol-xhigh"
       ],
       "value": 66.6,
       "unit": "%",
@@ -6213,9 +6480,9 @@
       "benchmarkLabel": "OSWorld 2.0 Offline (2026-08-08, partial)",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "gpt-6-sol-xhigh",
+        "GPT-6 Sol (xhigh)",
         "GPT-6 Sol (xhigh) [R]",
-        "GPT-6 Sol (xhigh)"
+        "gpt-6-sol-xhigh"
       ],
       "value": 60.5,
       "unit": "%",
@@ -6231,9 +6498,9 @@
       "benchmarkLabel": "AutomationBench v1.0.6",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "gpt-6-sol",
+        "GPT-6 Sol (max)",
         "GPT-6 Sol (max) [R]",
-        "GPT-6 Sol (max)"
+        "gpt-6-sol"
       ],
       "value": 32.0,
       "unit": "%",
@@ -6249,9 +6516,9 @@
       "benchmarkLabel": "Agents' Last Exam",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "gpt-6-sol",
+        "GPT-6 Sol (max)",
         "GPT-6 Sol (max) [R]",
-        "GPT-6 Sol (max)"
+        "gpt-6-sol"
       ],
       "value": 56.4,
       "unit": "%",
@@ -6267,9 +6534,9 @@
       "benchmarkLabel": "FrontierCode v1.1 Main",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "gpt-6-sol",
+        "GPT-6 Sol (max)",
         "GPT-6 Sol (max) [R]",
-        "GPT-6 Sol (max)"
+        "gpt-6-sol"
       ],
       "value": 49.3,
       "unit": "%",
@@ -6285,9 +6552,9 @@
       "benchmarkLabel": "DeepSWE v1.1",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "gpt-6-sol",
+        "GPT-6 Sol (max)",
         "GPT-6 Sol (max) [R]",
-        "GPT-6 Sol (max)"
+        "gpt-6-sol"
       ],
       "value": 68.8,
       "unit": "%",
@@ -6303,9 +6570,9 @@
       "benchmarkLabel": "OSWorld 2.0 Offline (2026-08-08, partial)",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "gpt-6-sol",
+        "GPT-6 Sol (max)",
         "GPT-6 Sol (max) [R]",
-        "GPT-6 Sol (max)"
+        "gpt-6-sol"
       ],
       "value": 64.4,
       "unit": "%",
@@ -6681,9 +6948,9 @@
       "benchmarkLabel": "AutomationBench v1.0.6",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "gpt-6-luna",
+        "GPT-6 Luna (max)",
         "GPT-6 Luna (max) [R]",
-        "GPT-6 Luna (max)"
+        "gpt-6-luna"
       ],
       "value": 20.7,
       "unit": "%",
@@ -6699,9 +6966,9 @@
       "benchmarkLabel": "Agents' Last Exam",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "gpt-6-luna",
+        "GPT-6 Luna (max)",
         "GPT-6 Luna (max) [R]",
-        "GPT-6 Luna (max)"
+        "gpt-6-luna"
       ],
       "value": 50.9,
       "unit": "%",
@@ -6717,9 +6984,9 @@
       "benchmarkLabel": "FrontierCode v1.1 Main",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "gpt-6-luna",
+        "GPT-6 Luna (max)",
         "GPT-6 Luna (max) [R]",
-        "GPT-6 Luna (max)"
+        "gpt-6-luna"
       ],
       "value": 42.4,
       "unit": "%",
@@ -6735,9 +7002,9 @@
       "benchmarkLabel": "DeepSWE v1.1",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "gpt-6-luna",
+        "GPT-6 Luna (max)",
         "GPT-6 Luna (max) [R]",
-        "GPT-6 Luna (max)"
+        "gpt-6-luna"
       ],
       "value": 66.6,
       "unit": "%",
@@ -6753,9 +7020,9 @@
       "benchmarkLabel": "OSWorld 2.0 Offline (2026-08-08, partial)",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "gpt-6-luna",
+        "GPT-6 Luna (max)",
         "GPT-6 Luna (max) [R]",
-        "GPT-6 Luna (max)"
+        "gpt-6-luna"
       ],
       "value": 52.7,
       "unit": "%",
@@ -10097,6 +10364,7 @@
       "modelAliases": [
         "Claude Opus 5.5 (xhigh with fallback)",
         "Claude Opus 5.5 (xhigh with fallback) [R]",
+        "Claude Opus 5.5 (xhigh)",
         "claude-opus-5-5-xhigh"
       ],
       "value": 66.4,
@@ -10119,6 +10387,7 @@
       "modelAliases": [
         "Claude Opus 5.5 (max with fallback)",
         "Claude Opus 5.5 (max with fallback) [R]",
+        "Claude Opus 5.5 (max)",
         "claude-opus-5-5"
       ],
       "value": 54.4,
@@ -10140,6 +10409,7 @@
       "modelAliases": [
         "Claude Opus 5.5 (max with fallback)",
         "Claude Opus 5.5 (max with fallback) [R]",
+        "Claude Opus 5.5 (max)",
         "claude-opus-5-5"
       ],
       "value": 57.8,
@@ -10161,6 +10431,7 @@
       "modelAliases": [
         "Claude Opus 5.5 (max with fallback)",
         "Claude Opus 5.5 (max with fallback) [R]",
+        "Claude Opus 5.5 (max)",
         "claude-opus-5-5"
       ],
       "value": 1846,
@@ -10182,6 +10453,7 @@
       "modelAliases": [
         "Claude Opus 5.5 (max with fallback)",
         "Claude Opus 5.5 (max with fallback) [R]",
+        "Claude Opus 5.5 (max)",
         "claude-opus-5-5"
       ],
       "value": 40.0,
@@ -10205,6 +10477,7 @@
       "modelAliases": [
         "Claude Opus 5.5 (max with fallback)",
         "Claude Opus 5.5 (max with fallback) [R]",
+        "Claude Opus 5.5 (max)",
         "claude-opus-5-5"
       ],
       "value": 67.7,
@@ -10226,6 +10499,7 @@
       "modelAliases": [
         "Claude Opus 5.5 (max with fallback)",
         "Claude Opus 5.5 (max with fallback) [R]",
+        "Claude Opus 5.5 (max)",
         "claude-opus-5-5"
       ],
       "value": 58.7,
@@ -10247,6 +10521,7 @@
       "modelAliases": [
         "Claude Opus 5.5 (max with fallback)",
         "Claude Opus 5.5 (max with fallback) [R]",
+        "Claude Opus 5.5 (max)",
         "claude-opus-5-5"
       ],
       "value": 81.8,
@@ -10268,6 +10543,7 @@
       "modelAliases": [
         "Claude Opus 5.5 (max with fallback)",
         "Claude Opus 5.5 (max with fallback) [R]",
+        "Claude Opus 5.5 (max)",
         "claude-opus-5-5"
       ],
       "value": 89.0,
@@ -12869,7 +13145,10 @@
       "benchmarkLabel": "SWE-bench Verified",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 95.0,
       "unit": "%",
@@ -12888,7 +13167,10 @@
       "benchmarkLabel": "SWE-Bench Pro",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 80.0,
       "unit": "%",
@@ -12907,7 +13189,10 @@
       "benchmarkLabel": "Terminal-Bench 2.1",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 84.3,
       "unit": "%",
@@ -12930,7 +13215,10 @@
       "benchmarkLabel": "FrontierCode Diamond",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 29.3,
       "unit": "%",
@@ -12949,7 +13237,10 @@
       "benchmarkLabel": "FrontierCode v1.1 Main",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 46.3,
       "unit": "%",
@@ -12968,7 +13259,10 @@
       "benchmarkLabel": "GDPval-AA Elo",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 1932,
       "unit": "Elo",
@@ -12986,7 +13280,10 @@
       "benchmarkLabel": "GDP.pdf",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 29.8,
       "unit": "%",
@@ -13005,7 +13302,10 @@
       "benchmarkLabel": "Office QA Pro",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 57.9,
       "unit": "%",
@@ -13023,7 +13323,10 @@
       "benchmarkLabel": "AutomationBench",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 17.4,
       "unit": "%",
@@ -13042,7 +13345,10 @@
       "benchmarkLabel": "Blueprint-Bench 2",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 38.6,
       "unit": "%",
@@ -13061,7 +13367,10 @@
       "benchmarkLabel": "OSWorld-Verified",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 85.0,
       "unit": "%",
@@ -13080,7 +13389,10 @@
       "benchmarkLabel": "Legal Agent Benchmark",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 13.3,
       "unit": "%",
@@ -13098,7 +13410,10 @@
       "benchmarkLabel": "MCP-Atlas Public",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 83.3,
       "unit": "%",
@@ -13116,7 +13431,10 @@
       "benchmarkLabel": "Toolathlon",
       "model": "Claude Fable 5 (with fallback)",
       "modelAliases": [
-        "Claude Fable 5 (with fallback)"
+        "Claude Fable 5 (with fallback)",
+        "Claude Fable 5 (with fallback) [R]",
+        "Claude Fable 5",
+        "claude-fable-5"
       ],
       "value": 61.7,
       "unit": "%",
@@ -21914,7 +22232,7 @@
         "Gemma-4-31B",
         "gemma-4-31b-it"
       ],
-      "value": 2150,
+      "value": 2150.0,
       "unit": "Elo",
       "sourceId": "google-gemma-4-card",
       "sourceUrl": "https://ai.google.dev/gemma/docs/core/model_card_4",
@@ -22019,7 +22337,7 @@
         "Gemma-4-26B-A4B",
         "gemma-4-26b-a4b-it"
       ],
-      "value": 1718,
+      "value": 1718.0,
       "unit": "Elo",
       "sourceId": "google-gemma-4-card",
       "sourceUrl": "https://ai.google.dev/gemma/docs/core/model_card_4",
@@ -22124,7 +22442,7 @@
         "Gemma-4-E4B",
         "gemma-4-e4b-it"
       ],
-      "value": 940,
+      "value": 940.0,
       "unit": "Elo",
       "sourceId": "google-gemma-4-card",
       "sourceUrl": "https://ai.google.dev/gemma/docs/core/model_card_4",
@@ -22216,6 +22534,21 @@
       ],
       "value": 44.0,
       "unit": "%",
+      "sourceId": "google-gemma-4-card",
+      "sourceUrl": "https://ai.google.dev/gemma/docs/core/model_card_4",
+      "sourceLabel": "Google Gemma 4 official model card"
+    },
+    {
+      "benchmarkId": "codeforces-elo",
+      "benchmarkLabel": "Codeforces Elo",
+      "model": "Gemma 4 E2B",
+      "modelAliases": [
+        "Gemma 4 E2B",
+        "Gemma-4-E2B",
+        "gemma-4-e2b-it"
+      ],
+      "value": 633.0,
+      "unit": "Elo",
       "sourceId": "google-gemma-4-card",
       "sourceUrl": "https://ai.google.dev/gemma/docs/core/model_card_4",
       "sourceLabel": "Google Gemma 4 official model card"
@@ -25071,6 +25404,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 81.2,
@@ -25091,6 +25425,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 89.1,
@@ -25111,6 +25446,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 54.7,
@@ -25131,6 +25467,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 67.4,
@@ -25151,6 +25488,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 55.8,
@@ -25171,6 +25509,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 52.6,
@@ -25191,6 +25530,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 73.4,
@@ -25211,6 +25551,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 60.9,
@@ -25231,6 +25572,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 65.0,
@@ -25251,6 +25593,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 77.9,
@@ -25271,6 +25614,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 41.7,
@@ -25291,6 +25635,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 1853,
@@ -25311,6 +25656,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 31.4,
@@ -25331,6 +25677,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 97.5,
@@ -25351,6 +25698,7 @@
       "model": "Claude Fable 5.1 (max with fallback)",
       "modelAliases": [
         "Claude Fable 5.1 (max with fallback)",
+        "Claude Fable 5.1 (max)",
         "claude-fable-5-1"
       ],
       "value": 90.0,
@@ -25940,7 +26288,7 @@
         "k2-horizon-3-7b",
         "K2-Horizon-3.7B"
       ],
-      "value": 70.5,
+      "value": 75.2,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-3-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-3.7B",
@@ -25956,7 +26304,7 @@
         "k2-horizon-3-7b",
         "K2-Horizon-3.7B"
       ],
-      "value": 68.6,
+      "value": 65.6,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-3-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-3.7B",
@@ -25972,7 +26320,7 @@
         "k2-horizon-3-7b",
         "K2-Horizon-3.7B"
       ],
-      "value": 65.4,
+      "value": 68.9,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-3-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-3.7B",
@@ -25988,7 +26336,7 @@
         "k2-horizon-3-7b",
         "K2-Horizon-3.7B"
       ],
-      "value": 12.9,
+      "value": 14.0,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-3-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-3.7B",
@@ -26004,7 +26352,7 @@
         "k2-horizon-3-7b",
         "K2-Horizon-3.7B"
       ],
-      "value": 25.9,
+      "value": 25.8,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-3-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-3.7B",
@@ -26020,7 +26368,7 @@
         "k2-horizon-3-7b",
         "K2-Horizon-3.7B"
       ],
-      "value": 25.1,
+      "value": 39.7,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-3-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-3.7B",
@@ -26052,7 +26400,7 @@
         "k2-horizon-3-7b",
         "K2-Horizon-3.7B"
       ],
-      "value": 50.9,
+      "value": 64.6,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-3-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-3.7B",
@@ -26068,7 +26416,7 @@
         "k2-horizon-7b",
         "K2-Horizon-7B"
       ],
-      "value": 73.3,
+      "value": 77.8,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-7B",
@@ -26084,7 +26432,7 @@
         "k2-horizon-7b",
         "K2-Horizon-7B"
       ],
-      "value": 70.6,
+      "value": 72.4,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-7B",
@@ -26100,7 +26448,7 @@
         "k2-horizon-7b",
         "K2-Horizon-7B"
       ],
-      "value": 18.6,
+      "value": 19.5,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-7B",
@@ -26116,7 +26464,7 @@
         "k2-horizon-7b",
         "K2-Horizon-7B"
       ],
-      "value": 31.6,
+      "value": 33.6,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-7B",
@@ -26148,7 +26496,7 @@
         "k2-horizon-7b",
         "K2-Horizon-7B"
       ],
-      "value": 39.1,
+      "value": 44.6,
       "unit": "%",
       "sourceId": "ifm-k2-horizon-7b-card",
       "sourceUrl": "https://huggingface.co/IFM/K2-Horizon-7B",
@@ -30122,462 +30470,6 @@
       "configurationConfidence": "model-card-default"
     },
     {
-      "benchmarkId": "mmlu-pro",
-      "benchmarkLabel": "MMLU-Pro",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 85.3,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "ifbench",
-      "benchmarkLabel": "IFBench",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 70.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "aa-lcr",
-      "benchmarkLabel": "AA-LCR",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 58.5,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "longbench-v2-1m",
-      "benchmarkLabel": "LongBench v2 ≤1M",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 59.0,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "gpqa-diamond",
-      "benchmarkLabel": "GPQA Diamond",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 84.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "swe-bench-verified",
-      "benchmarkLabel": "SWE-bench Verified",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 69.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "terminal-bench-2",
-      "benchmarkLabel": "Terminal-Bench 2.0",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 40.5,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "livecodebench",
-      "benchmarkLabel": "LiveCodeBench",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 74.6,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "codeforces-elo",
-      "benchmarkLabel": "Codeforces Elo",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 2028.0,
-      "unit": "Elo",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "bfcl-v4",
-      "benchmarkLabel": "BFCL v4",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 67.3,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "tau2-bench-weighted",
-      "benchmarkLabel": "τ²-Bench Weighted",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 81.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "browsecomp",
-      "benchmarkLabel": "BrowseComp",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 61.0,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "mmmlu",
-      "benchmarkLabel": "MMMLU",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 85.2,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "mmlu-prox",
-      "benchmarkLabel": "MMLU-ProX",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 81.0,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "wmt24-plusplus",
-      "benchmarkLabel": "WMT24++",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 76.3,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "mmmu-pro",
-      "benchmarkLabel": "MMMU-Pro",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 75.1,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "babyvision",
-      "benchmarkLabel": "BabyVision",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 38.4,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "babyvision-python",
-      "benchmarkLabel": "BabyVision w/ Python",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 29.6,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "realworldqa",
-      "benchmarkLabel": "RealWorldQA",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 84.1,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "erqa",
-      "benchmarkLabel": "ERQA",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 64.8,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "lvbench",
-      "benchmarkLabel": "LVBench",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 71.4,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "mmvu",
-      "benchmarkLabel": "MMVU",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 72.3,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "osworld-verified",
-      "benchmarkLabel": "OSWorld-Verified",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 54.5,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
-      "benchmarkId": "androidworld",
-      "benchmarkLabel": "AndroidWorld",
-      "model": "Qwen3.5 35B-A3B",
-      "modelAliases": [
-        "Qwen3.5 35B-A3B",
-        "Qwen3.5-35B-A3B",
-        "Qwen/Qwen3.5-35B-A3B",
-        "Qwen3 5 35B A3B",
-        "qwen3-5-35b-a3b"
-      ],
-      "value": 71.1,
-      "unit": "%",
-      "sourceId": "hf-qwen-qwen3-5-35b-a3b-card",
-      "sourceUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "sourceLabel": "Qwen3.5 35B-A3B official model card",
-      "variantScoped": true,
-      "configurationConfidence": "model-card-default"
-    },
-    {
       "benchmarkId": "aime-2025",
       "benchmarkLabel": "AIME 2025",
       "model": "GLM-4.7-Flash",
@@ -30688,26 +30580,6 @@
     {
       "benchmarkId": "aa-analyst-agent-pass5",
       "benchmarkLabel": "AA-AnalystAgent (pass^5)",
-      "model": "Claude Fable 5.1 (max with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5.1 (max with fallback) [R]"
-      ],
-      "value": 57.49999999999999,
-      "unit": "%",
-      "sourceId": "aa-public-aa-analyst-agent-pass5-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-analyst-agent",
-      "sourceLabel": "Artificial Analysis public AA-AnalystAgent (pass^5) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "analystAgent",
-      "configurationNote": "AA slug claude-fable-5-1; AA name Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback); 80 private analysis tasks, five independent runs; pass^5."
-    },
-    {
-      "benchmarkId": "aa-analyst-agent-pass5",
-      "benchmarkLabel": "AA-AnalystAgent (pass^5)",
       "model": "GPT-6 Astra (max) [R]",
       "modelAliases": [
         "GPT-6 Astra (max) [R]"
@@ -30744,26 +30616,6 @@
       "scoreOrigin": "aa-public-evaluation-page",
       "scoreSelection": "analystAgent",
       "configurationNote": "AA slug claude-opus-5; AA name Claude Opus 5 (Adaptive Reasoning, Max Effort); 80 private analysis tasks, five independent runs; pass^5."
-    },
-    {
-      "benchmarkId": "aa-analyst-agent-pass5",
-      "benchmarkLabel": "AA-AnalystAgent (pass^5)",
-      "model": "Claude Fable 5 (with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5 (with fallback) [R]"
-      ],
-      "value": 48.75,
-      "unit": "%",
-      "sourceId": "aa-public-aa-analyst-agent-pass5-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-analyst-agent",
-      "sourceLabel": "Artificial Analysis public AA-AnalystAgent (pass^5) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "analystAgent",
-      "configurationNote": "AA slug claude-fable-5; AA name Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback); 80 private analysis tasks, five independent runs; pass^5."
     },
     {
       "benchmarkId": "aa-analyst-agent-pass5",
@@ -30968,46 +30820,6 @@
     {
       "benchmarkId": "mlcr-aa-overall",
       "benchmarkLabel": "MLCR-AA (Overall)",
-      "model": "Claude Opus 5.5 (max with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (max with fallback) [R]"
-      ],
-      "value": 66.6666666666667,
-      "unit": "%",
-      "sourceId": "aa-public-mlcr-aa-overall-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "sourceLabel": "Artificial Analysis public MLCR-AA (Overall) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "mlcrOverall",
-      "configurationNote": "AA slug claude-opus-5-5; AA name Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback); Private expert and compound clinical tasks; Overall score."
-    },
-    {
-      "benchmarkId": "mlcr-aa-overall",
-      "benchmarkLabel": "MLCR-AA (Overall)",
-      "model": "Claude Fable 5.1 (max with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5.1 (max with fallback) [R]"
-      ],
-      "value": 71.1111111111111,
-      "unit": "%",
-      "sourceId": "aa-public-mlcr-aa-overall-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "sourceLabel": "Artificial Analysis public MLCR-AA (Overall) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "mlcrOverall",
-      "configurationNote": "AA slug claude-fable-5-1; AA name Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback); Private expert and compound clinical tasks; Overall score."
-    },
-    {
-      "benchmarkId": "mlcr-aa-overall",
-      "benchmarkLabel": "MLCR-AA (Overall)",
       "model": "GPT-6 Astra (max) [R]",
       "modelAliases": [
         "GPT-6 Astra (max) [R]"
@@ -31064,26 +30876,6 @@
       "scoreOrigin": "aa-public-evaluation-page",
       "scoreSelection": "mlcrOverall",
       "configurationNote": "AA slug claude-opus-5-xhigh; AA name Claude Opus 5 (Adaptive Reasoning, Xhigh Effort); Private expert and compound clinical tasks; Overall score."
-    },
-    {
-      "benchmarkId": "mlcr-aa-overall",
-      "benchmarkLabel": "MLCR-AA (Overall)",
-      "model": "Claude Fable 5 (with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5 (with fallback) [R]"
-      ],
-      "value": 64.4444444444444,
-      "unit": "%",
-      "sourceId": "aa-public-mlcr-aa-overall-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "sourceLabel": "Artificial Analysis public MLCR-AA (Overall) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "mlcrOverall",
-      "configurationNote": "AA slug claude-fable-5; AA name Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback); Private expert and compound clinical tasks; Overall score."
     },
     {
       "benchmarkId": "mlcr-aa-overall",
@@ -31288,26 +31080,6 @@
     {
       "benchmarkId": "mlcr-aa-overall",
       "benchmarkLabel": "MLCR-AA (Overall)",
-      "model": "Step 5 Preview [R]",
-      "modelAliases": [
-        "Step 5 Preview [R]"
-      ],
-      "value": 16.6666666666667,
-      "unit": "%",
-      "sourceId": "aa-public-mlcr-aa-overall-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "sourceLabel": "Artificial Analysis public MLCR-AA (Overall) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "mlcrOverall",
-      "configurationNote": "AA slug step-5; AA name Step 5 Preview; Private expert and compound clinical tasks; Overall score."
-    },
-    {
-      "benchmarkId": "mlcr-aa-overall",
-      "benchmarkLabel": "MLCR-AA (Overall)",
       "model": "Kimi K3 (max) [R]",
       "modelAliases": [
         "Kimi K3 (max) [R]"
@@ -31324,26 +31096,6 @@
       "scoreOrigin": "aa-public-evaluation-page",
       "scoreSelection": "mlcrOverall",
       "configurationNote": "AA slug kimi-k3; AA name Kimi K3 (max); Private expert and compound clinical tasks; Overall score."
-    },
-    {
-      "benchmarkId": "mlcr-aa-overall",
-      "benchmarkLabel": "MLCR-AA (Overall)",
-      "model": "GLM-5.3-Flash [R]",
-      "modelAliases": [
-        "GLM-5.3-Flash [R]"
-      ],
-      "value": 51.11111111111109,
-      "unit": "%",
-      "sourceId": "aa-public-mlcr-aa-overall-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "sourceLabel": "Artificial Analysis public MLCR-AA (Overall) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "mlcrOverall",
-      "configurationNote": "AA slug glm-5-3-flash; AA name GLM 5.3 Flash; Private expert and compound clinical tasks; Overall score."
     },
     {
       "benchmarkId": "mlcr-aa-overall",
@@ -31568,86 +31320,6 @@
     {
       "benchmarkId": "terminal-bench-science-aa",
       "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
-      "model": "Claude Opus 5.5 (max with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (max with fallback) [R]"
-      ],
-      "value": 59.047619047619,
-      "unit": "%",
-      "sourceId": "aa-public-terminal-bench-science-aa-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "sourceLabel": "Artificial Analysis public Terminal-Bench-Science v0.1.0 (AA) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "terminalBenchScience",
-      "configurationNote": "AA slug claude-opus-5-5; AA name Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback); v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
-    },
-    {
-      "benchmarkId": "terminal-bench-science-aa",
-      "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
-      "model": "Claude Opus 5.5 (xhigh with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (xhigh with fallback) [R]"
-      ],
-      "value": 61.9047619047619,
-      "unit": "%",
-      "sourceId": "aa-public-terminal-bench-science-aa-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "sourceLabel": "Artificial Analysis public Terminal-Bench-Science v0.1.0 (AA) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "terminalBenchScience",
-      "configurationNote": "AA slug claude-opus-5-5-xhigh; AA name Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback); v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
-    },
-    {
-      "benchmarkId": "terminal-bench-science-aa",
-      "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
-      "model": "Claude Opus 5.5 (high with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (high with fallback) [R]"
-      ],
-      "value": 49.047619047619,
-      "unit": "%",
-      "sourceId": "aa-public-terminal-bench-science-aa-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "sourceLabel": "Artificial Analysis public Terminal-Bench-Science v0.1.0 (AA) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "terminalBenchScience",
-      "configurationNote": "AA slug claude-opus-5-5-high; AA name Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback); v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
-    },
-    {
-      "benchmarkId": "terminal-bench-science-aa",
-      "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
-      "model": "Claude Fable 5.1 (max with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5.1 (max with fallback) [R]"
-      ],
-      "value": 43.3333333333333,
-      "unit": "%",
-      "sourceId": "aa-public-terminal-bench-science-aa-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "sourceLabel": "Artificial Analysis public Terminal-Bench-Science v0.1.0 (AA) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "terminalBenchScience",
-      "configurationNote": "AA slug claude-fable-5-1; AA name Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback); v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
-    },
-    {
-      "benchmarkId": "terminal-bench-science-aa",
-      "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
       "model": "GPT-6 Astra (max) [R]",
       "modelAliases": [
         "GPT-6 Astra (max) [R]"
@@ -31664,26 +31336,6 @@
       "scoreOrigin": "aa-public-evaluation-page",
       "scoreSelection": "terminalBenchScience",
       "configurationNote": "AA slug gpt-6-astra; AA name GPT-6 Astra (max); v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
-    },
-    {
-      "benchmarkId": "terminal-bench-science-aa",
-      "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
-      "model": "Claude Opus 5.5 (medium with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (medium with fallback) [R]"
-      ],
-      "value": 43.3333333333333,
-      "unit": "%",
-      "sourceId": "aa-public-terminal-bench-science-aa-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "sourceLabel": "Artificial Analysis public Terminal-Bench-Science v0.1.0 (AA) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "terminalBenchScience",
-      "configurationNote": "AA slug claude-opus-5-5-medium; AA name Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback); v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
     },
     {
       "benchmarkId": "terminal-bench-science-aa",
@@ -31868,66 +31520,6 @@
     {
       "benchmarkId": "terminal-bench-science-aa",
       "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
-      "model": "Step 5 Preview [R]",
-      "modelAliases": [
-        "Step 5 Preview [R]"
-      ],
-      "value": 2.38095238095238,
-      "unit": "%",
-      "sourceId": "aa-public-terminal-bench-science-aa-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "sourceLabel": "Artificial Analysis public Terminal-Bench-Science v0.1.0 (AA) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "terminalBenchScience",
-      "configurationNote": "AA slug step-5; AA name Step 5 Preview; v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
-    },
-    {
-      "benchmarkId": "terminal-bench-science-aa",
-      "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
-      "model": "Claude Opus 5.5 (low with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (low with fallback) [R]"
-      ],
-      "value": 24.2857142857143,
-      "unit": "%",
-      "sourceId": "aa-public-terminal-bench-science-aa-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "sourceLabel": "Artificial Analysis public Terminal-Bench-Science v0.1.0 (AA) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "terminalBenchScience",
-      "configurationNote": "AA slug claude-opus-5-5-low; AA name Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback); v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
-    },
-    {
-      "benchmarkId": "terminal-bench-science-aa",
-      "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
-      "model": "GLM-5.3-Flash [R]",
-      "modelAliases": [
-        "GLM-5.3-Flash [R]"
-      ],
-      "value": 4.76190476190476,
-      "unit": "%",
-      "sourceId": "aa-public-terminal-bench-science-aa-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "sourceLabel": "Artificial Analysis public Terminal-Bench-Science v0.1.0 (AA) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "terminalBenchScience",
-      "configurationNote": "AA slug glm-5-3-flash; AA name GLM 5.3 Flash; v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
-    },
-    {
-      "benchmarkId": "terminal-bench-science-aa",
-      "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
       "model": "Gemini 3.8 Flash (high) [R]",
       "modelAliases": [
         "Gemini 3.8 Flash (high) [R]"
@@ -32068,106 +31660,6 @@
     {
       "benchmarkId": "aa-briefcase-rubric-pass-rate",
       "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "model": "Claude Opus 5.5 (max with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (max with fallback) [R]"
-      ],
-      "value": 61.212121212121204,
-      "unit": "%",
-      "sourceId": "aa-public-aa-briefcase-rubric-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
-      "sourceLabel": "Artificial Analysis public AA-Briefcase v1.1 (Rubric Pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "briefcaseBreakdown.rubricPassRate",
-      "configurationNote": "AA slug claude-opus-5-5; AA name Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
-    },
-    {
-      "benchmarkId": "aa-briefcase-rubric-pass-rate",
-      "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "model": "Claude Opus 5.5 (xhigh with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (xhigh with fallback) [R]"
-      ],
-      "value": 60.60606060606061,
-      "unit": "%",
-      "sourceId": "aa-public-aa-briefcase-rubric-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
-      "sourceLabel": "Artificial Analysis public AA-Briefcase v1.1 (Rubric Pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "briefcaseBreakdown.rubricPassRate",
-      "configurationNote": "AA slug claude-opus-5-5-xhigh; AA name Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
-    },
-    {
-      "benchmarkId": "aa-briefcase-rubric-pass-rate",
-      "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "model": "Claude Opus 5.5 (high with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (high with fallback) [R]"
-      ],
-      "value": 58.88888888888889,
-      "unit": "%",
-      "sourceId": "aa-public-aa-briefcase-rubric-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
-      "sourceLabel": "Artificial Analysis public AA-Briefcase v1.1 (Rubric Pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "briefcaseBreakdown.rubricPassRate",
-      "configurationNote": "AA slug claude-opus-5-5-high; AA name Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
-    },
-    {
-      "benchmarkId": "aa-briefcase-rubric-pass-rate",
-      "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "model": "Claude Fable 5.1 (max with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5.1 (max with fallback) [R]"
-      ],
-      "value": 61.51515151515151,
-      "unit": "%",
-      "sourceId": "aa-public-aa-briefcase-rubric-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
-      "sourceLabel": "Artificial Analysis public AA-Briefcase v1.1 (Rubric Pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "briefcaseBreakdown.rubricPassRate",
-      "configurationNote": "AA slug claude-fable-5-1; AA name Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
-    },
-    {
-      "benchmarkId": "aa-briefcase-rubric-pass-rate",
-      "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "model": "Claude Fable 5.1 (xhigh with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5.1 (xhigh with fallback) [R]"
-      ],
-      "value": 60.60606060606061,
-      "unit": "%",
-      "sourceId": "aa-public-aa-briefcase-rubric-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
-      "sourceLabel": "Artificial Analysis public AA-Briefcase v1.1 (Rubric Pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "briefcaseBreakdown.rubricPassRate",
-      "configurationNote": "AA slug claude-fable-5-1-xhigh; AA name Claude Fable 5.1 (Adaptive Reasoning, Xhigh Effort, Default Fallback); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
-    },
-    {
-      "benchmarkId": "aa-briefcase-rubric-pass-rate",
-      "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
       "model": "GPT-6 Astra (max) [R]",
       "modelAliases": [
         "GPT-6 Astra (max) [R]"
@@ -32184,26 +31676,6 @@
       "scoreOrigin": "aa-public-evaluation-page",
       "scoreSelection": "briefcaseBreakdown.rubricPassRate",
       "configurationNote": "AA slug gpt-6-astra; AA name GPT-6 Astra (max); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
-    },
-    {
-      "benchmarkId": "aa-briefcase-rubric-pass-rate",
-      "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "model": "Claude Opus 5.5 (medium with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (medium with fallback) [R]"
-      ],
-      "value": 56.96969696969697,
-      "unit": "%",
-      "sourceId": "aa-public-aa-briefcase-rubric-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
-      "sourceLabel": "Artificial Analysis public AA-Briefcase v1.1 (Rubric Pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "briefcaseBreakdown.rubricPassRate",
-      "configurationNote": "AA slug claude-opus-5-5-medium; AA name Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
     },
     {
       "benchmarkId": "aa-briefcase-rubric-pass-rate",
@@ -32408,26 +31880,6 @@
     {
       "benchmarkId": "aa-briefcase-rubric-pass-rate",
       "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "model": "Step 5 Preview [R]",
-      "modelAliases": [
-        "Step 5 Preview [R]"
-      ],
-      "value": 47.77777777777778,
-      "unit": "%",
-      "sourceId": "aa-public-aa-briefcase-rubric-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
-      "sourceLabel": "Artificial Analysis public AA-Briefcase v1.1 (Rubric Pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "briefcaseBreakdown.rubricPassRate",
-      "configurationNote": "AA slug step-5; AA name Step 5 Preview; 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
-    },
-    {
-      "benchmarkId": "aa-briefcase-rubric-pass-rate",
-      "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
       "model": "Kimi K3 (max) [R]",
       "modelAliases": [
         "Kimi K3 (max) [R]"
@@ -32444,26 +31896,6 @@
       "scoreOrigin": "aa-public-evaluation-page",
       "scoreSelection": "briefcaseBreakdown.rubricPassRate",
       "configurationNote": "AA slug kimi-k3; AA name Kimi K3 (max); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
-    },
-    {
-      "benchmarkId": "aa-briefcase-rubric-pass-rate",
-      "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "model": "GLM-5.3-Flash [R]",
-      "modelAliases": [
-        "GLM-5.3-Flash [R]"
-      ],
-      "value": 46.35897435897436,
-      "unit": "%",
-      "sourceId": "aa-public-aa-briefcase-rubric-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
-      "sourceLabel": "Artificial Analysis public AA-Briefcase v1.1 (Rubric Pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "briefcaseBreakdown.rubricPassRate",
-      "configurationNote": "AA slug glm-5-3-flash; AA name GLM 5.3 Flash; 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
     },
     {
       "benchmarkId": "aa-briefcase-rubric-pass-rate",
@@ -32688,86 +32120,6 @@
     {
       "benchmarkId": "harvey-lab-aa-all-pass-rate",
       "benchmarkLabel": "Harvey LAB-AA (All-pass Rate)",
-      "model": "Claude Opus 5.5 (max with fallback) [R]",
-      "modelAliases": [
-        "Claude Opus 5.5 (max with fallback) [R]"
-      ],
-      "value": 8.333333333333332,
-      "unit": "%",
-      "sourceId": "aa-public-harvey-lab-aa-all-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/harvey-lab-aa?eval-score=all-pass-rate",
-      "sourceLabel": "Artificial Analysis public Harvey LAB-AA (All-pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "harveyLabBreakdown.ungatedAverageAllPass",
-      "configurationNote": "AA slug claude-opus-5-5; AA name Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback); 120 private legal tasks; all rubric criteria must pass."
-    },
-    {
-      "benchmarkId": "harvey-lab-aa-all-pass-rate",
-      "benchmarkLabel": "Harvey LAB-AA (All-pass Rate)",
-      "model": "Claude Fable 5.1 (max with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5.1 (max with fallback) [R]"
-      ],
-      "value": 14.166666666666666,
-      "unit": "%",
-      "sourceId": "aa-public-harvey-lab-aa-all-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/harvey-lab-aa?eval-score=all-pass-rate",
-      "sourceLabel": "Artificial Analysis public Harvey LAB-AA (All-pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "harveyLabBreakdown.ungatedAverageAllPass",
-      "configurationNote": "AA slug claude-fable-5-1; AA name Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback); 120 private legal tasks; all rubric criteria must pass."
-    },
-    {
-      "benchmarkId": "harvey-lab-aa-all-pass-rate",
-      "benchmarkLabel": "Harvey LAB-AA (All-pass Rate)",
-      "model": "Claude Fable 5.1 (xhigh with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5.1 (xhigh with fallback) [R]"
-      ],
-      "value": 16.666666666666664,
-      "unit": "%",
-      "sourceId": "aa-public-harvey-lab-aa-all-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/harvey-lab-aa?eval-score=all-pass-rate",
-      "sourceLabel": "Artificial Analysis public Harvey LAB-AA (All-pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "harveyLabBreakdown.ungatedAverageAllPass",
-      "configurationNote": "AA slug claude-fable-5-1-xhigh; AA name Claude Fable 5.1 (Adaptive Reasoning, Xhigh Effort, Default Fallback); 120 private legal tasks; all rubric criteria must pass."
-    },
-    {
-      "benchmarkId": "harvey-lab-aa-all-pass-rate",
-      "benchmarkLabel": "Harvey LAB-AA (All-pass Rate)",
-      "model": "Claude Fable 5.1 (high with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5.1 (high with fallback) [R]"
-      ],
-      "value": 13.333333333333334,
-      "unit": "%",
-      "sourceId": "aa-public-harvey-lab-aa-all-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/harvey-lab-aa?eval-score=all-pass-rate",
-      "sourceLabel": "Artificial Analysis public Harvey LAB-AA (All-pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "harveyLabBreakdown.ungatedAverageAllPass",
-      "configurationNote": "AA slug claude-fable-5-1-high; AA name Claude Fable 5.1 (Adaptive Reasoning, High Effort, Default Fallback); 120 private legal tasks; all rubric criteria must pass."
-    },
-    {
-      "benchmarkId": "harvey-lab-aa-all-pass-rate",
-      "benchmarkLabel": "Harvey LAB-AA (All-pass Rate)",
       "model": "Claude Opus 5 (max) [R]",
       "modelAliases": [
         "Claude Opus 5 (max) [R]"
@@ -32784,46 +32136,6 @@
       "scoreOrigin": "aa-public-evaluation-page",
       "scoreSelection": "harveyLabBreakdown.ungatedAverageAllPass",
       "configurationNote": "AA slug claude-opus-5; AA name Claude Opus 5 (Adaptive Reasoning, Max Effort); 120 private legal tasks; all rubric criteria must pass."
-    },
-    {
-      "benchmarkId": "harvey-lab-aa-all-pass-rate",
-      "benchmarkLabel": "Harvey LAB-AA (All-pass Rate)",
-      "model": "Claude Fable 5 (with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5 (with fallback) [R]"
-      ],
-      "value": 14.166666666666666,
-      "unit": "%",
-      "sourceId": "aa-public-harvey-lab-aa-all-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/harvey-lab-aa?eval-score=all-pass-rate",
-      "sourceLabel": "Artificial Analysis public Harvey LAB-AA (All-pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "harveyLabBreakdown.ungatedAverageAllPass",
-      "configurationNote": "AA slug claude-fable-5; AA name Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback); 120 private legal tasks; all rubric criteria must pass."
-    },
-    {
-      "benchmarkId": "harvey-lab-aa-all-pass-rate",
-      "benchmarkLabel": "Harvey LAB-AA (All-pass Rate)",
-      "model": "Claude Fable 5.1 (medium with fallback) [R]",
-      "modelAliases": [
-        "Claude Fable 5.1 (medium with fallback) [R]"
-      ],
-      "value": 14.166666666666666,
-      "unit": "%",
-      "sourceId": "aa-public-harvey-lab-aa-all-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/harvey-lab-aa?eval-score=all-pass-rate",
-      "sourceLabel": "Artificial Analysis public Harvey LAB-AA (All-pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "harveyLabBreakdown.ungatedAverageAllPass",
-      "configurationNote": "AA slug claude-fable-5-1-medium; AA name Claude Fable 5.1 (Adaptive Reasoning, Medium Effort, Default Fallback); 120 private legal tasks; all rubric criteria must pass."
     },
     {
       "benchmarkId": "harvey-lab-aa-all-pass-rate",
@@ -33153,7 +32465,12 @@
       "benchmarkLabel": "Chess Puzzles v1.1.6 (Epoch run)",
       "model": "Qwen3 30B [R]",
       "modelAliases": [
-        "Qwen3 30B [R]"
+        "Qwen3 30B [R]",
+        "Qwen3-30B-A3B",
+        "Qwen3-30B-A3B-Instruct",
+        "Qwen/Qwen3-30B-A3B",
+        "qwen3-30b-a3b-instruct-reasoning",
+        "qwen3-30b-a3b"
       ],
       "value": 4.0,
       "unit": "%",
@@ -33213,7 +32530,11 @@
       "benchmarkLabel": "Chess Puzzles v1.1.6 (Epoch run)",
       "model": "Qwen2.5 Instruct 32B",
       "modelAliases": [
-        "Qwen2.5 Instruct 32B"
+        "Qwen2.5 Instruct 32B",
+        "Qwen2.5-32B-Instruct",
+        "Qwen/Qwen2.5-32B-Instruct",
+        "qwen2.5-32b-instruct",
+        "qwen2-5-32b-instruct"
       ],
       "value": 0.0,
       "unit": "%",
@@ -33494,7 +32815,11 @@
       "benchmarkLabel": "Chess Puzzles v1.1.6 (Epoch run)",
       "model": "Qwen3 32B [R]",
       "modelAliases": [
-        "Qwen3 32B [R]"
+        "Qwen3 32B [R]",
+        "Qwen3-32B",
+        "Qwen3-32B-Instruct",
+        "Qwen/Qwen3-32B",
+        "qwen3-32b-instruct-reasoning"
       ],
       "value": 5.0,
       "unit": "%",
