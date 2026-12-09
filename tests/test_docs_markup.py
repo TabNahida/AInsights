@@ -5,7 +5,11 @@ import unittest
 from pathlib import Path
 
 from ainsights.ranking.policy import ACTIVE_POLICY, BOARD_ORDER, BOARD_POOL_SPECS, BOARD_WEIGHTS
-from ainsights.site.templates import compute_js_version
+from ainsights.site.templates import (
+    _short_hash_bytes,
+    compute_js_version,
+    compute_manifest_version,
+)
 from scripts.build_docs_site import load_provider_pricing
 
 
@@ -35,9 +39,8 @@ class DocsMarkupTests(unittest.TestCase):
     def test_app_pages_reference_synced_manifest_css_and_es_module_versions(self):
         root = Path(__file__).resolve().parents[1]
         docs_dir = root / "docs"
-        manifest_bytes = (docs_dir / "data" / "manifest.json").read_bytes()
-        expected_manifest = hashlib.sha256(manifest_bytes).hexdigest()[:12]
-        expected_css = hashlib.sha256((docs_dir / "styles.css").read_bytes()).hexdigest()[:12]
+        expected_manifest = compute_manifest_version(docs_dir / "data")
+        expected_css = _short_hash_bytes((docs_dir / "styles.css").read_bytes())
         expected_js = compute_js_version(docs_dir / "js")
 
         app_pages = [

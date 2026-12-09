@@ -30,7 +30,7 @@ REPO_URL = "https://github.com/TabNahida/AInsights"
 
 
 def _short_hash_bytes(payload: bytes) -> str:
-    return hashlib.sha256(payload).hexdigest()[:12]
+    return hashlib.sha256(payload.replace(b"\r\n", b"\n")).hexdigest()[:12]
 
 
 def bundle_css(
@@ -51,15 +51,16 @@ def bundle_css(
 
 
 def compute_js_version(js_dir: Path = DOCS_DIR / "js") -> str:
-    """Hash all ES modules under docs/js/ to produce one deterministic cache key."""
+    """Hash all ES modules under docs/js/ to produce one OS-independent cache key."""
 
     if not js_dir.exists():
         return "000000000000"
     digest = hashlib.sha256()
-    for path in sorted(js_dir.rglob("*.js")):
-        digest.update(str(path.relative_to(js_dir)).encode("utf-8"))
+    paths = sorted(js_dir.rglob("*.js"), key=lambda path: path.relative_to(js_dir).as_posix())
+    for path in paths:
+        digest.update(path.relative_to(js_dir).as_posix().encode("utf-8"))
         digest.update(b"\0")
-        digest.update(path.read_bytes())
+        digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
         digest.update(b"\0")
     return digest.hexdigest()[:12]
 
