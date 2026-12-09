@@ -1,24 +1,24 @@
 {
   "method_id": "aindex_scheme18",
   "candidate_id": "v5_partial_credit_geometric_logsumexp_residual_t1_independent_audit_mean_plus_sqrt2_sd",
-  "calibration_population_size": 130,
-  "bonus_cap_per_board": 20.14767213756614,
+  "calibration_population_size": 132,
+  "bonus_cap_per_board": 20.05876484202428,
   "cap_rule": "mean_plus_sqrt2_sd",
   "exact_reuses_deduplicated_calibration": true,
   "variant_group": {
     "ranking_grain": "variant_group",
-    "row_count": 130,
-    "unique_slugs": 130,
-    "unique_variant_groups": 130,
+    "row_count": 132,
+    "unique_slugs": 132,
+    "unique_variant_groups": 132,
     "max_final_score_identity_error": 0.0,
     "passed": true,
     "failures": []
   },
   "exact_config": {
     "ranking_grain": "exact_config",
-    "row_count": 173,
-    "unique_slugs": 173,
-    "unique_variant_groups": 130,
+    "row_count": 175,
+    "unique_slugs": 175,
+    "unique_variant_groups": 132,
     "max_final_score_identity_error": 0.0,
     "passed": true,
     "failures": []
@@ -26,9 +26,9 @@
   "passed": true,
   "core_eligibility": {
     "variant_group": {
-      "requested_count": 148,
-      "eligible_count": 130,
-      "excluded_count": 18,
+      "requested_count": 149,
+      "eligible_count": 132,
+      "excluded_count": 17,
       "excluded_models": [
         {
           "slug": "gpt-5-4",
@@ -174,17 +174,6 @@
           }
         },
         {
-          "slug": "qwen3-5-35b-a3b",
-          "missing_core": {
-            "coding": [
-              "SciCode"
-            ],
-            "knowledge-science": [
-              "SciCode"
-            ]
-          }
-        },
-        {
           "slug": "glm-4-6-reasoning",
           "missing_core": {
             "coding": [
@@ -231,8 +220,8 @@
       ]
     },
     "exact_config": {
-      "requested_count": 174,
-      "eligible_count": 173,
+      "requested_count": 176,
+      "eligible_count": 175,
       "excluded_count": 1,
       "excluded_models": [
         {
@@ -257,10 +246,10 @@
     "extension_aggregator": "logsumexp_residual_t1",
     "extension_pool": "independent_audit",
     "cap_rule": "mean_plus_sqrt2_sd",
-    "bonus_cap_per_board": 20.14767213756614,
-    "pooled_positive_residual_count": 376,
-    "pooled_positive_residual_mean": 8.863392671849432,
-    "pooled_positive_residual_population_sd": 7.979190531012395,
+    "bonus_cap_per_board": 20.05876484202428,
+    "pooled_positive_residual_count": 379,
+    "pooled_positive_residual_mean": 8.838766639170357,
+    "pooled_positive_residual_population_sd": 7.9337368141388875,
     "board_order": [
       "coding",
       "agentic-tool-work",
@@ -269,7 +258,7 @@
       "instruction-context"
     ],
     "board_points_max": 20.0,
-    "population_size": 130,
+    "population_size": 132,
     "population_slugs": [
       "g9v3-39a5b",
       "qwen3-14b-instruct-reasoning",
@@ -350,6 +339,7 @@
       "muse-spark-1-1",
       "muse-spark-1-2",
       "muse-spark-1-3-xhigh",
+      "muse-spark-open",
       "minimax-m2-7",
       "minimax-m3",
       "devstral-2",
@@ -385,6 +375,7 @@
       "o3-mini-high",
       "minicpm5-2b",
       "a-x-k2",
+      "agnes-2-5-pro-beta",
       "grok-4-3",
       "grok-4-5",
       "grok-4-6",
@@ -482,6 +473,7 @@
       "muse spark 1 1",
       "muse spark 1 2",
       "muse spark 1 3",
+      "muse spark open",
       "minimax m2 7",
       "minimax m3",
       "devstral 2",
@@ -517,6 +509,7 @@
       "o3 mini",
       "minicpm5 2b",
       "a x k2",
+      "agnes 2 5 pro beta",
       "grok 4 3",
       "grok 4 5",
       "grok 4 6",
@@ -551,9 +544,9 @@
             "score_key": "Terminal-Bench v2.1",
             "canonical_family": "terminal-bench-v2-1",
             "enabled": true,
-            "observed_count": 130,
-            "slope": 2.166289445324764,
-            "intercept": -43.67036094926068
+            "observed_count": 132,
+            "slope": 2.16140901570301,
+            "intercept": -43.5144687005813
           },
           {
             "item_id": "swe-bench-pro",
@@ -591,9 +584,9 @@
             "score_key": "Terminal-Bench v2.1",
             "canonical_family": "terminal-bench-v2-1",
             "enabled": true,
-            "observed_count": 130,
-            "slope": 1.0457174297818346,
-            "intercept": -18.34658060980057
+            "observed_count": 132,
+            "slope": 1.0494523319614373,
+            "intercept": -18.4482965121773
           },
           {
             "item_id": "tau2-bench-telecom-aa",
@@ -609,9 +602,9 @@
             "score_key": "τ³-Banking",
             "canonical_family": "tau3-banking",
             "enabled": true,
-            "observed_count": 128,
-            "slope": 0.43622722633811734,
-            "intercept": -6.868747913985111
+            "observed_count": 129,
+            "slope": 0.43839585240627005,
+            "intercept": -6.945541565636471
           },
           {
             "item_id": "apex-agents-aa",
@@ -723,9 +716,9 @@
             "score_key": "MMMU-Pro",
             "canonical_family": "mmmu-pro",
             "enabled": true,
-            "observed_count": 62,
-            "slope": 0.7581399508445743,
-            "intercept": 40.60019196286139
+            "observed_count": 64,
+            "slope": 0.7571054458939159,
+            "intercept": 40.68435713486334
           },
           {
             "item_id": "mmlu-pro",
