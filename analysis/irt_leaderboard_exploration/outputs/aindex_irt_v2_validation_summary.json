@@ -2,32 +2,32 @@
   "method_id": "aindex_irt_v2",
   "candidate_id": "irt_v2_2pl_fresh60",
   "policy_version": "aindex-irt-v2-2pl-fresh60-2026-12-09",
-  "calibration_population_size": 542,
-  "freshness_reference_date": "2026-12-08",
-  "freshness_cutoff_date": "2026-10-09",
+  "calibration_population_size": 543,
+  "freshness_reference_date": "2026-12-10",
+  "freshness_cutoff_date": "2026-10-11",
   "exact_reuses_deduplicated_calibration": true,
   "variant_group": {
     "ranking_grain": "variant_group",
-    "row_count": 433,
-    "unique_slugs": 433,
-    "unique_variant_groups": 433,
+    "row_count": 434,
+    "unique_slugs": 434,
+    "unique_variant_groups": 434,
     "max_final_score_identity_error": 0.0,
     "passed": true,
     "failures": []
   },
   "exact_config": {
     "ranking_grain": "exact_config",
-    "row_count": 664,
-    "unique_slugs": 664,
-    "unique_variant_groups": 433,
+    "row_count": 665,
+    "unique_slugs": 665,
+    "unique_variant_groups": 434,
     "max_final_score_identity_error": 0.0,
     "passed": true,
     "failures": []
   },
   "eligibility": {
     "variant_group": {
-      "requested_count": 542,
-      "eligible_count": 433,
+      "requested_count": 543,
+      "eligible_count": 434,
       "excluded_count": 109,
       "excluded_models": [
         {
@@ -996,8 +996,8 @@
       ]
     },
     "exact_config": {
-      "requested_count": 782,
-      "eligible_count": 664,
+      "requested_count": 783,
+      "eligible_count": 665,
       "excluded_count": 118,
       "excluded_models": [
         {
