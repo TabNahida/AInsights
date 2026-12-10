@@ -17,8 +17,8 @@
   },
   "exact_config": {
     "ranking_grain": "exact_config",
-    "row_count": 665,
-    "unique_slugs": 665,
+    "row_count": 669,
+    "unique_slugs": 669,
     "unique_variant_groups": 434,
     "max_final_score_identity_error": 0.0,
     "passed": true,
@@ -996,8 +996,8 @@
       ]
     },
     "exact_config": {
-      "requested_count": 783,
-      "eligible_count": 665,
+      "requested_count": 787,
+      "eligible_count": 669,
       "excluded_count": 118,
       "excluded_models": [
         {
