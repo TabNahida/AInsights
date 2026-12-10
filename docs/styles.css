@@ -6444,7 +6444,8 @@ tbody tr:hover {
 /* ==========================================================================
    09. Precision Research Editorial Redesign
    Calm cool-slate surfaces, single emerald-teal accent (#0d7a6f), unified
-   14px/10px/999px radius system, single-row topbar, and refined data tables.
+   14px/10px/999px radius system, true single-row centered topbar, open-canvas
+   section rhythm (no card-inside-card clutter), and spacious Top-30 bars.
    ========================================================================== */
 
 :root {
@@ -6453,13 +6454,13 @@ tbody tr:hover {
   --ink-soft: #1e293b;
   --muted: #475569;
   --muted-2: #64748b;
-  --line: rgba(15, 23, 42, 0.09);
+  --line: rgba(15, 23, 42, 0.085);
   --line-strong: rgba(15, 23, 42, 0.16);
   --surface: #ffffff;
   --surface-raised: #ffffff;
   --surface-subtle: #f8fafc;
   --wash: #f5f7fb;
-  --wash-2: #eef2f7;
+  --wash-2: #edf1f7;
   --accent: #0d7a6f;
   --accent-strong: #095c54;
   --accent-soft: rgba(13, 122, 111, 0.09);
@@ -6472,16 +6473,16 @@ tbody tr:hover {
   --radius-card: 14px;
   --radius-control: 10px;
   --radius-pill: 999px;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -12px rgba(15, 23, 42, 0.08);
-  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px -6px rgba(15, 23, 42, 0.06);
-  --shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 32px -12px rgba(15, 23, 42, 0.12);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -6px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.05), 0 16px 32px -14px rgba(15, 23, 42, 0.12);
   --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Segoe UI Variable", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 body {
   background:
-    radial-gradient(1200px 420px at 50% -140px, rgba(13, 122, 111, 0.065), transparent 70%),
+    radial-gradient(1100px 380px at 50% -120px, rgba(13, 122, 111, 0.06), transparent 70%),
     var(--wash);
   background-size: auto;
   color: var(--ink);
@@ -6503,36 +6504,44 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---- Sleek Single-Row Sticky Topbar (<= 72px on desktop) ---- */
-.topbar {
+/* ---- True Single-Row Centered Sticky Topbar (64px) ---- */
+/* Specificity intentionally beats legacy `.topbar > div:first-child` in 06-theme-polish-responsive.css */
+header.topbar {
   position: sticky;
   top: 0;
   z-index: 60;
   display: block;
-  padding: 0 clamp(14px, 3vw, 36px);
+  width: 100%;
+  padding: 0 clamp(16px, 3vw, 40px);
   border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 18px -10px rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 20px -14px rgba(15, 23, 42, 0.1);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .topbar {
+  header.topbar {
     background: #ffffff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 }
 
-.topbar-inner {
+header.topbar > div.topbar-inner:first-child {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
+  width: 100%;
+  max-width: 1280px;
   min-height: 64px;
-  max-width: 1460px;
   margin-inline: auto;
+}
+
+body[data-page="ranking"] header.topbar > div.topbar-inner:first-child {
+  max-width: 1460px;
 }
 
 .brand-lockup {
@@ -6564,15 +6573,15 @@ select:focus-visible {
 
 .brand-text {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 7px;
 }
 
 .brand-text h1 {
   margin: 0;
   font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 850;
+  letter-spacing: -0.03em;
   line-height: 1;
   color: var(--ink);
 }
@@ -6590,8 +6599,44 @@ select:focus-visible {
   line-height: 1.3;
 }
 
-.topbar-nav {
-  flex: 0 1 auto;
+/* Borderless clean navigation links centered in the topbar */
+header.topbar .topbar-nav.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+header.topbar .topbar-nav.segmented-control button {
+  min-height: 34px;
+  border: 0;
+  border-right: 0;
+  border-radius: 9px;
+  padding: 0 13px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+header.topbar .topbar-nav.segmented-control button:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+  background: var(--wash-2);
+  box-shadow: none;
+}
+
+header.topbar .topbar-nav.segmented-control button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 750;
+  box-shadow: none;
 }
 
 .topbar-meta {
@@ -6601,37 +6646,16 @@ select:focus-visible {
   flex: 0 0 auto;
 }
 
-.topbar .source-block {
+.source-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted-2);
-  white-space: nowrap;
-}
-
-.topbar .source-block #updatedAt {
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-
-.topbar .source-block a:not(.source-badge) {
-  color: var(--muted);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.topbar .source-block a:not(.source-badge):hover {
-  color: var(--accent);
-}
-
-.source-badge {
+  min-height: 32px;
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-pill);
-  padding: 4px 10px;
+  padding: 0 12px;
   color: var(--accent);
   background: var(--accent-soft);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -6644,10 +6668,12 @@ select:focus-visible {
 }
 
 .methodology-topbar-links {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
 }
 
-/* ---- Modern Pill Segmented Controls ---- */
+/* ---- Modern Pill Segmented Controls (Language, View Switch, Filters) ---- */
 .segmented-control {
   display: inline-flex;
   align-items: center;
@@ -6657,12 +6683,14 @@ select:focus-visible {
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: var(--wash-2);
+  box-shadow: none;
   overflow: visible;
 }
 
 .segmented-control button {
   min-height: 28px;
   border: 0;
+  border-right: 0;
   border-radius: 7px;
   padding: 0 12px;
   color: var(--muted);
@@ -6675,55 +6703,64 @@ select:focus-visible {
 
 .segmented-control button:hover:not([aria-pressed="true"]) {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: none;
 }
 
 .segmented-control button[aria-pressed="true"] {
+  border-color: transparent;
   color: var(--ink);
   background: #ffffff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(15, 23, 42, 0.04);
 }
 
 .segmented-control.compact {
-  min-height: 34px;
+  min-height: 32px;
   padding: 3px;
 }
 
 .segmented-control.compact button {
   min-height: 26px;
   padding: 0 10px;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
-/* Preset tabs in Full Ranking */
+/* Preset pills on Full Ranking */
+.preset-row {
+  gap: 8px;
+}
+
 .preset-row button {
   min-height: 36px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
-  padding: 0 15px;
+  padding: 0 16px;
   color: var(--muted);
   background: #ffffff;
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
+  box-shadow: none;
 }
 
 .preset-row button:hover:not([aria-selected="true"]) {
   border-color: var(--line-strong);
   color: var(--ink);
+  background: var(--surface-subtle);
+  box-shadow: none;
 }
 
 .preset-row button[aria-selected="true"] {
   border-color: var(--accent);
   color: #ffffff;
   background: var(--accent);
-  box-shadow: 0 4px 12px -4px rgba(13, 122, 111, 0.5);
+  box-shadow: 0 6px 14px -6px rgba(13, 122, 111, 0.55);
 }
 
-/* ---- Main Canvas & Unified Card Surfaces ---- */
+/* ---- Generous Canvas Rhythm & Unified Card Surfaces ---- */
 main {
-  gap: 20px;
-  padding: 22px clamp(14px, 3vw, 36px) 48px;
+  gap: 28px;
+  padding: 28px clamp(16px, 3vw, 40px) 56px;
 }
 
 .home-view,
@@ -6734,7 +6771,7 @@ main {
 .benchmark-view,
 .compare-view,
 .provider-view {
-  gap: 20px;
+  gap: 28px;
 }
 
 .controls,
@@ -6752,7 +6789,7 @@ main {
   box-shadow: var(--shadow);
 }
 
-/* Remove loud 3px dual-color stripes stamped on every card */
+/* Remove loud 3px dual-color gradient bars stamped on every card */
 .chart-shell::before,
 .detail-section::before,
 .controls::before,
@@ -6762,7 +6799,18 @@ main {
 
 .chart-shell,
 .detail-section {
-  padding: 22px 24px;
+  padding: 24px 28px;
+}
+
+/* Open-canvas sections: eliminate box-inside-box clutter for Latest Models & Source Explorer */
+.latest-models-shell,
+.chart-shell.source-explorer {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .chart-head {
@@ -6772,9 +6820,9 @@ main {
 
 .chart-head h2,
 .detail-section-head h2 {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 
@@ -6815,37 +6863,37 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 24px 28px;
+  gap: 28px;
+  padding: 28px 32px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background:
-    radial-gradient(560px 240px at 96% 10%, rgba(13, 122, 111, 0.08), transparent 70%),
+    radial-gradient(520px 220px at 96% 12%, rgba(13, 122, 111, 0.085), transparent 72%),
     #ffffff;
   box-shadow: var(--shadow);
-  animation: ainsights-fade-up 0.36s ease both;
+  animation: ainsights-fade-up 0.34s ease both;
 }
 
 .home-hero-copy {
   display: grid;
   gap: 8px;
-  max-width: 68ch;
+  max-width: 64ch;
   min-width: 0;
 }
 
 .home-hero-copy h2 {
   margin: 0;
-  font-size: clamp(22px, 2.3vw, 28px);
+  font-size: clamp(23px, 2.3vw, 29px);
   font-weight: 850;
   letter-spacing: -0.03em;
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--ink);
 }
 
 .home-hero-copy p {
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.55;
 }
 
@@ -6862,7 +6910,7 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 42px;
   padding: 0 18px;
   border-radius: var(--radius-control);
   font-size: 13.5px;
@@ -6876,7 +6924,7 @@ main {
   border: 1px solid var(--accent);
   background: var(--accent);
   color: #ffffff;
-  box-shadow: 0 6px 18px -6px rgba(13, 122, 111, 0.55);
+  box-shadow: 0 8px 20px -8px rgba(13, 122, 111, 0.6);
 }
 
 .hero-cta-primary:hover {
@@ -6906,12 +6954,12 @@ main {
 
 /* ---- Summary KPI Cards (.home-metrics) ---- */
 .home-metrics {
-  gap: 14px;
+  gap: 16px;
 }
 
 .home-metric {
-  min-height: 114px;
-  padding: 18px 18px 16px;
+  min-height: 118px;
+  padding: 18px 16px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: #ffffff;
@@ -6936,24 +6984,32 @@ main {
 
 .home-metric-label {
   color: var(--muted-2);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 750;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .home-metric.is-leader .home-metric-label {
   color: var(--accent);
 }
 
+.home-metric-model {
+  gap: 8px;
+}
+
 .home-metric-model strong {
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 800;
   letter-spacing: -0.015em;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
 }
 
 .home-metric-number {
   font-family: var(--font-mono);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -6965,53 +7021,104 @@ main {
   color: var(--muted);
 }
 
-/* ---- Latest Model Cards ---- */
+/* ---- Latest Model Cards (Airy Open-Canvas Grid) ---- */
+.latest-models {
+  gap: 16px;
+}
+
 .latest-model-card {
+  padding: 18px 20px;
+  gap: 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface-subtle);
-  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .latest-model-card:hover {
-  background: #ffffff;
   border-color: var(--accent-border);
   box-shadow: var(--shadow-hover);
   transform: translateY(-2px);
 }
 
-.latest-model-score b {
+.latest-model-date {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted-2);
   font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
-/* ---- Top-30 Bar Chart & Top-3 Medal Badges ---- */
+.latest-model-compare .compare-entry-link {
+  border-color: var(--line);
+  background: var(--surface-subtle);
+  color: var(--muted);
+  border-radius: 8px;
+}
+
+.latest-model-compare .compare-entry-link:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.latest-model-meta {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.latest-model-score b {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* ---- Spacious Single-Column Home Top Leaderboard (No Clipping, No Card-in-Card) ---- */
 .top-bars {
-  gap: 8px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 4px 0 0;
+  border-top: 1px solid var(--line);
 }
 
 .top-bar-item {
-  grid-template-columns: 44px minmax(180px, 1.15fr) minmax(100px, 0.85fr) 104px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #ffffff;
-  padding: 10px 14px;
-  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  display: grid;
+  grid-template-columns: 48px minmax(220px, 320px) minmax(180px, 1fr) 136px;
+  align-items: center;
+  gap: 16px;
+  min-height: 54px;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  overflow: visible;
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.top-bar-item:last-child {
+  border-bottom: 0;
 }
 
 .top-bar-item:hover {
-  border-color: var(--accent-border);
   background: var(--surface-subtle);
-  box-shadow: var(--shadow-soft);
-  transform: translateX(2px);
+  box-shadow: none;
+  transform: none;
 }
 
 .top-bar-rank,
 .histogram-rank {
   display: inline-grid;
   place-items: center;
-  min-width: 34px;
+  width: 38px;
+  min-width: 38px;
   height: 28px;
-  padding: 0 7px;
+  padding: 0 6px;
   border-radius: 8px;
   background: var(--wash-2);
   color: var(--muted);
@@ -7051,14 +7158,16 @@ tr.is-podium-3 td.rank-col {
 }
 
 tr.is-podium-1 {
-  background: rgba(254, 243, 199, 0.22);
+  background: rgba(254, 243, 199, 0.24);
 }
 
 .top-bar-track,
 .histogram-track {
   height: 10px;
+  border: 0;
   border-radius: var(--radius-pill);
   background: var(--wash-2);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -7075,26 +7184,49 @@ tr.is-podium-1 {
   display: inline-flex;
   align-items: baseline;
   justify-content: flex-end;
-  gap: 5px;
+  gap: 6px;
   font-family: var(--font-mono);
   color: var(--ink);
   white-space: nowrap;
 }
 
 .top-bar-value b {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
 }
 
 .top-bar-se {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--muted-2);
 }
 
-/* ---- Full Ranking Histogram & Table Polish ---- */
-.controls {
+/* ---- Distribution Grid & Source Explorer ---- */
+.insight-grid {
+  gap: 20px;
+}
+
+.source-grid {
+  gap: 14px;
+}
+
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
   padding: 16px 18px;
+}
+
+.source-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ---- Full Ranking Controls, Histogram & Table Polish ---- */
+.controls {
+  padding: 18px 22px;
+  gap: 16px;
 }
 
 .search-label input {
@@ -7115,23 +7247,25 @@ tr.is-podium-1 {
 }
 
 .histogram-list {
-  padding: 12px;
-  gap: 8px;
+  padding: 6px 14px;
+  gap: 0;
 }
 
 .histogram-row {
-  grid-template-columns: 52px minmax(220px, 340px) minmax(180px, 1fr) 114px minmax(78px, auto);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #ffffff;
-  padding: 10px 14px;
-  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  grid-template-columns: 52px minmax(220px, 340px) minmax(180px, 1fr) 136px minmax(82px, auto);
+  gap: 14px;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  transition: background-color 0.14s ease;
 }
 
 .histogram-row:hover {
-  border-color: var(--accent-border);
   background: var(--surface-subtle);
-  box-shadow: var(--shadow-soft);
+  box-shadow: none;
 }
 
 .histogram-score {
@@ -7139,12 +7273,23 @@ tr.is-podium-1 {
   font-size: 14px;
   font-weight: 800;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .histogram-score small.muted {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--muted-2);
+}
+
+.ranking-shell table {
+  min-width: 980px;
+  width: 100%;
+}
+
+.ranking-shell th,
+.ranking-shell td {
+  padding: 11px 12px;
 }
 
 table th {
@@ -7172,6 +7317,7 @@ table tbody tr:hover {
   height: 6px;
   border-radius: var(--radius-pill);
   background: var(--wash-2);
+  box-shadow: none;
 }
 
 .score-bar span {
@@ -7194,7 +7340,6 @@ table tbody tr:hover {
   color: var(--accent);
 }
 
-/* ---- Provider Icon Tile ---- */
 .provider-icon {
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -7205,43 +7350,67 @@ table tbody tr:hover {
 /* ---- Detail, Compare, Benchmark & Methodology Cohesion ---- */
 .detail-hero {
   border-radius: var(--radius-card);
+  padding: 24px 28px;
 }
 
 .methodology-hero {
-  padding: 24px 28px;
+  padding: 28px 32px;
   background:
-    radial-gradient(560px 240px at 96% 10%, rgba(13, 122, 111, 0.08), transparent 70%),
+    radial-gradient(520px 220px at 96% 12%, rgba(13, 122, 111, 0.085), transparent 72%),
     #ffffff;
 }
 
 .methodology-hero h2 {
-  font-size: clamp(22px, 2.3vw, 28px);
+  font-size: clamp(23px, 2.3vw, 29px);
   font-weight: 850;
   letter-spacing: -0.03em;
 }
 
 .methodology-card {
-  padding: 20px 22px;
+  padding: 22px 26px;
 }
 
 .methodology-card h3 {
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 800;
   letter-spacing: -0.015em;
 }
 
+/* ---- Clean Footer with Timestamp & Data Source ---- */
 .site-footer {
-  max-width: 1460px;
-  margin-inline: auto;
-  padding: 8px clamp(14px, 3vw, 36px) 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  max-width: 1280px;
+  margin: 12px auto 0;
+  padding: 20px clamp(16px, 3vw, 40px) 40px;
   border-top: 1px solid var(--line);
-  margin-top: 8px;
-  padding-top: 18px;
   font-size: 12.5px;
   color: var(--muted-2);
 }
 
-/* ---- Subtle Entry Keyframe ---- */
+body[data-page="ranking"] .site-footer {
+  max-width: 1460px;
+}
+
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer-meta a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-meta a:hover {
+  text-decoration: underline;
+}
+
 @keyframes ainsights-fade-up {
   from {
     opacity: 0;
@@ -7255,12 +7424,12 @@ table tbody tr:hover {
 
 /* ---- Explicit Responsive Collapse ---- */
 @media (max-width: 1080px) {
-  .topbar-inner {
+  header.topbar > div.topbar-inner:first-child {
     flex-wrap: wrap;
     padding-block: 10px;
     gap: 10px 14px;
   }
-  .topbar-nav {
+  header.topbar .topbar-nav.segmented-control {
     order: 3;
     width: 100%;
     overflow-x: auto;
@@ -7269,13 +7438,24 @@ table tbody tr:hover {
   .home-hero {
     flex-direction: column;
     align-items: flex-start;
-    padding: 20px;
+    padding: 22px 24px;
   }
 }
 
 @media (max-width: 768px) {
-  .topbar .source-block #updatedAt {
-    display: none;
+  main {
+    gap: 20px;
+    padding: 18px 14px 40px;
+  }
+  .home-view,
+  .ranking-view,
+  .sources-view,
+  .methodology-view,
+  .model-view,
+  .benchmark-view,
+  .compare-view,
+  .provider-view {
+    gap: 20px;
   }
   .home-hero-actions {
     width: 100%;
@@ -7287,13 +7467,18 @@ table tbody tr:hover {
   }
   .chart-shell,
   .detail-section {
-    padding: 16px;
+    padding: 18px 16px;
   }
   .top-bar-item {
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .top-bar-track {
+    grid-column: 2 / -1;
   }
   .histogram-row {
     grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 10px;
   }
 }
 

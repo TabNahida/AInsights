@@ -80,17 +80,13 @@ def _topbar_html() -> str:
         '          <span class="brand-mark" aria-hidden="true">AI</span>\n'
         '          <span class="brand-text">\n'
         "            <h1>AInsights</h1>\n"
-        '            <span class="brand-sub">AIndex v2</span>\n'
+        '            <span class="brand-sub">v2</span>\n'
         "          </span>\n"
         "        </a>\n"
         '        <nav class="segmented-control compact topbar-nav" id="pageButtons" aria-label="页面"></nav>\n'
         '        <div class="topbar-meta">\n'
         '          <div class="segmented-control compact" id="languageButtons" role="group" aria-label="语言"></div>\n'
-        '          <div class="source-block">\n'
-        '            <span id="updatedAt">加载中</span>\n'
-        f'            <a id="sourceLink" href="{SOURCE_URL}" target="_blank" rel="noreferrer">数据源</a>\n'
-        '            <a id="sourcesLink" class="source-badge" href="sources.html">全部数据源</a>\n'
-        "          </div>\n"
+        '          <a id="sourcesLink" class="source-badge" href="sources.html">全部数据源</a>\n'
         "        </div>\n"
         "      </div>\n"
         "    </header>"
@@ -98,18 +94,26 @@ def _topbar_html() -> str:
 
 
 def _footer_html(page_id: str) -> str:
+    meta_strip = (
+        '      <div class="footer-meta">'
+        '<span id="updatedAt">加载中</span>'
+        f' · <a id="sourceLink" href="{SOURCE_URL}" target="_blank" rel="noreferrer">数据源</a>'
+        "</div>\n"
+    )
     if page_id == "providers":
         return (
             '    <footer class="site-footer" id="siteFooter">\n'
-            "      数据来源：公开官方定价页、聚合服务目录与列明的估算来源。\n"
-            f'      · <a href="{REPO_URL}" target="_blank" rel="noreferrer">TabNahida/AInsights</a>\n'
+            f"{meta_strip}"
+            "      <div>数据来源：公开官方定价页、聚合服务目录与列明的估算来源。\n"
+            f'      · <a href="{REPO_URL}" target="_blank" rel="noreferrer">TabNahida/AInsights</a></div>\n'
             "    </footer>"
         )
     return (
         '    <footer class="site-footer" id="siteFooter">\n'
-        f'      数据来源：<a href="{SOURCE_URL}" target="_blank" rel="noreferrer">Artificial Analysis</a> '
+        f"{meta_strip}"
+        f'      <div>数据来源：<a href="{SOURCE_URL}" target="_blank" rel="noreferrer">Artificial Analysis</a> '
         "活跃基准与历史桥梁评测源。AIndex v2（连续 2PL-IRT）基于这些观测成绩重新计算。\n"
-        f'      · <a href="{REPO_URL}" target="_blank" rel="noreferrer">TabNahida/AInsights</a>\n'
+        f'      · <a href="{REPO_URL}" target="_blank" rel="noreferrer">TabNahida/AInsights</a></div>\n'
         "    </footer>"
     )
 
@@ -683,7 +687,7 @@ def _render_methodology_html(
           <span class="brand-mark" aria-hidden="true">AI</span>
           <span class="brand-text">
             <h1>AInsights</h1>
-            <span class="brand-sub">AIndex v2</span>
+            <span class="brand-sub">v2</span>
           </span>
         </a>
         <div class="source-block methodology-topbar-links">

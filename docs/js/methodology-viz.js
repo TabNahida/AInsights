@@ -324,7 +324,7 @@ function initFreshnessViz() {
       barBg.setAttribute('width', Math.max(w, tr.start <= pos ? 18 : 0).toFixed(1));
       barBg.setAttribute('fill', state.color);
       barBg.setAttribute('opacity', String(state.opacity));
-      badge.textContent = w > 76 ? state.tier : '';
+      badge.textContent = w > 118 ? state.tier : '';
     }
 
     scrubber.value = String(Math.round(pos));
