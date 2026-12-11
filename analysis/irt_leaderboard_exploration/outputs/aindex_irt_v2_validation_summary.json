@@ -2,7 +2,7 @@
   "method_id": "aindex_irt_v2",
   "candidate_id": "irt_v2_2pl_fresh60",
   "policy_version": "aindex-irt-v2-2pl-fresh60-2026-12-09",
-  "calibration_population_size": 543,
+  "calibration_population_size": 545,
   "freshness_reference_date": "2026-12-10",
   "freshness_cutoff_date": "2026-10-11",
   "exact_reuses_deduplicated_calibration": true,
@@ -17,8 +17,8 @@
   },
   "exact_config": {
     "ranking_grain": "exact_config",
-    "row_count": 669,
-    "unique_slugs": 669,
+    "row_count": 672,
+    "unique_slugs": 672,
     "unique_variant_groups": 434,
     "max_final_score_identity_error": 0.0,
     "passed": true,
@@ -26,9 +26,9 @@
   },
   "eligibility": {
     "variant_group": {
-      "requested_count": 543,
+      "requested_count": 545,
       "eligible_count": 434,
-      "excluded_count": 109,
+      "excluded_count": 111,
       "excluded_models": [
         {
           "slug": "astra-for-law-6-2",
@@ -39,6 +39,17 @@
             "instruction-context"
           ],
           "observed_families": 1
+        },
+        {
+          "slug": "mai-code-2-1",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
         },
         {
           "slug": "qwen-2-5-max",
@@ -672,6 +683,17 @@
           "observed_families": 0
         },
         {
+          "slug": "mai-code-2",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
           "slug": "mistral-8x22b-instruct",
           "missing_boards": [
             "agentic-tool-work",
@@ -996,9 +1018,9 @@
       ]
     },
     "exact_config": {
-      "requested_count": 787,
-      "eligible_count": 669,
-      "excluded_count": 118,
+      "requested_count": 792,
+      "eligible_count": 672,
+      "excluded_count": 120,
       "excluded_models": [
         {
           "slug": "gpt-35-turbo",
@@ -1094,6 +1116,17 @@
             "instruction-context"
           ],
           "observed_families": 3
+        },
+        {
+          "slug": "mai-code-2",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
         },
         {
           "slug": "dbrx",
@@ -1552,6 +1585,17 @@
         },
         {
           "slug": "gpt-3-5-turbo-0613",
+          "missing_boards": [
+            "coding",
+            "agentic-tool-work",
+            "hard-reasoning",
+            "knowledge-science",
+            "instruction-context"
+          ],
+          "observed_families": 0
+        },
+        {
+          "slug": "mai-code-2-1",
           "missing_boards": [
             "coding",
             "agentic-tool-work",
