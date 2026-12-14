@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T05:29:41+00:00",
+  "generatedAt": "2026-12-14T19:00:41+00:00",
   "sources": [
     {
       "id": "openai-gpt-5-5",
@@ -1957,6 +1957,36 @@
       }
     },
     {
+      "id": "official-deepseek-news261214-page",
+      "label": "DeepSeek V4.1 Flash 1214 automatically discovered official release",
+      "url": "https://api-docs.deepseek.com/news/news261214",
+      "rawUrl": "https://api-docs.deepseek.com/news/news261214",
+      "category": "Official release",
+      "collectionStatus": "reference-only; no parseable benchmark table found",
+      "note": "Automatically discovered from a pinned first-party vendor index. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
+      "scoreStatus": "reference",
+      "modelAliases": [
+        "DeepSeek V4.1 Flash 1214",
+        "DeepSeek-V4.1-Flash-1214",
+        "deepseek-v4-1-flash-1214"
+      ],
+      "variantScoped": true,
+      "exactBenchmarkLabelsOnly": true,
+      "configurationConfidence": "release-page-default",
+      "autoDiscoveredVendorPage": true,
+      "vendor": "deepseek",
+      "discoverySourceKey": "deepseek-api-docs-sitemap",
+      "addModelIfMissing": true,
+      "modelMetadata": {
+        "model": "DeepSeek V4.1 Flash 1214",
+        "displayName": "DeepSeek V4.1 Flash 1214",
+        "modelKey": "DeepSeek V4.1 Flash 1214",
+        "slug": "deepseek-v4-1-flash-1214",
+        "creator": "DeepSeek",
+        "modelUrl": "https://api-docs.deepseek.com/news/news261214"
+      }
+    },
+    {
       "id": "hf-xiaomimimo-mimo-v2-6-flash-mopd-card",
       "label": "MiMo-V2.6-Flash-MOPD official model card",
       "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
@@ -3015,6 +3045,13 @@
       "icon": "FC"
     },
     {
+      "id": "frontiercode-v1-1-main-cognition",
+      "label": "FrontierCode v1.1 Main (Cognition run)",
+      "category": "Agentic coding",
+      "unit": "%",
+      "icon": "FC"
+    },
+    {
       "id": "swe-bench-verified",
       "label": "SWE-bench Verified",
       "category": "Agentic coding",
@@ -4009,6 +4046,13 @@
       "icon": "FM4"
     },
     {
+      "id": "frontiermath-tier-4-v2-epoch",
+      "label": "FrontierMath Tier 4 v2 (Epoch run)",
+      "category": "Academic reasoning",
+      "unit": "%",
+      "icon": "FM4"
+    },
+    {
       "id": "openai-mrcr-v2-256k-512k",
       "label": "OpenAI MRCR v2 8-needle 256K-512K",
       "category": "Long context",
@@ -4042,6 +4086,104 @@
       "category": "Abstract reasoning",
       "unit": "%",
       "icon": "ARC3"
+    },
+    {
+      "id": "arc-agi-3-standard",
+      "label": "ARC-AGI-3 (Standard harness)",
+      "category": "Abstract reasoning",
+      "unit": "%",
+      "icon": "ARC3"
+    },
+    {
+      "id": "agents-last-exam-v1-overall-pass-rate",
+      "label": "Agents' Last Exam V1 (Overall Pass Rate)",
+      "category": "Agentic work",
+      "unit": "%",
+      "icon": "ALE"
+    },
+    {
+      "id": "toolathlon-verified-owner",
+      "label": "Toolathlon-Verified (official Pass@1)",
+      "category": "Tool use",
+      "unit": "%",
+      "icon": "TOOL"
+    },
+    {
+      "id": "osworld-v2-v2026-06-24-standard-500",
+      "label": "OSWorld 2.0 (v2026.06.24, Standard, 500 steps)",
+      "category": "Computer use",
+      "unit": "%",
+      "icon": "OS2"
+    },
+    {
+      "id": "deepswe-v1-1-owner-mini-swe-agent",
+      "label": "DeepSWE v1.1 (DataCurve mini-swe-agent)",
+      "category": "Agentic coding",
+      "unit": "%",
+      "icon": "SWE"
+    },
+    {
+      "id": "epoch-chess-puzzles-v1-1-6",
+      "label": "Chess Puzzles v1.1.6 (Epoch run)",
+      "category": "Hard reasoning",
+      "unit": "%",
+      "icon": "CHESS"
+    },
+    {
+      "id": "epoch-mystery-game-puzzles-v1-0-4",
+      "label": "Mystery Game Puzzles v1.0.4 (Epoch run)",
+      "category": "Hard reasoning",
+      "unit": "%",
+      "icon": "GAME"
+    },
+    {
+      "id": "swe-marathon-v1-1-owner",
+      "label": "SWE-Marathon v1.1 (official 20-task run)",
+      "category": "Agentic coding",
+      "unit": "%",
+      "icon": "SWE"
+    },
+    {
+      "id": "epoch-ebr-bench-card-ban-v4",
+      "label": "EBR-bench v4 Card-ban (Epoch single-agent)",
+      "category": "Hard reasoning",
+      "unit": "%",
+      "icon": "EBR"
+    },
+    {
+      "id": "aa-analyst-agent-pass5",
+      "label": "AA-AnalystAgent (pass^5)",
+      "category": "Agentic analysis",
+      "unit": "%",
+      "icon": "AA"
+    },
+    {
+      "id": "mlcr-aa-overall",
+      "label": "MLCR-AA (Overall)",
+      "category": "Medical long-context reasoning",
+      "unit": "%",
+      "icon": "MLCR"
+    },
+    {
+      "id": "terminal-bench-science-aa",
+      "label": "Terminal-Bench-Science v0.1.0 (AA)",
+      "category": "Agentic scientific work",
+      "unit": "%",
+      "icon": "SCI"
+    },
+    {
+      "id": "aa-briefcase-rubric-pass-rate",
+      "label": "AA-Briefcase v1.1 (Rubric Pass Rate)",
+      "category": "Agentic document work",
+      "unit": "%",
+      "icon": "CASE"
+    },
+    {
+      "id": "harvey-lab-aa-all-pass-rate",
+      "label": "Harvey LAB-AA (All-pass Rate)",
+      "category": "Legal agentic work",
+      "unit": "%",
+      "icon": "LAB"
     },
     {
       "id": "terminal-bench-3",
@@ -4511,118 +4653,6 @@
       "category": "Coding agent system",
       "unit": "%",
       "icon": "CODE"
-    },
-    {
-      "id": "frontiercode-v1-1-main-cognition",
-      "label": "FrontierCode v1.1 Main (Cognition run)",
-      "category": "Agentic coding",
-      "unit": "%",
-      "icon": "FC"
-    },
-    {
-      "id": "frontiermath-tier-4-v2-epoch",
-      "label": "FrontierMath Tier 4 v2 (Epoch run)",
-      "category": "Academic reasoning",
-      "unit": "%",
-      "icon": "FM4"
-    },
-    {
-      "id": "arc-agi-3-standard",
-      "label": "ARC-AGI-3 (Standard harness)",
-      "category": "Abstract reasoning",
-      "unit": "%",
-      "icon": "ARC3"
-    },
-    {
-      "id": "agents-last-exam-v1-overall-pass-rate",
-      "label": "Agents' Last Exam V1 (Overall Pass Rate)",
-      "category": "Agentic work",
-      "unit": "%",
-      "icon": "ALE"
-    },
-    {
-      "id": "toolathlon-verified-owner",
-      "label": "Toolathlon-Verified (official Pass@1)",
-      "category": "Tool use",
-      "unit": "%",
-      "icon": "TOOL"
-    },
-    {
-      "id": "osworld-v2-v2026-06-24-standard-500",
-      "label": "OSWorld 2.0 (v2026.06.24, Standard, 500 steps)",
-      "category": "Computer use",
-      "unit": "%",
-      "icon": "OS2"
-    },
-    {
-      "id": "deepswe-v1-1-owner-mini-swe-agent",
-      "label": "DeepSWE v1.1 (DataCurve mini-swe-agent)",
-      "category": "Agentic coding",
-      "unit": "%",
-      "icon": "SWE"
-    },
-    {
-      "id": "epoch-chess-puzzles-v1-1-6",
-      "label": "Chess Puzzles v1.1.6 (Epoch run)",
-      "category": "Hard reasoning",
-      "unit": "%",
-      "icon": "CHESS"
-    },
-    {
-      "id": "epoch-mystery-game-puzzles-v1-0-4",
-      "label": "Mystery Game Puzzles v1.0.4 (Epoch run)",
-      "category": "Hard reasoning",
-      "unit": "%",
-      "icon": "GAME"
-    },
-    {
-      "id": "swe-marathon-v1-1-owner",
-      "label": "SWE-Marathon v1.1 (official 20-task run)",
-      "category": "Agentic coding",
-      "unit": "%",
-      "icon": "SWE"
-    },
-    {
-      "id": "epoch-ebr-bench-card-ban-v4",
-      "label": "EBR-bench v4 Card-ban (Epoch single-agent)",
-      "category": "Hard reasoning",
-      "unit": "%",
-      "icon": "EBR"
-    },
-    {
-      "id": "aa-analyst-agent-pass5",
-      "label": "AA-AnalystAgent (pass^5)",
-      "category": "Agentic analysis",
-      "unit": "%",
-      "icon": "AA"
-    },
-    {
-      "id": "mlcr-aa-overall",
-      "label": "MLCR-AA (Overall)",
-      "category": "Medical long-context reasoning",
-      "unit": "%",
-      "icon": "MLCR"
-    },
-    {
-      "id": "terminal-bench-science-aa",
-      "label": "Terminal-Bench-Science v0.1.0 (AA)",
-      "category": "Agentic scientific work",
-      "unit": "%",
-      "icon": "SCI"
-    },
-    {
-      "id": "aa-briefcase-rubric-pass-rate",
-      "label": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "category": "Agentic document work",
-      "unit": "%",
-      "icon": "CASE"
-    },
-    {
-      "id": "harvey-lab-aa-all-pass-rate",
-      "label": "Harvey LAB-AA (All-pass Rate)",
-      "category": "Legal agentic work",
-      "unit": "%",
-      "icon": "LAB"
     }
   ],
   "results": [
@@ -6408,9 +6438,9 @@
       "benchmarkLabel": "AutomationBench v1.0.6",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "GPT-6 Sol (xhigh)",
+        "gpt-6-sol-xhigh",
         "GPT-6 Sol (xhigh) [R]",
-        "gpt-6-sol-xhigh"
+        "GPT-6 Sol (xhigh)"
       ],
       "value": 33.2,
       "unit": "%",
@@ -6426,9 +6456,9 @@
       "benchmarkLabel": "Agents' Last Exam",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "GPT-6 Sol (xhigh)",
+        "gpt-6-sol-xhigh",
         "GPT-6 Sol (xhigh) [R]",
-        "gpt-6-sol-xhigh"
+        "GPT-6 Sol (xhigh)"
       ],
       "value": 55.4,
       "unit": "%",
@@ -6444,9 +6474,9 @@
       "benchmarkLabel": "FrontierCode v1.1 Main",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "GPT-6 Sol (xhigh)",
+        "gpt-6-sol-xhigh",
         "GPT-6 Sol (xhigh) [R]",
-        "gpt-6-sol-xhigh"
+        "GPT-6 Sol (xhigh)"
       ],
       "value": 48.4,
       "unit": "%",
@@ -6462,9 +6492,9 @@
       "benchmarkLabel": "DeepSWE v1.1",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "GPT-6 Sol (xhigh)",
+        "gpt-6-sol-xhigh",
         "GPT-6 Sol (xhigh) [R]",
-        "gpt-6-sol-xhigh"
+        "GPT-6 Sol (xhigh)"
       ],
       "value": 66.6,
       "unit": "%",
@@ -6480,9 +6510,9 @@
       "benchmarkLabel": "OSWorld 2.0 Offline (2026-08-08, partial)",
       "model": "GPT-6 Sol (xhigh)",
       "modelAliases": [
-        "GPT-6 Sol (xhigh)",
+        "gpt-6-sol-xhigh",
         "GPT-6 Sol (xhigh) [R]",
-        "gpt-6-sol-xhigh"
+        "GPT-6 Sol (xhigh)"
       ],
       "value": 60.5,
       "unit": "%",
@@ -6498,9 +6528,9 @@
       "benchmarkLabel": "AutomationBench v1.0.6",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "GPT-6 Sol (max)",
+        "gpt-6-sol",
         "GPT-6 Sol (max) [R]",
-        "gpt-6-sol"
+        "GPT-6 Sol (max)"
       ],
       "value": 32.0,
       "unit": "%",
@@ -6516,9 +6546,9 @@
       "benchmarkLabel": "Agents' Last Exam",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "GPT-6 Sol (max)",
+        "gpt-6-sol",
         "GPT-6 Sol (max) [R]",
-        "gpt-6-sol"
+        "GPT-6 Sol (max)"
       ],
       "value": 56.4,
       "unit": "%",
@@ -6534,9 +6564,9 @@
       "benchmarkLabel": "FrontierCode v1.1 Main",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "GPT-6 Sol (max)",
+        "gpt-6-sol",
         "GPT-6 Sol (max) [R]",
-        "gpt-6-sol"
+        "GPT-6 Sol (max)"
       ],
       "value": 49.3,
       "unit": "%",
@@ -6552,9 +6582,9 @@
       "benchmarkLabel": "DeepSWE v1.1",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "GPT-6 Sol (max)",
+        "gpt-6-sol",
         "GPT-6 Sol (max) [R]",
-        "gpt-6-sol"
+        "GPT-6 Sol (max)"
       ],
       "value": 68.8,
       "unit": "%",
@@ -6570,9 +6600,9 @@
       "benchmarkLabel": "OSWorld 2.0 Offline (2026-08-08, partial)",
       "model": "GPT-6 Sol (max)",
       "modelAliases": [
-        "GPT-6 Sol (max)",
+        "gpt-6-sol",
         "GPT-6 Sol (max) [R]",
-        "gpt-6-sol"
+        "GPT-6 Sol (max)"
       ],
       "value": 64.4,
       "unit": "%",
@@ -6948,9 +6978,9 @@
       "benchmarkLabel": "AutomationBench v1.0.6",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "GPT-6 Luna (max)",
+        "gpt-6-luna",
         "GPT-6 Luna (max) [R]",
-        "gpt-6-luna"
+        "GPT-6 Luna (max)"
       ],
       "value": 20.7,
       "unit": "%",
@@ -6966,9 +6996,9 @@
       "benchmarkLabel": "Agents' Last Exam",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "GPT-6 Luna (max)",
+        "gpt-6-luna",
         "GPT-6 Luna (max) [R]",
-        "gpt-6-luna"
+        "GPT-6 Luna (max)"
       ],
       "value": 50.9,
       "unit": "%",
@@ -6984,9 +7014,9 @@
       "benchmarkLabel": "FrontierCode v1.1 Main",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "GPT-6 Luna (max)",
+        "gpt-6-luna",
         "GPT-6 Luna (max) [R]",
-        "gpt-6-luna"
+        "GPT-6 Luna (max)"
       ],
       "value": 42.4,
       "unit": "%",
@@ -7002,9 +7032,9 @@
       "benchmarkLabel": "DeepSWE v1.1",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "GPT-6 Luna (max)",
+        "gpt-6-luna",
         "GPT-6 Luna (max) [R]",
-        "gpt-6-luna"
+        "GPT-6 Luna (max)"
       ],
       "value": 66.6,
       "unit": "%",
@@ -7020,9 +7050,9 @@
       "benchmarkLabel": "OSWorld 2.0 Offline (2026-08-08, partial)",
       "model": "GPT-6 Luna (max)",
       "modelAliases": [
-        "GPT-6 Luna (max)",
+        "gpt-6-luna",
         "GPT-6 Luna (max) [R]",
-        "gpt-6-luna"
+        "GPT-6 Luna (max)"
       ],
       "value": 52.7,
       "unit": "%",
@@ -10364,7 +10394,6 @@
       "modelAliases": [
         "Claude Opus 5.5 (xhigh with fallback)",
         "Claude Opus 5.5 (xhigh with fallback) [R]",
-        "Claude Opus 5.5 (xhigh)",
         "claude-opus-5-5-xhigh"
       ],
       "value": 66.4,
@@ -32465,12 +32494,7 @@
       "benchmarkLabel": "Chess Puzzles v1.1.6 (Epoch run)",
       "model": "Qwen3 30B [R]",
       "modelAliases": [
-        "Qwen3 30B [R]",
-        "Qwen3-30B-A3B",
-        "Qwen3-30B-A3B-Instruct",
-        "Qwen/Qwen3-30B-A3B",
-        "qwen3-30b-a3b-instruct-reasoning",
-        "qwen3-30b-a3b"
+        "Qwen3 30B [R]"
       ],
       "value": 4.0,
       "unit": "%",
@@ -32530,11 +32554,7 @@
       "benchmarkLabel": "Chess Puzzles v1.1.6 (Epoch run)",
       "model": "Qwen2.5 Instruct 32B",
       "modelAliases": [
-        "Qwen2.5 Instruct 32B",
-        "Qwen2.5-32B-Instruct",
-        "Qwen/Qwen2.5-32B-Instruct",
-        "qwen2.5-32b-instruct",
-        "qwen2-5-32b-instruct"
+        "Qwen2.5 Instruct 32B"
       ],
       "value": 0.0,
       "unit": "%",
@@ -32815,11 +32835,7 @@
       "benchmarkLabel": "Chess Puzzles v1.1.6 (Epoch run)",
       "model": "Qwen3 32B [R]",
       "modelAliases": [
-        "Qwen3 32B [R]",
-        "Qwen3-32B",
-        "Qwen3-32B-Instruct",
-        "Qwen/Qwen3-32B",
-        "qwen3-32b-instruct-reasoning"
+        "Qwen3 32B [R]"
       ],
       "value": 5.0,
       "unit": "%",

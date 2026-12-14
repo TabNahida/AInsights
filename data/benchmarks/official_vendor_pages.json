@@ -641,6 +641,20 @@
       ],
       "sourceKey": "deepseek-api-docs-sitemap",
       "title": "DeepSeek-V4.1-Flash-1017: Wish-Driven Programming Made Real"
+    },
+    {
+      "vendor": "deepseek",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "url": "https://api-docs.deepseek.com/news/news261214",
+      "rawUrl": "https://api-docs.deepseek.com/news/news261214",
+      "aliases": [
+        "DeepSeek V4.1 Flash 1214",
+        "DeepSeek-V4.1-Flash-1214",
+        "deepseek-v4-1-flash-1214"
+      ],
+      "sourceKey": "deepseek-api-docs-sitemap",
+      "title": "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort"
     }
   ]
 }
