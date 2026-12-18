@@ -17,9 +17,13 @@ from ainsights.ranking.policy import (
     BOARD_POOL_SPECS,
     BOARD_WEIGHTS,
     DISPLAY_NAME,
+    FPC_MIN_DIRECT_OVERLAP,
     FRESHNESS_WINDOW_DAYS,
     LOG_A_BOUND,
     N_EFF,
+    SCORE_EPS,
+    SCORE_EPS_UPPER,
+    SCORING_PRIOR_THETA_SD,
     SPECIALIST_BUDGET_PER_BOARD,
 )
 
@@ -540,9 +544,22 @@ def _render_methodology_html(
         "bridge": "Historical Bridge",
         "frozen_specialist": "Frozen (Isolated)",
     }
+    tier_labels_zh = {
+        "active_anchor": "活跃锚点",
+        "active_specialist": "活跃专项",
+        "bridge": "历史桥梁",
+        "frozen_specialist": "冻结快照（已隔离）",
+    }
+    spec_scope_zh = {
+        spec.score_key: spec.scope_zh
+        for specs in BOARD_POOL_SPECS.values()
+        for spec in specs
+    }
 
     for board_id in BOARD_ORDER:
         meta = boards_meta[board_id]
+        label_en = str(meta["label"])
+        label_zh = str(meta.get("label_zh") or label_en)
         bcal = cal_boards.get(board_id) or {}
         active_anchors = list(bcal.get("active_anchor_keys") or [])
         if not active_anchors:
@@ -553,11 +570,11 @@ def _render_methodology_html(
         bridges = list(bcal.get("bridge_keys") or [])
         board_rows.append(
             "                  <tr>\n"
-            f"                    <td>{html.escape(meta['label'])}</td>\n"
+            f'                    <td data-zh="{html.escape(label_zh)}">{html.escape(label_en)}</td>\n'
             f"                    <td>{BOARD_WEIGHTS[board_id]}%</td>\n"
             f"                    <td>{html.escape(' + '.join(active_anchors))}</td>\n"
             f"                    <td>{html.escape(', '.join(active_specs) if active_specs else '—')}</td>\n"
-            f"                    <td>{len(bridges)} bridge</td>\n"
+            f'                    <td data-zh="{len(bridges)} 项桥梁">{len(bridges)} bridge</td>\n'
             "                  </tr>"
         )
 
@@ -568,6 +585,7 @@ def _render_methodology_html(
                 "tier": "active_anchor" if spec.role == "core_family" else "active_specialist",
                 "title": spec.title,
                 "scope": spec.scope,
+                "scope_zh": spec.scope_zh,
                 "enabled": True,
                 "observed_count": None,
                 "recent_observed_count": None,
@@ -582,6 +600,7 @@ def _render_methodology_html(
             tier = str(item.get("tier") or "")
             title = str(item.get("title") or key)
             scope = str(item.get("scope") or "")
+            scope_zh = str(item.get("scope_zh") or spec_scope_zh.get(key) or scope)
             a_val = item.get("discrimination")
             d_val = item.get("difficulty")
             if item.get("enabled") and a_val is not None and d_val is not None:
@@ -600,18 +619,20 @@ def _render_methodology_html(
                 if a_val is not None and d_val is not None
                 else "isolated"
             )
+            param_zh_attr = ' data-zh="已隔离"' if param_text == "isolated" else ""
             href = f"benchmark.html?id={quote(key, safe='')}"
             attr_key = html.escape(key, quote=False).replace('"', "&quot;")
             registry_rows.append(
                 f'                  <tr data-benchmark-key="{attr_key}" data-tier="{html.escape(tier)}" data-boards="{html.escape(board_id)}">'
-                f"<td>{html.escape(meta['label'])}</td>"
+                f'<td data-zh="{html.escape(label_zh)}">{html.escape(label_en)}</td>'
                 f'<td><a href="{href}">{html.escape(title)}</a></td>'
-                f"<td>{html.escape(tier_labels.get(tier, tier))}</td>"
-                f"<td><code>{html.escape(param_text)}</code></td>"
-                f"<td>{html.escape(scope)}</td></tr>"
+                f'<td data-zh="{html.escape(tier_labels_zh.get(tier, tier))}">{html.escape(tier_labels.get(tier, tier))}</td>'
+                f'<td><code{param_zh_attr}>{html.escape(param_text)}</code></td>'
+                f'<td data-zh="{html.escape(scope_zh)}">{html.escape(scope)}</td></tr>'
             )
         embedded_boards[board_id] = {
-            "label": meta["label"],
+            "label": label_en,
+            "label_zh": label_zh,
             "weight": BOARD_WEIGHTS[board_id],
             "dispersion": round(float(bcal.get("dispersion", 0.05)), 4),
             "items": embedded_items,
@@ -619,12 +640,18 @@ def _render_methodology_html(
 
     weights_slash = "/".join(str(BOARD_WEIGHTS[b]) for b in BOARD_ORDER)
     weights_pct = ", ".join(f"{BOARD_WEIGHTS[b]}%" for b in BOARD_ORDER[:-1]) + f", and {BOARD_WEIGHTS[BOARD_ORDER[-1]]}%"
+    weights_pct_zh = "、".join(f"{BOARD_WEIGHTS[b]}%" for b in BOARD_ORDER)
     formula_terms = " + ".join(
         f"{BOARD_WEIGHTS[b] / 100:.2f} × {short}"
         for b, short in zip(BOARD_ORDER, ("coding", "agentic", "reasoning", "knowledge", "context"))
     )
+    formula_terms_zh = " + ".join(
+        f"{BOARD_WEIGHTS[b] / 100:.2f} × {short}"
+        for b, short in zip(BOARD_ORDER, ("代码", "智能体", "推理", "知识", "上下文"))
+    )
     a_lo = f"{math.exp(-LOG_A_BOUND):.2f}"
     a_hi = f"{math.exp(LOG_A_BOUND):.2f}"
+    eps_hi_cap = f"{1.0 - SCORE_EPS_UPPER:.2f}"
     ref_date = str(calibration.get("freshness_reference_date") or "latest model release")
     cutoff_date = str(calibration.get("freshness_cutoff_date") or f"-{FRESHNESS_WINDOW_DAYS}d")
     embedded_cal_json = json.dumps(
@@ -633,6 +660,19 @@ def _render_methodology_html(
                 "window_days": FRESHNESS_WINDOW_DAYS,
                 "reference_date": ref_date,
                 "cutoff_date": cutoff_date,
+            },
+            "params": {
+                "a_lo": a_lo,
+                "a_hi": a_hi,
+                "n_eff": N_EFF,
+                "scoring_prior_theta_sd": SCORING_PRIOR_THETA_SD,
+                "score_eps": SCORE_EPS,
+                "score_eps_upper": SCORE_EPS_UPPER,
+                "fpc_min_direct_overlap": FPC_MIN_DIRECT_OVERLAP,
+                "specialist_budget": SPECIALIST_BUDGET_PER_BOARD,
+                "weights_slash": weights_slash,
+                "weights_pct_zh": weights_pct_zh,
+                "formula_terms_zh": formula_terms_zh,
             },
             "boards": embedded_boards,
         },
@@ -652,7 +692,7 @@ def _render_methodology_html(
             "name": "AInsights Index Methodology - AI Insights Analysis",
             "alternateName": ["AInsights Index", "AIndex", "AIndex v2", DISPLAY_NAME],
             "url": f"{SITE_ORIGIN}/methodology.html",
-            "description": f"{DISPLAY_NAME} estimates latent capability across five weighted boards ({weights_slash}) using freshness-aware continuous 2PL-IRT, active-anchor TCC 0-100 projection, and empirically calibrated ±SE.",
+            "description": f"{DISPLAY_NAME} estimates latent capability across five weighted boards ({weights_slash}) using freshness-aware continuous 2PL-IRT with Anchor-First Fixed-Parameter Equating (FPC), active-anchor TCC 0-100 projection, and empirically calibrated ±SE.",
         },
         ensure_ascii=False,
         separators=(",", ":"),
@@ -664,11 +704,11 @@ def _render_methodology_html(
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AInsights Index Methodology - AI Insights Analysis</title>
-    <meta name="description" content="Learn how AIndex v2 (Freshness-Aware Continuous 2PL-IRT) scores models across five weighted boards ({weights_slash}) with automatic 60-day freshness tiering, symmetric specialist evidence, historical bridge linking, and empirical ±SE." />
-    <meta name="keywords" content="AInsights Index, AIndex v2, Continuous 2PL-IRT, TCC, freshness tiering, benchmark equating, LLM leaderboard" />
+    <meta name="description" content="Learn how AIndex v2 (Freshness-Aware Continuous 2PL-IRT) scores models across five weighted boards ({weights_slash}) with automatic 60-day freshness tiering, Anchor-First FPC cross-era equating, symmetric specialist evidence, and empirical ±SE." />
+    <meta name="keywords" content="AInsights Index, AIndex v2, Continuous 2PL-IRT, Anchor-First FPC, TCC, freshness tiering, benchmark equating, LLM leaderboard" />
     <link rel="canonical" href="{SITE_ORIGIN}/methodology.html" />
     <meta property="og:title" content="AInsights Index Methodology - AI Insights Analysis" />
-    <meta property="og:description" content="Freshness-aware multi-pillar continuous 2PL-IRT leaderboard with five weighted boards ({weights_slash}), symmetric specialist scoring, historical bridge equating, and ±SE confidence intervals." />
+    <meta property="og:description" content="Freshness-aware multi-pillar continuous 2PL-IRT leaderboard with five weighted boards ({weights_slash}), Anchor-First FPC historical equating, symmetric specialist scoring, and ±SE confidence intervals." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{SITE_ORIGIN}/methodology.html" />
     <meta name="twitter:card" content="summary" />
@@ -690,11 +730,17 @@ def _render_methodology_html(
             <span class="brand-sub">v2</span>
           </span>
         </a>
-        <div class="source-block methodology-topbar-links">
-          <a class="source-badge" href="index.html">Home</a>
-          <a class="source-badge" href="full-rank.html">Full Ranking</a>
-          <a class="source-badge" href="compare.html">Compare</a>
-          <a class="source-badge" href="sources.html">Sources</a>
+        <nav class="segmented-control compact topbar-nav methodology-topbar-nav" aria-label="Navigation">
+          <a href="index.html" data-ml="navHome">Home</a>
+          <a href="full-rank.html" data-ml="navRanking">Full Ranking</a>
+          <a href="compare.html" data-ml="navCompare">Compare</a>
+          <a href="sources.html" data-ml="navSources">Sources</a>
+        </nav>
+        <div class="topbar-meta">
+          <div class="segmented-control compact" id="languageButtons" role="group" aria-label="Language">
+            <button type="button" data-lang="zh-CN" aria-pressed="false">中文</button>
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          </div>
         </div>
       </div>
     </header>
@@ -702,17 +748,17 @@ def _render_methodology_html(
     <main>
       <section class="methodology-view" id="methodologyView">
         <section class="methodology-hero">
-          <p class="eyebrow">Methodology · AIndex v2 (Continuous 2PL-IRT)</p>
-          <h2>AInsights Index Methodology</h2>
-          <p>AIndex v2 estimates each model's latent capability independently across five boards ({weights_pct}) using regularized continuous 2PL Item Response Theory (2PL-IRT). Automatic {FRESHNESS_WINDOW_DAYS}-day freshness tiering selects the current Active Anchors and Active Specialists, equates retired Historical Bridges across generations without missing-as-zero cliffs, projects each board to an intuitive 0–100 expected score on the active anchor suite (TCC), and publishes empirically calibrated ±SE uncertainty.</p>
+          <p class="eyebrow" data-ml="heroEyebrow">Methodology · AIndex v2 (Continuous 2PL-IRT)</p>
+          <h2 data-ml="heroTitle">AInsights Index Methodology</h2>
+          <p data-ml="heroDesc">AIndex v2 estimates each model's latent capability independently across five boards ({weights_pct}) using regularized continuous 2PL Item Response Theory (2PL-IRT) with three-stage Anchor-First Fixed-Parameter Equating (FPC). Automatic {FRESHNESS_WINDOW_DAYS}-day freshness tiering selects current Active Anchors and Active Specialists, equates retired Historical Bridges onto the locked active scale without penalizing earlier frontier models or creating missing-as-zero cliffs, projects each board to an intuitive 0–100 expected score on the active anchor suite (TCC), and publishes empirically calibrated ±SE uncertainty.</p>
         </section>
 
         <section class="methodology-grid">
           <article class="methodology-card methodology-card-wide">
-            <h3>Default Ranking at a Glance</h3>
+            <h3 data-ml="glanceTitle">Default Ranking at a Glance</h3>
             <div class="mviz-box" id="mvizPipeline">
               <div class="mviz-header">
-                <span class="mviz-title">Interactive Pipeline · Click any stage to inspect</span>
+                <span class="mviz-title" data-ml="pipeHeader">Interactive Pipeline · Click any stage to inspect</span>
                 <div class="mviz-controls">
                   <button type="button" class="mviz-btn is-active" data-action="toggle-play" aria-pressed="true">Pause Tour</button>
                 </div>
@@ -725,26 +771,26 @@ def _render_methodology_html(
               <div class="mviz-stage-detail" aria-live="polite"></div>
             </div>
             <ol class="methodology-steps">
-              <li>Retain exact-configuration 0–100 direct benchmark observations and select one fixed representative per <code>variantGroup</code> (by descending <code>variantPriority</code>, then ascending slug) before calibration.</li>
-              <li>Classify every benchmark in each capability pool deterministically using a rolling {FRESHNESS_WINDOW_DAYS}-day window (current reference window: <code>{html.escape(cutoff_date)}</code> to <code>{html.escape(ref_date)}</code>) into <strong>Active Anchors</strong>, <strong>Active Specialists</strong>, <strong>Historical Bridges</strong>, or <strong>Frozen Snapshots</strong> (isolated until refreshed).</li>
-              <li>Fit bounded continuous 2PL-IRT item difficulty (<code>d_j</code>) and discrimination (<code>a_j ∈ [{a_lo}, {a_hi}]</code>) per board once on deduplicated representatives with family-normalized weights, then freeze item parameters for all exact configurations.</li>
-              <li>Solve each model's exact MAP board ability <code>θ_ib</code> with strict family deduplication (only the freshest observed version in a versioned family scores; active specialists share a symmetric cap of {SPECIALIST_BUDGET_PER_BOARD:.2f} per board) and project onto the active anchor suite via the Test Characteristic Curve (TCC, 0–100).</li>
-              <li>Combine the five board TCC scores with fixed weights ({weights_slash}) to produce the final 0–100 AIndex v2 score, empirically dispersion-calibrated <code>±SE</code>, and evidence tier (<code>Full Active</code> / <code>Partial Active</code> / <code>Historical Bridge</code>).</li>
+              <li data-ml="step1">Retain exact-configuration 0–100 direct benchmark observations and select one fixed representative per <code>variantGroup</code> (by descending <code>variantPriority</code>, then ascending slug) before calibration.</li>
+              <li data-ml="step2">Classify every benchmark in each capability pool deterministically using a rolling {FRESHNESS_WINDOW_DAYS}-day window (current reference window: <code>{html.escape(cutoff_date)}</code> to <code>{html.escape(ref_date)}</code>) into <strong>Active Anchors</strong>, <strong>Active Specialists</strong>, <strong>Historical Bridges</strong>, or <strong>Frozen Snapshots</strong> (isolated until refreshed).</li>
+              <li data-ml="step3">Fit bounded continuous 2PL-IRT item difficulty (<code>d_j</code>) and discrimination (<code>a_j ∈ [{a_lo}, {a_hi}]</code>) per board via three-stage <strong>Anchor-First Fixed-Parameter Calibration (FPC)</strong>: calibrate and lock Active Anchors first, equate overlapping specialists &amp; bridges (≥ {FPC_MIN_DIRECT_OVERLAP} anchor overlaps) directly onto canonical anchor ability <code>θ</code>, then link sparse deep-legacy bridges while holding earlier stages frozen.</li>
+              <li data-ml="step4">Solve each model's exact MAP board ability <code>θ_ib</code> with relaxed scoring prior (<code>σ_score = {SCORING_PRIOR_THETA_SD:g}</code> to avoid frontier shrinkage), upper saturation guard (<code>y ≤ {eps_hi_cap}</code>), strict family deduplication, and symmetric specialist cap ({SPECIALIST_BUDGET_PER_BOARD:.2f}), then project onto the active anchor suite via the Test Characteristic Curve (TCC, 0–100).</li>
+              <li data-ml="step5">Combine the five board TCC scores with fixed weights ({weights_slash}) to produce the final 0–100 AIndex v2 score, empirically dispersion-calibrated <code>±SE</code>, and evidence tier (<code>Full Active</code> / <code>Partial Active</code> / <code>Historical Bridge</code>).</li>
             </ol>
           </article>
 
           <article class="methodology-card methodology-card-wide">
-            <h3>Five Capability Boards ({weights_slash})</h3>
-            <p>Each board aggregates independent benchmarks from its capability domain. Weights remain fixed between refreshes while the active anchor suite evolves automatically as benchmarks refresh or retire.</p>
+            <h3 data-ml="boardsTitle">Five Capability Boards ({weights_slash})</h3>
+            <p data-ml="boardsDesc">Each board aggregates independent benchmarks from its capability domain. Weights remain fixed between refreshes while the active anchor suite evolves automatically as benchmarks refresh or retire.</p>
             <div class="methodology-table-wrap">
               <table class="methodology-weight-table methodology-matrix-table">
                 <thead>
                   <tr>
-                    <th>Board</th>
-                    <th>Weight</th>
-                    <th>Active Anchors (60-day)</th>
-                    <th>Active Specialists</th>
-                    <th>Bridges</th>
+                    <th data-ml="thBoard">Board</th>
+                    <th data-ml="thWeight">Weight</th>
+                    <th data-ml="thAnchors">Active Anchors (60-day)</th>
+                    <th data-ml="thSpecialists">Active Specialists</th>
+                    <th data-ml="thBridges">Bridges</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -755,53 +801,53 @@ def _render_methodology_html(
           </article>
 
           <article class="methodology-card methodology-card-wide">
-            <h3>Automatic {FRESHNESS_WINDOW_DAYS}-Day Freshness Tiering</h3>
-            <p>Benchmarks saturate and retire every few months. Rather than hardcoding static tests that punish newly released models when older tests stop updating, AIndex v2 evaluates each benchmark's recent coverage relative to the latest model release date in the dataset:</p>
+            <h3 data-ml="freshTitle">Automatic {FRESHNESS_WINDOW_DAYS}-Day Freshness Tiering</h3>
+            <p data-ml="freshDesc">Benchmarks saturate and retire every few months. Rather than hardcoding static tests that punish newly released models when older tests stop updating, AIndex v2 evaluates each benchmark's recent coverage relative to the latest model release date in the dataset:</p>
             <ul class="methodology-steps">
-              <li><strong>Active Anchor</strong>: Core-family benchmark observed on ≥ 50% of models released in the last {FRESHNESS_WINDOW_DAYS} days (at most one active version per family). Defines the 0–100 TCC reference scale.</li>
-              <li><strong>Active Specialist</strong>: Targeted independent evaluation with ≥ 5 observations in the last {FRESHNESS_WINDOW_DAYS} days. Contributes <strong>symmetrically</strong> (above expectation raises ability, below expectation lowers ability), capped at a combined weight of {SPECIALIST_BUDGET_PER_BOARD:.2f} per board.</li>
-              <li><strong>Historical Bridge</strong>: Older or retired core-family benchmark with ≥ 10 total observations. Linked onto the active scale via overlapping bridge models so 2025–2026 earlier releases remain fairly comparable without missing-as-zero penalties.</li>
-              <li><strong>Frozen Snapshot</strong>: Static snapshots with fewer than 5 observations in the last {FRESHNESS_WINDOW_DAYS} days are automatically isolated from live scoring (remaining visible in the Benchmark Explorer) and re-activate automatically once refreshed.</li>
+              <li data-ml="tierAnchor"><strong>Active Anchor</strong>: Core-family benchmark observed on ≥ 50% of models released in the last {FRESHNESS_WINDOW_DAYS} days (at most one active version per family). Defines the 0–100 TCC reference scale.</li>
+              <li data-ml="tierSpec"><strong>Active Specialist</strong>: Targeted independent evaluation with ≥ 5 observations in the last {FRESHNESS_WINDOW_DAYS} days. Contributes <strong>symmetrically</strong> (above expectation raises ability, below expectation lowers ability), capped at a combined weight of {SPECIALIST_BUDGET_PER_BOARD:.2f} per board.</li>
+              <li data-ml="tierBridge"><strong>Historical Bridge</strong>: Older or retired core-family benchmark with ≥ 10 total observations. Equated onto the frozen active anchor scale via Anchor-First FPC and activated only on boards missing an active anchor (weight 0 once all active anchors on a board are observed), keeping older and newer models strictly symmetric without downward era bias or missing-as-zero cliffs.</li>
+              <li data-ml="tierFrozen"><strong>Frozen Snapshot</strong>: Static snapshots with fewer than 5 observations in the last {FRESHNESS_WINDOW_DAYS} days are automatically isolated from live scoring (remaining visible in the Benchmark Explorer) and re-activate automatically once refreshed.</li>
             </ul>
             <div class="mviz-box" id="mvizFreshness">
               <div class="mviz-header">
-                <span class="mviz-title">Animated 60-Day Sliding Window &amp; Cross-Era Bridge</span>
+                <span class="mviz-title" data-ml="freshVizHeader">Animated 60-Day Sliding Window &amp; Cross-Era Bridge</span>
                 <div class="mviz-controls">
                   <button type="button" class="mviz-btn is-active" data-action="toggle-play" aria-pressed="true">Pause Timeline</button>
                 </div>
               </div>
               <div class="mviz-svg-wrap"></div>
               <div class="mviz-slider-row">
-                <span>Timeline</span>
+                <span data-ml="freshTimeline">Timeline</span>
                 <input type="range" min="36" max="100" step="1" value="100" aria-label="Scrub freshness timeline" />
-                <span class="mviz-theta-readout" style="min-width:auto">Rolling 60d</span>
+                <span class="mviz-theta-readout" style="min-width:auto" data-ml="freshRolling">Rolling 60d</span>
               </div>
               <div class="mviz-legend">
-                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-anchor"></span>Active Anchor</span>
-                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-specialist"></span>Active Specialist</span>
-                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-bridge"></span>Historical Bridge</span>
-                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-frozen"></span>Frozen (Isolated)</span>
+                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-anchor"></span><span data-ml="legAnchor">Active Anchor</span></span>
+                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-specialist"></span><span data-ml="legSpec">Active Specialist</span></span>
+                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-bridge"></span><span data-ml="legBridge">Historical Bridge</span></span>
+                <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-frozen"></span><span data-ml="legFrozen">Frozen (Isolated)</span></span>
               </div>
               <div class="mviz-caption" aria-live="polite"></div>
             </div>
           </article>
 
           <article class="methodology-card methodology-card-wide">
-            <h3>Continuous 2PL-IRT Calibration &amp; TCC 0–100 Score</h3>
-            <p>For each observed benchmark fraction <code>y_ij ∈ (0, 1)</code> (clipped at <code>[0.005, 0.995]</code>), continuous fractional-logit 2PL-IRT models expected accuracy as:</p>
-            <p><code>p_ij = σ(a_j × (θ_ib − d_j))</code>, with bounded discrimination <code>a_j ∈ [{a_lo}, {a_hi}]</code> and effective precision <code>N_eff = {N_EFF:g}</code>.</p>
-            <p>Item parameters <code>(a_j, d_j)</code> are fitted once by regularized L-BFGS-B MAP on the deduplicated representative cohort using family-normalized calibration weights so multi-version overlap calibrates cross-era difficulty shifts without double-counting families. Individual model scoring uses safeguarded 1D Newton-Raphson with frozen item parameters and strict family deduplication (latest observed version per family).</p>
-            <p>Latent ability <code>θ_ib</code> is projected onto the 0–100 scale via the <strong>Test Characteristic Curve (TCC)</strong> over the board's Active Anchor suite <code>R_b</code>:</p>
+            <h3 data-ml="irtTitle">Continuous 2PL-IRT Calibration, Anchor-First Equating &amp; TCC 0–100 Score</h3>
+            <p data-ml="irtP1">For each observed benchmark fraction <code>y_ij ∈ (0, 1)</code> (clamped to <code>[{SCORE_EPS:g}, {eps_hi_cap}]</code> so saturated 98–99% legacy tests cannot explode in logit space), continuous fractional-logit 2PL-IRT models expected accuracy as:</p>
+            <p data-ml="irtP2"><code>p_ij = σ(a_j × (θ_ib − d_j))</code>, with bounded discrimination <code>a_j ∈ [{a_lo}, {a_hi}]</code> and effective precision <code>N_eff = {N_EFF:g}</code>.</p>
+            <p data-ml="irtP3"><strong>Three-Stage Anchor-First Fixed-Parameter Calibration (FPC)</strong> prevents hundreds of older unanchored models from warping the active scale or rotating bridge slopes: (1) Active Anchors are fitted alone on anchor-observed representatives and frozen; (2) Active Specialists and overlapping Historical Bridges (≥ {FPC_MIN_DIRECT_OVERLAP} anchor overlaps) are equated directly against canonical anchor ability <code>θ</code> and frozen; (3) deep-legacy bridges with sparse direct overlap are fitted jointly while keeping Stage 1 and Stage 2 frozen. Individual model scoring uses safeguarded 1D Newton-Raphson with relaxed prior <code>σ_score = {SCORING_PRIOR_THETA_SD:g}</code> and strict family deduplication (latest observed version per family).</p>
+            <p data-ml="irtP4">Latent ability <code>θ_ib</code> is projected onto the 0–100 scale via the <strong>Test Characteristic Curve (TCC)</strong> over the board's Active Anchor suite <code>R_b</code>:</p>
             <p><code>board_score_ib = (100 / |R_b|) × Σ_(j ∈ R_b) σ(a_j × (θ_ib − d_j))</code></p>
-            <p><code>AIndex = {formula_terms}</code></p>
+            <p data-ml="irtFormula"><code>AIndex = {formula_terms}</code></p>
             <div class="mviz-box" id="mvizIrtTcc">
               <div class="mviz-header">
-                <span class="mviz-title">Live 2PL-IRT &amp; TCC Simulator (Real Fitted Parameters)</span>
+                <span class="mviz-title" data-ml="irtVizHeader">Live 2PL-IRT &amp; TCC Simulator (Real Fitted Parameters)</span>
                 <div class="mviz-controls">
                   <button type="button" class="mviz-btn" data-action="sweep" aria-pressed="false">Animate θ</button>
-                  <button type="button" class="mviz-btn mviz-btn-secondary" data-theta="0.4">2025 Bridge</button>
-                  <button type="button" class="mviz-btn mviz-btn-secondary" data-theta="1.8">Mid-Tier</button>
-                  <button type="button" class="mviz-btn mviz-btn-secondary" data-theta="3.1">Frontier</button>
+                  <button type="button" class="mviz-btn mviz-btn-secondary" data-theta="-0.5" data-ml="presetBridge">2025 Bridge</button>
+                  <button type="button" class="mviz-btn mviz-btn-secondary" data-theta="0.8" data-ml="presetMid">Mid-Tier</button>
+                  <button type="button" class="mviz-btn mviz-btn-secondary" data-theta="2.0" data-ml="presetFrontier">Frontier</button>
                 </div>
               </div>
               <div class="mviz-controls" data-role="board-tabs" role="tablist" aria-label="Select capability board"></div>
@@ -809,19 +855,19 @@ def _render_methodology_html(
                 <div class="mviz-chart-card">
                   <div class="mviz-svg-wrap"></div>
                   <div class="mviz-slider-row">
-                    <span>Ability θ</span>
-                    <input type="range" min="-1.5" max="4.5" step="0.05" value="2.4" aria-label="Adjust latent board ability theta" />
-                    <span class="mviz-theta-readout">θ = +2.40</span>
+                    <span data-ml="irtAbilityLabel">Ability θ</span>
+                    <input type="range" min="-2.5" max="3.5" step="0.05" value="1.5" aria-label="Adjust latent board ability theta" />
+                    <span class="mviz-theta-readout">θ = +1.50</span>
                   </div>
                   <div class="mviz-legend">
-                    <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-anchor"></span>Active Anchor &amp; Bold TCC</span>
-                    <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-specialist"></span>Active Specialist</span>
-                    <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-bridge"></span>Historical Bridge (dashed)</span>
+                    <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-anchor"></span><span data-ml="legAnchorTcc">Active Anchor &amp; Bold TCC</span></span>
+                    <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-specialist"></span><span data-ml="legSpec2">Active Specialist</span></span>
+                    <span class="mviz-legend-item"><span class="mviz-dot mviz-dot-bridge"></span><span data-ml="legBridgeDash">Historical Bridge (dashed)</span></span>
                   </div>
                 </div>
                 <div class="mviz-readout-panel">
                   <div class="mviz-tcc-hero">
-                    <span class="mviz-tcc-label">Projected Board TCC</span>
+                    <span class="mviz-tcc-label" data-ml="tccHeroLabel">Projected Board TCC</span>
                     <span class="mviz-tcc-value">0.0</span>
                   </div>
                   <div class="mviz-pred-list"></div>
@@ -831,39 +877,39 @@ def _render_methodology_html(
           </article>
 
           <article class="methodology-card methodology-card-wide">
-            <h3>Empirical ±SE Uncertainty &amp; Evidence Tiers</h3>
-            <p>Every board computes a quasi-binomial empirical dispersion factor <code>φ_b</code> from observed calibration residuals, yielding a truthful latent standard error <code>SE(θ_ib) = sqrt(φ_b / I_unit(θ_ib))</code>. Propagating through the TCC derivative via the delta method produces each board's 0–100 uncertainty <code>SE(board_score_ib)</code>, and combining across the five boards yields the published <code>±SE</code>:</p>
+            <h3 data-ml="seTitle">Empirical ±SE Uncertainty &amp; Evidence Tiers</h3>
+            <p data-ml="seP1">Every board computes a quasi-binomial empirical dispersion factor <code>φ_b</code> from observed calibration residuals, yielding a truthful latent standard error <code>SE(θ_ib) = sqrt(φ_b / I_unit(θ_ib))</code>. Propagating through the TCC derivative via the delta method produces each board's 0–100 uncertainty <code>SE(board_score_ib)</code>, and combining across the five boards yields the published <code>±SE</code>:</p>
             <p><code>SE(AIndex_i) = sqrt(Σ_b (w_b / 100)² × SE(board_score_ib)²)</code></p>
-            <p>Eligibility requires at least one enabled benchmark in all five boards and at least five distinct families overall. Each ranked model carries an explicit evidence tier: <strong>Full Active</strong> (all 10 active anchors observed), <strong>Partial Active</strong> (at least one active anchor observed), or <strong>Historical Bridge</strong> (linked solely through historical bridge benchmarks).</p>
+            <p data-ml="seP2">Eligibility requires at least one enabled benchmark in all five boards and at least five distinct families overall. Each ranked model carries an explicit evidence tier: <strong>Full Active</strong> (all 10 active anchors observed), <strong>Partial Active</strong> (at least one active anchor observed), or <strong>Historical Bridge</strong> (linked solely through historical bridge benchmarks).</p>
             <div class="mviz-box" id="mvizSeSpec">
               <div class="mviz-se-grid">
                 <div class="mviz-mini-card">
                   <div class="mviz-header">
-                    <span class="mviz-mini-title">Evidence Coverage → Empirical ±SE</span>
+                    <span class="mviz-mini-title" data-ml="seMiniTitle">Evidence Coverage → Empirical ±SE</span>
                     <div class="mviz-controls">
-                      <button type="button" class="mviz-btn is-active" data-se-tier="full" aria-pressed="true">Full (10/10)</button>
-                      <button type="button" class="mviz-btn mviz-btn-secondary" data-se-tier="partial" aria-pressed="false">Partial (5/10)</button>
-                      <button type="button" class="mviz-btn mviz-btn-secondary" data-se-tier="bridge" aria-pressed="false">Bridge (0/10)</button>
+                      <button type="button" class="mviz-btn is-active" data-se-tier="full" aria-pressed="true" data-ml="btnTierFull">Full (10/10)</button>
+                      <button type="button" class="mviz-btn mviz-btn-secondary" data-se-tier="partial" aria-pressed="false" data-ml="btnTierPartial">Partial (5/10)</button>
+                      <button type="button" class="mviz-btn mviz-btn-secondary" data-se-tier="bridge" aria-pressed="false" data-ml="btnTierBridge">Bridge (0/10)</button>
                     </div>
                   </div>
                   <div data-role="se-svg"></div>
                   <div class="mviz-se-stats" data-role="se-stats" aria-live="polite"></div>
                 </div>
                 <div class="mviz-mini-card">
-                  <span class="mviz-mini-title">Symmetric Active Specialist Effect (Cap 0.45)</span>
+                  <span class="mviz-mini-title" data-ml="specMiniTitle">Symmetric Active Specialist Effect (Cap 0.45)</span>
                   <div class="mviz-slider-row">
-                    <span>Observed</span>
+                    <span data-ml="specObserved">Observed</span>
                     <input type="range" data-role="spec-slider" min="5" max="95" step="1" value="65" aria-label="Observed active specialist accuracy" />
-                    <span class="mviz-theta-readout" style="min-width:auto">vs 50%</span>
+                    <span class="mviz-theta-readout" style="min-width:auto" data-ml="specVs50">vs 50%</span>
                   </div>
                   <div class="mviz-sym-meter" aria-hidden="true">
                     <div class="mviz-sym-zero"></div>
                     <div class="mviz-sym-bar"></div>
                   </div>
                   <div class="mviz-sym-labels">
-                    <span>−1.9 pts (below exp.)</span>
-                    <span>0 (neutral)</span>
-                    <span>+1.9 pts (above exp.)</span>
+                    <span data-ml="symLow">−1.9 pts (below exp.)</span>
+                    <span data-ml="symMid">0 (neutral)</span>
+                    <span data-ml="symHigh">+1.9 pts (above exp.)</span>
                   </div>
                   <div class="mviz-se-stats" data-role="spec-out" aria-live="polite"></div>
                 </div>
@@ -872,11 +918,11 @@ def _render_methodology_html(
           </article>
 
           <article class="methodology-card methodology-card-wide" id="benchmark-registry">
-            <h3>Benchmark Pool &amp; Fitted Parameters</h3>
-            <p>Every benchmark in the five capability pools is listed below with its current automatic freshness tier and fitted 2PL-IRT parameters (<code>a</code> = discrimination, <code>d</code> = difficulty).</p>
+            <h3 data-ml="regTitle">Benchmark Pool &amp; Fitted Parameters</h3>
+            <p data-ml="regDesc">Every benchmark in the five capability pools is listed below with its current automatic freshness tier and fitted 2PL-IRT parameters (<code>a</code> = discrimination, <code>d</code> = difficulty).</p>
             <div class="methodology-table-wrap">
               <table class="methodology-weight-table methodology-matrix-table">
-                <thead><tr><th>Board</th><th>Benchmark</th><th>Tier</th><th>Parameters</th><th>Scope</th></tr></thead>
+                <thead><tr><th data-ml="thRegBoard">Board</th><th data-ml="thRegBench">Benchmark</th><th data-ml="thRegTier">Tier</th><th data-ml="thRegParams">Parameters</th><th data-ml="thRegScope">Scope</th></tr></thead>
                 <tbody>
 {chr(10).join(registry_rows)}
                 </tbody>
@@ -885,15 +931,15 @@ def _render_methodology_html(
           </article>
 
           <article class="methodology-card methodology-card-wide">
-            <h3>Deduplication, Radar, Sensitivity Audits &amp; Custom Tools</h3>
-            <p>The deduplicated default ranking selects one fixed representative per <code>variantGroup</code> by descending <code>variantPriority</code> and ascending slug. When Full Ranking displays all exact configurations, every effort tier is scored independently using the same frozen deduplicated item parameters.</p>
-            <p>The first five radar axes display the five AIndex v2 board TCC scores directly; the sixth axis displays the selected visual evaluation (default: AA MMMU-Pro) without altering AIndex. Legacy multi-method IRT sensitivity audits remain optional offline tools, and Custom tools on Full Ranking let readers test alternative board weights or per-benchmark recipes without changing published ranks.</p>
+            <h3 data-ml="dedupTitle">Deduplication, Radar, Sensitivity Audits &amp; Custom Tools</h3>
+            <p data-ml="dedupP1">The deduplicated default ranking selects one fixed representative per <code>variantGroup</code> by descending <code>variantPriority</code> and ascending slug. When Full Ranking displays all exact configurations, every effort tier is scored independently using the same frozen deduplicated item parameters.</p>
+            <p data-ml="dedupP2">The first five radar axes display the five AIndex v2 board TCC scores directly; the sixth axis displays the selected visual evaluation (default: AA MMMU-Pro) without altering AIndex. Legacy multi-method IRT sensitivity audits remain optional offline tools, and Custom tools on Full Ranking let readers test alternative board weights or per-benchmark recipes without changing published ranks.</p>
           </article>
         </section>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-ml="footerHtml">
       Source: <a href="{SOURCE_URL}" target="_blank" rel="noreferrer">Artificial Analysis</a> and linked independently controlled public benchmark sources.
       AInsights Index / AIndex v2 recalculates continuous 2PL-IRT scores from observed results and publishes ±SE uncertainty and evidence-tier diagnostics alongside the score order.
     </footer>

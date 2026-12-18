@@ -64,6 +64,10 @@ class DocsMarkupTests(unittest.TestCase):
         self.assertIn(f'./styles.css?v={expected_css}', methodology_html)
         self.assertIn(f'<script type="module" src="./js/methodology-viz.js?v={expected_js}"></script>', methodology_html)
         self.assertIn('id="methodologyCalibrationData"', methodology_html)
+        self.assertIn('id="languageButtons"', methodology_html)
+        self.assertIn('data-lang="zh-CN"', methodology_html)
+        self.assertIn('data-lang="en"', methodology_html)
+        self.assertIn('data-zh="', methodology_html)
         for viz_id in ("mvizPipeline", "mvizFreshness", "mvizIrtTcc", "mvizSeSpec"):
             self.assertIn(f'id="{viz_id}"', methodology_html)
         self.assertNotIn("js/main.js", methodology_html)

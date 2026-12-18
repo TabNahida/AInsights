@@ -17,6 +17,7 @@ class PoolItemSpec:
     role: str  # "core_family" | "specialist"
     title: str
     scope: str
+    scope_zh: str
     board: str
 
 
@@ -42,10 +43,15 @@ MIN_ITEM_OBSERVATIONS: int = int(ACTIVE_POLICY["min_item_observations"])
 
 N_EFF: float = float(ACTIVE_POLICY["n_eff"])
 PRIOR_THETA_SD: float = float(ACTIVE_POLICY["prior_theta_sd"])
+SCORING_PRIOR_THETA_SD: float = float(
+    ACTIVE_POLICY.get("scoring_prior_theta_sd", PRIOR_THETA_SD)
+)
 PRIOR_D_SD: float = float(ACTIVE_POLICY["prior_d_sd"])
 PRIOR_LOG_A_SD: float = float(ACTIVE_POLICY["prior_log_a_sd"])
 LOG_A_BOUND: float = float(ACTIVE_POLICY["log_a_bound"])
 SCORE_EPS: float = float(ACTIVE_POLICY["score_eps"])
+SCORE_EPS_UPPER: float = float(ACTIVE_POLICY.get("score_eps_upper", SCORE_EPS))
+FPC_MIN_DIRECT_OVERLAP: int = int(ACTIVE_POLICY.get("fpc_min_direct_overlap", 15))
 LCB_LAMBDA: float = float(ACTIVE_POLICY["lcb_lambda"])
 
 SPECIALIST_BUDGET_PER_BOARD: float = float(ACTIVE_POLICY["specialist_budget_per_board"])
@@ -82,6 +88,7 @@ BOARD_POOL_SPECS: dict[str, tuple[PoolItemSpec, ...]] = {
             role=str(item["role"]),
             title=str(item.get("title") or item["score_key"]),
             scope=str(item.get("scope") or ""),
+            scope_zh=str(item.get("scope_zh") or item.get("scope") or ""),
             board=board,
         )
         for item in ACTIVE_POLICY["boards"][board]["items"]

@@ -131,8 +131,17 @@ def validate_production_payload(
 
     # Independently reproduce TCC scores on top 25 deduplicated models from serialized calibration
     n_eff = float(cal.get("n_eff", policy["n_eff"]))
-    prior_sd = float(cal.get("prior_theta_sd", policy["prior_theta_sd"]))
+    prior_sd = float(
+        cal.get(
+            "scoring_prior_theta_sd",
+            cal.get(
+                "prior_theta_sd",
+                policy.get("scoring_prior_theta_sd", policy["prior_theta_sd"]),
+            ),
+        )
+    )
     eps = float(cal.get("score_eps", policy["score_eps"]))
+    eps_upper = float(cal.get("score_eps_upper", policy.get("score_eps_upper", eps)))
     max_repro_err = 0.0
     for entry in rows[:25]:
         slug = str(entry["selectedSlug"])
@@ -152,7 +161,7 @@ def validate_production_payload(
             ys = np.clip(
                 np.array([float(s["observed"]) / 100.0 for s in scored_items], dtype=float),
                 eps,
-                1.0 - eps,
+                1.0 - eps_upper,
             )
             ws = np.array([float(s["weight"]) for s in scored_items], dtype=float)
             as_ = np.array([float(by_key[s["key"]]["discrimination"]) for s in scored_items], dtype=float)

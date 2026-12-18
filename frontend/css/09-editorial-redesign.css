@@ -169,7 +169,10 @@ header.topbar .topbar-nav.segmented-control {
   box-shadow: none;
 }
 
-header.topbar .topbar-nav.segmented-control button {
+header.topbar .topbar-nav.segmented-control button,
+header.topbar .topbar-nav.segmented-control a {
+  display: inline-flex;
+  align-items: center;
   min-height: 34px;
   border: 0;
   border-right: 0;
@@ -180,10 +183,12 @@ header.topbar .topbar-nav.segmented-control button {
   font-size: 13.5px;
   font-weight: 650;
   white-space: nowrap;
+  text-decoration: none;
   box-shadow: none;
 }
 
-header.topbar .topbar-nav.segmented-control button:hover:not([aria-pressed="true"]) {
+header.topbar .topbar-nav.segmented-control button:hover:not([aria-pressed="true"]),
+header.topbar .topbar-nav.segmented-control a:hover {
   color: var(--ink);
   background: var(--wash-2);
   box-shadow: none;

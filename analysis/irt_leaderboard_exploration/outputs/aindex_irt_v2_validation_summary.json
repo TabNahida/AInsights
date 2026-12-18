@@ -1,7 +1,7 @@
 {
   "method_id": "aindex_irt_v2",
   "candidate_id": "irt_v2_2pl_fresh60",
-  "policy_version": "aindex-irt-v2-2pl-fresh60-2026-12-09",
+  "policy_version": "aindex-irt-v2-2pl-fresh60-fpc-2026-12-18",
   "calibration_population_size": 550,
   "freshness_reference_date": "2026-12-14",
   "freshness_cutoff_date": "2026-10-15",

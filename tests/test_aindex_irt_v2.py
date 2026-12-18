@@ -30,6 +30,7 @@ class AIndexIrtV2Tests(unittest.TestCase):
         self.assertEqual(policy.FRESHNESS_WINDOW_DAYS, 60)
         self.assertEqual(policy.N_EFF, 10.0)
         self.assertEqual(policy.LCB_LAMBDA, 0.0)
+        self.assertEqual(policy.BRIDGE_WEIGHT_WHEN_ANCHORS_COMPLETE, 0.0)
 
     def test_safeguarded_1d_theta_never_diverges_on_steep_slopes(self):
         ys = np.array([0.79, 0.65, 0.92])
@@ -106,6 +107,48 @@ class AIndexIrtV2Tests(unittest.TestCase):
         # Unlike missing-as-zero cliffs (-10 to -20 points), 2PL-IRT drift stays modest (< 5 pts)
         self.assertLess(drift, 5.0)
         self.assertEqual(dropped_row["evidence_tier"], "Partial Active")
+
+    def test_anchor_first_fpc_bounds_cross_era_masking_bias_on_frontier_models(self):
+        payload = json.loads(DEFAULT_MODELS_JSON.read_text(encoding="utf-8"))
+        cal = payload["leaderboard"]["calibration"]
+        reps = irt_v2.representatives(payload["models"])
+        base_rows, _ = irt_v2.score_models(reps, cal)
+        base_by_slug = {r["slug"]: r for r in base_rows}
+
+        # Mask 5 active anchors (one in coding, both in hard-reasoning & knowledge-science)
+        # across all Full Active models and verify bridge equating keeps systematic bias modest.
+        mask_keys = {
+            "FrontierCode-AA 2.0",
+            "CritPt v2 Agentic Hard",
+            "HLE-Diamond",
+            "Terminal-Bench-Science",
+            "AA-Omniscience v1.1 Accuracy",
+        }
+        full_models = [
+            m
+            for m in reps
+            if m["slug"] in base_by_slug
+            and int(base_by_slug[m["slug"]]["active_anchors_observed"]) == 10
+        ]
+        masked_models = [
+            {**m, "scores": {k: v for k, v in m["scores"].items() if k not in mask_keys}}
+            for m in full_models
+        ]
+        masked_rows, _ = irt_v2.score_models(masked_models, cal)
+        all_diffs = [
+            float(r["score_full_precision"]) - float(base_by_slug[r["slug"]]["score_full_precision"])
+            for r in masked_rows
+        ]
+        frontier_diffs = [
+            float(r["score_full_precision"]) - float(base_by_slug[r["slug"]]["score_full_precision"])
+            for r in masked_rows
+            if float(base_by_slug[r["slug"]]["score_full_precision"]) >= 40.0
+        ]
+        self.assertTrue(all_diffs and frontier_diffs)
+        # Anchor-First FPC keeps overall masking MAE < 2.6 pts and frontier mean bias within -3.6 pts
+        # (vs baseline joint 2PL which had MAE 3.45 and -6.31 pt frontier downward bias).
+        self.assertLess(float(np.mean(np.abs(all_diffs))), 2.6)
+        self.assertGreater(float(np.mean(frontier_diffs)), -3.6)
 
     def test_methodology_html_matches_live_irt_v2_registry(self):
         import re
