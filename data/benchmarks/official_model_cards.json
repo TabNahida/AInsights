@@ -519,10 +519,10 @@
       "name": "Kimi-K3.1-Pro",
       "displayName": "Kimi K3.1 Pro",
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
-      "rawUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
+      "rawUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/README.md",
       "createdAt": "2026-11-02T04:13:51.000Z",
-      "lastModified": "2026-11-25T03:03:38.000Z",
-      "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "lastModified": "2026-12-17T06:50:19.000Z",
+      "revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
       "pipelineTag": "image-text-to-text",
       "tags": [
         "eval-results",

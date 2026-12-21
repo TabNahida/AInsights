@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T19:00:41+00:00",
+  "generatedAt": "2026-12-21T10:27:25+00:00",
   "sources": [
     {
       "id": "openai-gpt-5-5",
@@ -760,7 +760,7 @@
       "url": "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
       "rawUrl": "https://deepmind.google/models/model-cards/gemini-3-6-flash/",
       "category": "Official model card",
-      "collectionStatus": "refreshed",
+      "collectionStatus": "stale-retained; no parseable benchmark table found",
       "note": "Google DeepMind's July 21, 2026 model card. Only the Gemini 3.6 Flash column is retained from the official comparison table.",
       "modelAliases": [
         "Gemini 3.6 Flash",
@@ -2352,7 +2352,7 @@
       "id": "hf-moonshotai-kimi-k3-1-pro-card",
       "label": "Kimi K3.1 Pro official model card",
       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
-      "rawUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
+      "rawUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/c51ef0766d2cef8b78c972f97710245f9866c939/README.md",
       "category": "Official model card",
       "collectionStatus": "reference-only; no parseable benchmark table found",
       "note": "Automatically discovered in a verified first-party Hugging Face organization. Only previously reviewed benchmark labels are ingested; unrecognized rows remain quarantined as reference-only metadata.",
@@ -2370,8 +2370,8 @@
       "modelId": "moonshotai/Kimi-K3.1-Pro",
       "organization": "moonshotai",
       "createdAt": "2026-11-02T04:13:51.000Z",
-      "lastModified": "2026-11-25T03:03:38.000Z",
-      "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+      "lastModified": "2026-12-17T06:50:19.000Z",
+      "revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
       "tags": [
         "eval-results",
         "license:other"
@@ -2595,7 +2595,7 @@
       "snapshotSha256": "cc769b605412ad11802a684af5292957d40a3d3e42b32e7cb1b00acd96a06789",
       "pageSha256": "6c614cc8936c32ec8d7f17f0433a222ace4a90d674fe6c6412933142a5b27ef7",
       "snapshotRows": 31,
-      "mappedRows": 25,
+      "mappedRows": 24,
       "configurationDriftRows": [
         {
           "aaSlug": "claude-opus-5-5",
@@ -2623,6 +2623,11 @@
           "currentModelKey": "GLM-5.3-Flash (max) [R]"
         },
         {
+          "aaSlug": "deepseek-v4-1-flash",
+          "snapshotModelKey": "DeepSeek V4.1 Flash (max) [R]",
+          "currentModelKey": "DeepSeek V4.1 Flash 1214 (max) [R]"
+        },
+        {
           "aaSlug": "inkling",
           "snapshotModelKey": "Inkling [R]",
           "currentModelKey": "Inkling (xhigh) [R]"
@@ -2642,7 +2647,7 @@
       "snapshotSha256": "cc769b605412ad11802a684af5292957d40a3d3e42b32e7cb1b00acd96a06789",
       "pageSha256": "9a3af04093fcd9b34ef2a0e2cc44c90dd4954bf1cee1a084fc85d4a7c74855a4",
       "snapshotRows": 26,
-      "mappedRows": 17,
+      "mappedRows": 16,
       "configurationDriftRows": [
         {
           "aaSlug": "claude-opus-5-5",
@@ -2685,6 +2690,11 @@
           "currentModelKey": "GLM-5.3-Flash (max) [R]"
         },
         {
+          "aaSlug": "deepseek-v4-1-flash",
+          "snapshotModelKey": "DeepSeek V4.1 Flash (max) [R]",
+          "currentModelKey": "DeepSeek V4.1 Flash 1214 (max) [R]"
+        },
+        {
           "aaSlug": "inkling",
           "snapshotModelKey": "Inkling [R]",
           "currentModelKey": "Inkling (xhigh) [R]"
@@ -2704,7 +2714,7 @@
       "snapshotSha256": "cc769b605412ad11802a684af5292957d40a3d3e42b32e7cb1b00acd96a06789",
       "pageSha256": "a30dd5f51ab9651918436f1946bf9c5ce057dc7d614abcac5806607284d57cc4",
       "snapshotRows": 32,
-      "mappedRows": 23,
+      "mappedRows": 22,
       "configurationDriftRows": [
         {
           "aaSlug": "claude-opus-5-5",
@@ -2745,6 +2755,11 @@
           "aaSlug": "glm-5-3-flash",
           "snapshotModelKey": "GLM-5.3-Flash [R]",
           "currentModelKey": "GLM-5.3-Flash (max) [R]"
+        },
+        {
+          "aaSlug": "deepseek-v4-1-flash",
+          "snapshotModelKey": "DeepSeek V4.1 Flash (max) [R]",
+          "currentModelKey": "DeepSeek V4.1 Flash 1214 (max) [R]"
         },
         {
           "aaSlug": "inkling",
@@ -31149,26 +31164,6 @@
     {
       "benchmarkId": "mlcr-aa-overall",
       "benchmarkLabel": "MLCR-AA (Overall)",
-      "model": "DeepSeek V4.1 Flash (max) [R]",
-      "modelAliases": [
-        "DeepSeek V4.1 Flash (max) [R]"
-      ],
-      "value": 22.7777777777778,
-      "unit": "%",
-      "sourceId": "aa-public-mlcr-aa-overall-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
-      "sourceLabel": "Artificial Analysis public MLCR-AA (Overall) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "mlcrOverall",
-      "configurationNote": "AA slug deepseek-v4-1-flash; AA name DeepSeek V4.1 Flash (Reasoning, Max Effort); Private expert and compound clinical tasks; Overall score."
-    },
-    {
-      "benchmarkId": "mlcr-aa-overall",
-      "benchmarkLabel": "MLCR-AA (Overall)",
       "model": "Claude Sonnet 5 (max) [R]",
       "modelAliases": [
         "Claude Sonnet 5 (max) [R]"
@@ -31569,26 +31564,6 @@
     {
       "benchmarkId": "terminal-bench-science-aa",
       "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
-      "model": "DeepSeek V4.1 Flash (max) [R]",
-      "modelAliases": [
-        "DeepSeek V4.1 Flash (max) [R]"
-      ],
-      "value": 9.047619047619051,
-      "unit": "%",
-      "sourceId": "aa-public-terminal-bench-science-aa-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
-      "sourceLabel": "Artificial Analysis public Terminal-Bench-Science v0.1.0 (AA) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "terminalBenchScience",
-      "configurationNote": "AA slug deepseek-v4-1-flash; AA name DeepSeek V4.1 Flash (Reasoning, Max Effort); v0.1.0; 70 science terminal tasks, common AA mini-swe-agent, mean pass@1 across three runs."
-    },
-    {
-      "benchmarkId": "terminal-bench-science-aa",
-      "benchmarkLabel": "Terminal-Bench-Science v0.1.0 (AA)",
       "model": "GPT-5.6 Luna (max) [R]",
       "modelAliases": [
         "GPT-5.6 Luna (max) [R]"
@@ -31945,26 +31920,6 @@
       "scoreOrigin": "aa-public-evaluation-page",
       "scoreSelection": "briefcaseBreakdown.rubricPassRate",
       "configurationNote": "AA slug gemini-3-8-flash; AA name Gemini 3.8 Flash (high); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
-    },
-    {
-      "benchmarkId": "aa-briefcase-rubric-pass-rate",
-      "benchmarkLabel": "AA-Briefcase v1.1 (Rubric Pass Rate)",
-      "model": "DeepSeek V4.1 Flash (max) [R]",
-      "modelAliases": [
-        "DeepSeek V4.1 Flash (max) [R]"
-      ],
-      "value": 45.194274028629856,
-      "unit": "%",
-      "sourceId": "aa-public-aa-briefcase-rubric-pass-rate-2026-09-25",
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
-      "sourceLabel": "Artificial Analysis public AA-Briefcase v1.1 (Rubric Pass Rate) chart",
-      "variantScoped": true,
-      "modelScoreEligible": true,
-      "evidenceEligible": true,
-      "configurationConfidence": "explicit",
-      "scoreOrigin": "aa-public-evaluation-page",
-      "scoreSelection": "briefcaseBreakdown.rubricPassRate",
-      "configurationNote": "AA slug deepseek-v4-1-flash; AA name DeepSeek V4.1 Flash (Reasoning, Max Effort); 91 private document/artifact tasks; rubric pass rate, distinct from Briefcase Elo."
     },
     {
       "benchmarkId": "aa-briefcase-rubric-pass-rate",
